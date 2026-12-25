@@ -1,7 +1,9 @@
 import {existsSync, readFileSync, writeFileSync, mkdirSync, readdirSync, unlinkSync} from 'node:fs';
 import {dirname} from 'node:path';
+import {createHash} from 'node:crypto';
 
 const read = f => readFileSync(f,'utf8');
+const stylesheet = '/assets/site.css?v=' + createHash('sha256').update(read('assets/site.css')).digest('hex').slice(0,12);
 const json = f => JSON.parse(read(f));
 const icons = json('src/icons.json');
 const projects = readdirSync('src/projects').filter(f=>f.endsWith('.json')).map(f=>{
@@ -62,7 +64,7 @@ ${notFound?'<meta name="robots" content="noindex">':'<link rel="canonical" href=
 <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
 <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/inter.woff2" crossorigin>
 ${path==='/'&&featured.hero?.[0]==='robot-cad'?'<link rel="preload" as="image" href="/assets/media/robot-cad.webp" fetchpriority="high">':''}
-<link rel="stylesheet" href="/assets/site.css"><script src="/assets/site.js" defer></script>
+<link rel="stylesheet" href="${stylesheet}"><script src="/assets/site.js" defer></script>
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header><div class="wrap bar">${brand}

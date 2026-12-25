@@ -138,9 +138,11 @@ footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:2
 footer b{color:white;display:block;font-weight:620;font-size:17px}
 footer small{font-size:13px}
 .crumbs{flex-wrap:wrap;padding-block:15px;gap:12px;font-size:14px;color:#526777}
-.projectHero .crumbs{color:#93a9ba;padding-block:20px 0}
-.projectHero .crumbs a{color:#c5d4df}
-.projectHero .crumbs a:hover{color:#80d1ff}
+/* The original HTML placed the breadcrumb before the hero. Cover cached copies too. */
+.crumbs:has(+ .projectHero){border-image:linear-gradient(var(--dark) 0 0) fill 0//0 100vw}
+:is(.projectHero .crumbs,.crumbs:has(+ .projectHero)){color:#aabac7;padding-block:20px 0}
+:is(.projectHero .crumbs,.crumbs:has(+ .projectHero)) a{color:#c5d4df}
+:is(.projectHero .crumbs,.crumbs:has(+ .projectHero)) a:hover{color:#80d1ff}
 .projectHero .split{gap:6%;padding-block:26px 44px}
 .projectHero h1,.directory h1,.missing h1{font-size:clamp(36px,3.8vw,54px)}
 .projectHero p{margin-top:16px}
