@@ -1,0 +1,39 @@
+{
+  "order": 2, "title": "Wheelchair Storage System", "category": "Assistive technology",
+  "course": "ENGINEER 1P13", "dates": "Jan – Apr 2026", "team": "Team project", "status": "Prototype tested",
+  "role": "Team manager, lead CAD designer and assembler",
+  "tags": ["Inventor", "3D printing", "Prototyping"],
+  "evidence": {"design":"Autodesk Inventor assemblies", "build":"PLA printing and fitting", "testing":"Accessibility trials"},
+  "objective": "Our team built a wheelchair-mounted compartment that opens with a palm press so a user with limited dexterity can reach everyday items.",
+  "lead": "I managed the team and assembled a 460 g armrest compartment that opens with one centred palm press.",
+  "cover": ["vault","Open wheelchair storage prototype with red fabric sides and black armrest straps."],
+  "overview": "Zippers and snap lids can make a set of keys difficult to reach for someone who has limited grip strength. We developed DexVault, a shallow storage unit with a hinged front panel. An early magnetic catch released but still required a pull. Two mechanical push latches and a raised centre strip let a user open the compartment in one motion during prototype trials.",
+  "metrics": [["460 g","Assembly mass"],["70 mm","External width"],["CA$57.50","Reported unit cost"]],
+  "contribution": [
+    "I managed the team, set meeting agendas, researched existing solutions and developed sketches and an early spring mechanism.",
+    "I completed about 90% of the CAD work in Autodesk Inventor and produced the final engineering drawings.",
+    "I sliced the models, printed most of the parts and assembled the complete final unit. I also refined and ran tests with the team."
+  ],
+  "problem": "A user needed to retrieve small items with one hand, without pinching or gripping. The unit had to stay closed during travel and fit alongside an armrest. Our limits included a width below 75 mm, mass below 1.5 kg and budget of CA$75. We targeted less than 15 N of opening force.",
+  "system": "A palm press releases two corner latches. The front panel rotates out on a brass rod and the fabric sides unfold to retain loose items. Nylon straps and adjustable buckles secure the housing to the armrest. Dense foam takes up differences in armrest shape.",
+  "systemFigure": ["vault-parts","Exploded drawing of the housing, door, hinge rod, latches and fasteners.","The two latches (7) sit above the door. The brass rod (2) forms the pivot and the central strip (12) marks where to press."],
+  "design": [
+    ["Choosing a mechanical release","The spring drawer led our decision matrix with 172 points, ahead of an over-centre lid at 166 and a motorized lid at 160. It needed no wiring or battery. I prototyped a spring linkage to explore how a push could initiate opening.",["spring","Spring linkage model with a central joint and two pivoting arms.","My early linkage isolated the spring action before we committed to the enclosure."]],
+    ["Making the contents easier to reach","A deep drawer made it difficult to reach the bottom. We kept the push action and switched to a shallow hinged panel with a wider opening. I printed the housing and fitted countersunk M3 screws to keep the exterior smooth.",["latch","Early rigid housing with a hinged panel and red fabric gussets.","The hinged panel exposes the interior, while the fabric limits travel and keeps items inside."]]
+  ],
+  "iterations": [
+    ["The catch released halfway","One magnetic latch, then two, left the magnets attached after the initial push. The door also opened when dropped from 0.5 m. Mechanical catches eliminated the extra pull and held during the repeat drop."],
+    ["The push location mattered","Two corner latches stiffened the closure but required even pressure. We kept both and added a raised centre strip to guide the palm."],
+    ["Fit and sealing","We enlarged tight fastener holes. We reduced the door gap after water reached the contents and added foam to stabilize the mount."]
+  ],
+  "testing": "We used a scale to assess release force, checked the closure after a drop and simulated limited dexterity by curling our fingers during retrieval. We also moved a chair with the unit attached and checked for shifting while reaching inside. These were proxy tests. A trial with the intended user remains outstanding.",
+  "testFigure": ["closed","Closed storage box with central raised strip and two straps.","The raised strip gives a tactile cue for loading both latches together."],
+  "results": [
+    ["Opening force","≈15 N","Close to the target. The rounded value cannot confirm less than 15 N."],
+    ["External size","205 × 70 × 182.5 mm","The width leaves 5 mm below the specified limit."],
+    ["Unit cost","CA$57.50","CA$17.50 below the budget."],
+    ["Water resistance","Incomplete","The first pour test showed ingress. The revised gap needs a repeat test."]
+  ],
+  "reflection": "A latch can meet a force target and still leave a person unable to open the door. I would measure a full retrieval cycle with the intended user, vary the push location and repeat the water test before refining the enclosure further.",
+  "references": "McMaster University · Power in Community, Team Fri-02. Final report, design specifications and milestones 5–6, with the assembly drawing and materials list in Appendix A. Concept selection and prototype trials were team efforts."
+}

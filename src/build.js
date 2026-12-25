@@ -1,0 +1,204 @@
+import {existsSync, readFileSync, writeFileSync, mkdirSync, readdirSync, unlinkSync} from 'node:fs';
+import {dirname} from 'node:path';
+
+const read = f => readFileSync(f,'utf8');
+const json = f => JSON.parse(read(f));
+const icons = json('src/icons.json');
+const projects = readdirSync('src/projects').filter(f=>f.endsWith('.json')).map(f=>{
+  const slug = f.slice(0,-5);
+  if(!/^[a-z0-9-]+$/.test(slug)) throw Error('Invalid slug '+slug);
+  const p=json('src/projects/'+f);
+  return {...p,slug,url:'/projects/'+slug+'/'};
+}).sort((a,b)=>a.order-b.order);
+const featured=projects[0], directory=projects.length>4;
+const gallery=directory?'/projects/':'/#projects';
+const domain='https://'+read('CNAME').trim();
+const email='arnoldhenning.career@gmail.com';
+const profile='https://www.linkedin.com/in/philip-arnold-henning/';
+const capabilities=[
+  ['design','box','Mechanical design and CAD','design'],
+  ['analysis','settings','Engineering analysis','design'],
+  ['build','wrench','Manufacturing and prototyping','system'],
+  ['testing','chart-no-axes-column','Experimental engineering','testing']
+];
+const esc = s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;');
+const icon = id=>`<svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${icons[id]}</svg>`;
+const linkedin=`<a class="util" href="${profile}" target="_blank" rel="noopener noreferrer"><span class="in" aria-hidden="true">in</span>LinkedIn ${icon('arrow-up-right')}</a>`;
+const resume=`<a class="util" href="/Arnold_Henning_Resume.pdf" download>${icon('download')}Résumé PDF</a>`;
+const brand=`<a class="brand" href="/"><img width="41" height="28" src="/assets/mark.svg" alt="">Arnold Henning</a>`;
+const links=`<div class="links">${linkedin}${resume}</div>`;
+const photo=(asset,priority=false)=>{
+  let [id,alt]=asset, base='/assets/media/'+id;
+  const hasSmall=existsSync('.'+base+'-sm.webp');
+  if(!existsSync('.'+base+'.webp')||!existsSync('.'+base+'.jpg')||!alt) throw Error('Missing figure '+id);
+  return `<picture><source type="image/webp" srcset="${hasSmall?base+'-sm.webp 640w, '+base+'.webp '+width(id)+'w':base+'.webp'}" sizes="(max-width: 760px) 100vw, 600px"><img src="${base}.jpg" alt="${esc(alt)}" ${priority?'fetchpriority="high"':'loading="lazy"'} decoding="async"></picture>`;
+};
+// Read intrinsic width from a JPEG start-of-frame marker for responsive sources.
+function width(id) {
+  const data=readFileSync('assets/media/'+id+'.jpg');
+  let i=2;
+  while (i<data.length && data[i]===255) {
+    if([192,193,194].includes(data[i+1])) return data.readUInt16BE(i+7);
+    i+=2+data.readUInt16BE(i+2);
+  }
+  throw Error('Missing JPEG size for '+id);
+}
+const pages=new Map();
+function page(path,title,desc,body,project=null) {
+  const notFound=path==='/404.html', detail=!!project;
+  const og=(project||featured).cover[0];
+  if(!existsSync('assets/media/'+og+'-share.jpg')) throw Error('Missing share image for '+og);
+  pages.set(path,`<!doctype html>
+<html lang="en-CA"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${esc(title)}</title><meta name="description" content="${esc(desc)}">
+${notFound?'<meta name="robots" content="noindex">':'<link rel="canonical" href="'+domain+path+'">'}
+<meta name="theme-color" content="#101b26">
+<meta property="og:title" content="${esc(title)}"><meta property="og:type" content="${detail?'article':'website'}">
+<meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${domain+path}">
+<meta property="og:image" content="${domain}/assets/media/${og}-share.jpg">
+<meta property="og:image:alt" content="${esc((project||featured).cover[1])}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/inter.woff2" crossorigin>
+${path==='/'&&featured.hero?.[0]==='robot-cad'?'<link rel="preload" as="image" href="/assets/media/robot-cad.webp" fetchpriority="high">':''}
+<link rel="stylesheet" href="/assets/site.css"><script src="/assets/site.js" defer></script>
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar">${brand}
+<a class="mobile contact" href="/#contact">Contact</a>
+<button class="mobile toggle" hidden aria-controls="navigation" aria-expanded="false" aria-label="Open menu">${icon('menu')}${icon('x')}</button>
+<nav aria-label="Primary" id="navigation"><a href="${gallery}" ${path.startsWith('/projects/')?'aria-current="true"':''}>Projects</a><a href="/#about">About</a><a href="/#contact">Contact</a>${resume}</nav></div></header>
+<main id="main">${body}</main>
+<footer><div class="wrap"><div><b>Arnold Henning</b><span>Mechanical Engineering Student</span></div>
+<a href="mailto:${email}">${email}</a>${linkedin}<small>© ${new Date().getFullYear()} Arnold Henning</small></div></footer>
+${detail?`<dialog aria-label="Enlarged engineering figure"><div class="tools"><button aria-label="Zoom out">${icon('zoom-out')}</button><button aria-label="Zoom in">${icon('zoom-in')}</button><button aria-label="Close image" autofocus>${icon('x')}</button></div><div class="viewer" tabindex="0" role="region" aria-label="Use arrow keys to pan enlarged image"><img alt=""></div><p id="caption"></p></dialog>`:''}
+</body></html>`);
+}
+function card(p,strong=false){
+  return `<a href="${p.url}" class="card ${strong?'feature':''}" data-caps="${Object.keys(p.evidence).join(' ')}">
+  <div class="thumb ${p.cover[0]}">${photo(p.cover)}</div>
+  <div class="copy"><span class="label">${esc(p.category)}</span><h3>${esc(p.title)}</h3>
+  <p>${esc(p.objective)}</p><p class="role"><b>My role</b> · ${esc(p.role)}</p>
+  <div class="tags">${p.tags.map(t=>'<span>'+esc(t)+'</span>').join('')}</div>
+  <span class="action">View Project ${icon('arrow-up-right')}</span></div></a>`;
+}
+function heading(n,label,title){
+  return `<div class="eyebrow">${n} / ${label}</div><h2>${title}</h2>`;
+}
+const snapshot=[
+  ['graduation-cap','Education','McMaster University'],
+  ['calendar-days','Academic status','Year 2 · Class of 2029'],
+  ['crosshair','Engineering focus','Propulsion & mechanisms'],
+  ['award','Level 1 GPA','11.8 / 12']
+];
+function skills(){
+  return capabilities.map(([key,glyph,label,anchor])=>{
+    const matched=projects.filter(p=>p.evidence[key]).slice(0,2);
+    if(!matched.length) return '';
+    return `<article>${icon(glyph)}<h3>${label}</h3><p>${esc(matched.map(p=>p.evidence[key]).join(' · '))}</p>
+    <b>Demonstrated in</b>${matched.map(p=>`<a href="${p.url}#${anchor}">${esc(p.title)} ${icon('arrow-up-right')}</a>`).join('')}</article>`;
+  }).join('');
+}
+const diagram=featured.hero?.[0]==='robot-cad'?read('src/robot.html'):photo(featured.hero||featured.cover,true);
+page('/','Arnold Henning | Mechanical Engineering Portfolio','Mechanical engineering student at McMaster University. Explore my CAD drawings, built prototypes, engineering decisions and test results.',`
+<section class="hero dark"><div class="wrap split">
+<div class="intro">
+<div class="eyebrow">Mechanical Engineering <span>/</span> McMaster University</div>
+<h1>Arnold Henning<span>.</span></h1>
+<p class="position">Mechanical design, from CAD to the test bench.</p>
+<p class="statement">I’m a second-year engineering student interested in propulsion and mechanisms for aerospace, defence and motorsport.</p>
+<div class="buttons"><a class="btn" href="#projects">Explore Projects ${icon('arrow-down')}</a><a class="btn secondary" href="#contact">Get in Touch ${icon('arrow-up-right')}</a></div>
+${links}</div>
+<a class="visual" href="${featured.url}">${diagram}<span class="caption"><span>FIG. 01</span> / <b>${esc(featured.title)}</b> ${icon('arrow-up-right')}</span></a>
+</div></section>
+<section class="snapshot" aria-label="Engineering snapshot"><div class="wrap">${snapshot.map(([glyph,key,v])=>`<div>${icon(glyph)}<div><span class="label">${key}</span><strong>${v}</strong></div></div>`).join('')}</div></section>
+<section class="wrap showcase" id="projects">${heading('01','Projects','Selected engineering projects')}
+${card(featured,true)}
+<div class="cards">${projects.slice(1,4).map(p=>card(p)).join('')}</div>
+${directory?'<a class="action all" href="/projects/">View All Engineering Projects '+icon('arrow-right')+'</a>':''}</section>
+<section class="skills"><div class="wrap">${heading('02','Skills','Technical capabilities')}<div class="groups">${skills()}</div></div></section>
+<div class="wrap background" id="about">
+<section>${heading('03','About','How I work')}
+<p>I learn the most when a mechanism behaves differently on the bench than it did in CAD. I start by isolating the part that’s causing trouble, then use a quick prototype to test the change.</p>
+<p>I’m especially curious about how loads and flow affect the design of propulsion hardware and turbomachinery. Outside the lab, I build and fly FPV drones, play baseball and photograph aircraft at airshows.</p></section>
+<section>${heading('04','Background','Experience and credentials')}
+<ol class="timeline"><li><span>2025 – 2029 · Expected</span><h3>Mechanical Engineering Co-op, BEng</h3>McMaster University · Hamilton, ON</li>
+<li><span>September 2026</span><h3>Introduction to Ansys Fluent</h3>Ansys Innovation Course · CFD workflow and interface</li>
+<li><span>2019 – 2024</span><h3>Co-founder, ByeBroers</h3>Financial oversight and customer service for a family business in South Africa</li></ol></section>
+</div>
+<section id="contact" class="dark"><div class="wrap"><div>${heading('05','Contact','Let’s connect.')}
+<p>I’m based in Oakville, Ontario, and available for a four-month engineering internship starting in May 2027.</p></div>
+<div><a class="btn" href="mailto:${email}">${icon('mail')}${email}</a>${links}</div></div></section>`);
+
+const crumbs=title=>`<nav class="wrap crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / ${title?'<a href="'+gallery+'">Projects</a> / ':''}<span>${esc(title||'Projects')}</span></nav>`;
+const figure=([id,alt,caption],primary=false)=>`<figure class="fig-${id}"><a class="zoom" href="/assets/media/${id}.jpg" aria-label="Enlarge — ${esc(alt)}">${photo([id,alt],primary)}<span>${icon('expand')}</span></a>${caption?'<figcaption>'+esc(caption)+'</figcaption>':''}</figure>`;
+const list=items=>'<ul>'+items.map(s=>'<li>'+esc(s)+'</li>').join('')+'</ul>';
+function chart(values){
+  const point=(v,i)=>`<circle cx="${68+i*49}" cy="${35+(12.1-v)*170}" r="5" fill="#155e85"/><text x="${68+i*49}" y="246" text-anchor="middle">${i+1}</text>`;
+  return `<figure class="plot"><svg role="img" aria-label="Peak force per trial in newtons, from 11.21 to 12.00" viewBox="0 0 550 288"><text x="10" y="17">Peak force (N)</text>
+  ${[11,11.25,11.5,11.75,12].map(v=>`<g transform="translate(0 ${35+(12.1-v)*170})"><path d="M52 0H530" stroke="#c3d0d8"/><text x="43" y="5" text-anchor="end">${v}</text></g>`).join('')}
+  ${values.map(point).join('')}<text x="289" text-anchor="middle" y="275">Trial number</text></svg>
+  <figcaption>Peak force when the meter signalled 2 N·m. Trial 9 had the highest reading.</figcaption><details><summary>View readings in newtons</summary>${values.map(v=>v.toFixed(2)).join(' · ')}</details></figure>`;
+}
+function study(p){
+  const navigation={overview:'Overview',contribution:'My contribution',design:'Design',iterations:'Iterations',testing:'Testing',results:'Results',reflection:'Reflection'};
+  let count=0;
+  function section(id,title,content,media='',className=''){
+    return `<section id="${id}" class="part ${media?'paired':''} ${className}"><div><h2><span>${String(++count).padStart(2,'0')}</span>${title}</h2>${content}</div>${media}</section>`;
+  }
+  const paragraph=s=>'<p>'+esc(s)+'</p>';
+  const relevance=q=>q.tags.filter(t=>p.tags.includes(t)).length*2+Object.keys(q.evidence).filter(k=>p.evidence[k]).length;
+  const related=projects.filter(q=>q!==p).sort((a,b)=>relevance(b)-relevance(a)).slice(0,2);
+  const info=[['users',p.team],['calendar-days',p.dates],['user-round',p.role]];
+  page(p.url,p.title+' | Arnold Henning',p.lead,`
+  ${crumbs(p.title)}
+  <div class="dark projectHero"><div class="wrap split"><div>
+  <div class="eyebrow">${esc(p.category)}</div><h1>${esc(p.title)}</h1><p>${esc(p.lead)}</p>
+  <div class="meta">${info.map(([glyph,s])=>`<span>${icon(glyph)}${esc(s)}</span>`).join('')}</div>
+  <div class="course">${esc(p.course)} <span>${esc(p.status)}</span></div></div>
+  ${figure([...(p.hero||p.cover).slice(0,2)],true)}</div></div>
+  <nav class="toc" aria-label="In this project"><div class="wrap">${Object.entries(navigation).map(([id,label])=>`<a href="#${id}">${label}</a>`).join('')}</div></nav>
+  <div class="wrap study">
+  ${section('overview','Overview',paragraph(p.overview),`<dl class="metrics">${p.metrics.map(([number,label])=>`<div><dt>${esc(label)}</dt><dd>${esc(number)}</dd></div>`).join('')}</dl>`)}
+  ${section('contribution','My contribution',list(p.contribution),p.hero?figure(p.cover):'')}
+  ${section('problem','The challenge',paragraph(p.problem))}
+  ${section('system','How it works',paragraph(p.system),figure(p.systemFigure))}
+  ${section('design','Engineering approach',p.design.map(([title,body,asset])=>`<div class="decision ${asset?'paired':''}"><div><h3>${esc(title)}</h3>${paragraph(body)}</div>${asset?figure(asset):''}</div>`).join(''))}
+  ${section('iterations','Design iterations',`<ol>${p.iterations.map(([title,body])=>`<li><h3>${esc(title)}</h3>${paragraph(body)}</li>`).join('')}</ol>`)}
+  ${section('testing','Testing and limitations',paragraph(p.testing),p.readings?chart(p.readings):p.testFigure?figure(p.testFigure):'')}
+  ${section('results','Results and conclusions',`<table><thead><tr><th scope="col">Measure</th><th scope="col">Result</th><th scope="col">Assessment</th></tr></thead><tbody>${p.results.map(row=>`<tr><th scope="row">${esc(row[0])}</th><td>${esc(row[1])}</td><td>${esc(row[2])}</td></tr>`).join('')}</tbody></table>`)}
+  ${section('reflection','What I would do next',paragraph(p.reflection))}
+  ${section('sources','References and acknowledgements',paragraph(p.references))}
+  </div><section class="more"><div class="wrap">${related.length?'<h2>Related projects</h2>':''}
+  <div>${related.map(q=>`<a href="${q.url}">${photo(q.cover)}${esc(q.title)} ${icon('arrow-up-right')}</a>`).join('')}</div>
+  <a class="action" href="${gallery}">${icon('arrow-left')} Back to projects</a></div></section>`,p);
+}
+projects.forEach(study);
+if(directory){
+  page('/projects/','Engineering projects | Arnold Henning','Explore engineering projects by technical capability.',`
+  ${crumbs()}<section class="wrap directory"><h1>Engineering projects</h1>
+  <div class="filters" hidden><button aria-pressed="true" data-filter="">All projects</button>${capabilities.map(([key,,name])=>`<button data-filter="${key}" aria-pressed="false">${name}</button>`).join('')}</div>
+  <p role="status"></p><div class="cards">${projects.map(p=>card(p)).join('')}</div></section>`);
+}
+page('/404.html','Page not found | Arnold Henning','Return to the engineering portfolio.',`
+<section class="wrap missing"><div class="eyebrow">404</div><h1>Page not found</h1><p>The page may have moved. You can find my current work below.</p>
+<div class="buttons"><a href="/" class="btn">Home</a><a class="action" href="${gallery}">Projects ${icon('arrow-right')}</a></div></section>`);
+
+// Only prune pages that this generator previously wrote.
+const manifest='src/generated.json';
+const output=[...pages.keys()].map(url=>url.endsWith('/')?url.slice(1)+'index.html':url.slice(1));
+for(const filename of existsSync(manifest)?json(manifest):[]){
+  if(/^projects\/(?:[a-z0-9-]+\/)?index\.html$/.test(filename)&&!output.includes(filename)&&existsSync(filename)) unlinkSync(filename);
+}
+[...pages.values()].forEach((html,i)=>{
+  mkdirSync(dirname(output[i]),{recursive:true});
+  writeFileSync(output[i],html+'\n');
+});
+writeFileSync(manifest,JSON.stringify(output,null,2)+'\n');
+writeFileSync('sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${[...pages.keys()].filter(u=>u.endsWith('/')).map(u=>'<url><loc>'+domain+u+'</loc></url>').join('\n')}
+</urlset>\n`);
+writeFileSync('robots.txt','User-agent: *\nAllow: /\nSitemap: '+domain+'/sitemap.xml\n');
+console.log('Built '+projects.length+' case studies for '+domain);

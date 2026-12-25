@@ -1,0 +1,40 @@
+{
+  "order": 3, "title": "Bottle Opener", "category": "Product design / Testing",
+  "course": "MECHENG 2C04", "dates": "Oct – Dec 2026", "team": "Individual project", "status": "Prototype tested",
+  "role": "Design, fabrication, testing and costing",
+  "tags": ["GD&T", "Force testing", "Cost analysis"],
+  "evidence": {"analysis":"Lever calculations and costing", "testing":"Force and torque measurements", "design":"Slider tolerances"},
+  "objective": "I built a sliding lever that packs into a small handle and measured the force needed to turn a bottle cap at 2 N·m.",
+  "lead": "My telescoping opener reached the 2 N·m test threshold with a mean peak force of 11.488 N across ten trials.",
+  "cover": ["opener","Extended black 3D-printed opener with a circular grooved ring and nested sliding sections."],
+  "overview": "I wanted the leverage of a long handle in a tool small enough to carry. My folding prototype flexed, and a hook slipped on the cap. I replaced them with nested sliders and a full circular grip. The tested prototype weighed 41 g and measured 73.18 mm when packed. I then used the test data and a cost breakdown to develop two further revisions in CAD.",
+  "metrics": [["11.488 N","Mean peak force"],["73.18 mm","Packed length"],["10","Bench trials"]],
+  "contribution": [
+    "I completed the concept sketches, selection matrix, hand calculations, CAD models and engineering drawings.",
+    "I built and tested the prototypes, analysed the force readings and estimated manufacturing and assembly costs.",
+    "I developed the revised slider geometry and documented its functional tolerances in the final GD&T drawing."
+  ],
+  "problem": "Opening a 591 mL screw-cap bottle required a secure grip and a long moment arm. Lower input force carried the most weight in the design brief. I also had to limit packed size and mass while keeping the tool comfortable to use.",
+  "system": "The ring fits over the cap and its grooves engage the cap ribs. Extending the nested sliders moves the point of force application farther from the cap axis. Once the cap turns, the sections slide back inside the handle for storage.",
+  "systemFigure": ["packed","Prototype with its sliding sections retracted and the grooved ring visible.","The ring and slides fit within the handle’s footprint for storage."],
+  "design": [
+    ["Trading complexity for leverage","A geared concept offered more leverage but required a fastener and a way to hold the gear housing still. I chose a folding lever and a pivoting hook for the first CAD model. The hook was intended to tighten as torque increased.",["folding","Annotated first CAD concept with pivot, hook, folding lever and handle.","A1 concept. The pivot was intended to increase normal force on the cap."]],
+    ["Predicting input force","For a perpendicular load, torque equals force times the effective lever arm. My calculation predicted 10.43 N at 2 N·m for the fully extended prototype. A load applied inboard or at an angle reduces the effective moment arm."],
+    ["Controlling the slider fit","On my later CAD3 rail design I used datum A as the flat sliding reference and controlled the perpendicularity of B relative to A. A 0.20 mm profile tolerance between C and D limits variation along the guide. Excess clearance allows play, while too little can bind the slide.",["slider","Annotated Slider 2 drawing with datum features, section geometry and 0.20 mm controls.","CAD3 drawing 3-3. The guide profile and reference faces govern sliding contact. These are specified tolerances for the proposed part."]]
+  ],
+  "iterations": [
+    ["Grip failure","The rubber-lined hook slipped at about 1.6 N·m and sandpaper at 1.8 N·m. Teeth made the hook deform and jump before 2 N·m. A full grooved ring stayed engaged."],
+    ["Storage and stiffness","The folding joint felt weak in use. Sliding sections reduced the packed dimension from 116 mm to 73.18 mm and improved the feel of the extended handle."],
+    ["Changes after testing","In CAD2 I explored a longer lever and lighter sections. My A3 cost model identified two metal shafts costing $16.13, so I proposed V-shaped rails to reduce the need for print supports. I did not test those revisions."]
+  ],
+  "testing": "I increased the force until the torque meter signalled 2 N·m, then recorded the peak force and indicated torque. I repeated this ten times. The meter read 2.00–2.04 N·m at the signal. Small changes in probe location and angle contributed to scatter.",
+  "readings": [11.21,11.45,11.60,11.71,11.33,11.27,11.60,11.35,12.00,11.36],
+  "results": [
+    ["Peak force","11.21–12.00 N","The mean was about 10% above the 10.43 N prediction."],
+    ["Revised lever","7.334 N","Calculated for the longer CAD2 design. Untested."],
+    ["Revised mass","34 g","Slicer estimate at 15% infill. The tested part weighed 41 g."],
+    ["Production cost","$81.79 → $62.33","Estimated 23.8% reduction from CAD2 to the A3 proposal."]
+  ],
+  "reflection": "The nominal length of a lever only tells me part of the story. Where a person actually pushes determines the useful leverage. I would add a locating notch for the force gauge and compare both designs under a controlled load angle before drawing conclusions about the new rails.",
+  "references": "McMaster University · Individual design series, 2026. A1 and CAD1 cover concept selection. A2, tables 1–2, records the prototype tests. CAD2 includes proposed changes. A3 models manufacturing cost and CAD3 details Slider 2."
+}

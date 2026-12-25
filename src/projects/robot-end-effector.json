@@ -1,0 +1,119 @@
+{
+  "order": 4,
+  "title": "Robot End Effector",
+  "category": "Robotics / Automation",
+  "course": "ENGINEER 1P13",
+  "dates": "Oct – Dec 2025",
+  "team": "Five-person team",
+  "status": "Prototype tested",
+  "role": "Concept design, CAD and customer summary logic",
+  "tags": [
+    "Inventor",
+    "Rack and pinion",
+    "3D printing"
+  ],
+  "evidence": {
+    "design": "Gripper concepts in Inventor"
+  },
+  "objective": "Our team developed a rack-driven gripper for a warehouse robot arm to pick up objects of different shapes and transfer them into a box.",
+  "lead": "I developed a gripper concept in Inventor and contributed to a warehouse system whose pickup tests exposed unexpected motion in the robot arm.",
+  "cover": [
+    "gripper",
+    "Team CAD assembly of a QArm gripper with one moving rack, one fixed jaw and a motor."
+  ],
+  "overview": "Our team built a QArm attachment that converts motor rotation into the travel of one jaw. We printed and revised the gears, angled the jaws for pickup and added rubber at the contact surfaces. The mechanism also depended on how the arm approached an object. During testing, a base rotation caused unexpected shoulder movement and disrupted the planned pickup sequence.",
+  "metrics": [
+    [
+      "1",
+      "Rack-driven jaw"
+    ],
+    [
+      "1",
+      "Fixed reference jaw"
+    ],
+    [
+      "2",
+      "Individual concepts explored"
+    ]
+  ],
+  "contribution": [
+    "I sketched two mechanisms, refined the gripper layout and modelled my own concept in Autodesk Inventor.",
+    "I considered how the fingers could adapt to different objects and how to make them easier to attach.",
+    "I mapped the customer_summary() function for the order software. The final rack mechanism, assembly and arm integration were team work."
+  ],
+  "problem": "The attachment had to pick up different shapes without changing tools between products. Extra moving parts would add mass at the end of the arm and make assembly harder. The team also needed to connect the physical transfer to the order-processing sequence.",
+  "system": "The motor drives a gear train that translates a toothed rack. A bolted sleeve constrains the moving jaw, which closes against a stationary finger. The order software identifies the products, triggers the packing sequence and produces a customer summary.",
+  "systemFigure": [
+    "gripper-parts",
+    "Exploded team drawing with platform, rack, sleeve, screws and two gears.",
+    "The sleeve (5) guides the rack (4). The fixed jaw (2) establishes the other contact surface."
+  ],
+  "design": [
+    [
+      "My two pickup concepts",
+      "I explored fingers that could tilt to accommodate different surfaces and a second concept that tipped an object so a support could slide underneath. I refined the attachment points to keep the parts easy to insert and fasten.",
+      [
+        "concept",
+        "Side view of my individual gripper concept and its gear train on the platform.",
+        "My Inventor concept shows the finger attachment and gear placement before the team selected the final architecture."
+      ]
+    ],
+    [
+      "Guiding the moving jaw",
+      "The team chose a single driven rack to keep the moving part count low. The guide had to allow translation without excessive sideways motion. We printed several gear sizes to explore the trade-off between closing force, clearance and friction.",
+      [
+        "rack",
+        "CAD detail of the toothed rack and angled moving finger.",
+        "The rack and finger share a single part, so the guide controls the path of the gripping surface."
+      ]
+    ],
+    [
+      "Connecting orders to the arm",
+      "I mapped how the order software should read each row of the order log and check the customer ID. For matching orders, the function updates the total spent, order count and quantities by product. That gives the operator a summary after packing.",
+      [
+        "summary",
+        "Flowchart showing order selection by customer ID, totals and product counts.",
+        "My customer_summary() flowchart separates the order loop from the count of items within an order."
+      ]
+    ]
+  ],
+  "iterations": [
+    [
+      "Approach angle",
+      "Jaws parallel to the mounting plate met the object at an angle. The team angled the fingers upward to bring their contact surfaces parallel to the floor during pickup."
+    ],
+    [
+      "Retention",
+      "Tilting the arm could dislodge the drive gear. A printed retaining disc kept it on the shaft."
+    ],
+    [
+      "Contact friction",
+      "We added rubber bands to the gripping surfaces to reduce slipping on the objects."
+    ]
+  ],
+  "testing": "Our pickup sequence used base rotation to position the stationary finger against the object before the moving finger closed. During integration tests, the shoulder moved down without a corresponding command. That changed the height of the contact point during approach.",
+  "testFigure": [
+    "angle",
+    "Side elevation of the team assembly with the jaw angled upward from the mounting plate.",
+    "The upward angle compensates for the expected wrist position. Uncommanded shoulder movement still changes the pickup height."
+  ],
+  "results": [
+    [
+      "Jaw alignment",
+      "Geometry revised",
+      "Angled fingers compensated for the planned approach."
+    ],
+    [
+      "Arm integration",
+      "Motion issue observed",
+      "Base rotation also moved the shoulder. The cause remained unresolved."
+    ],
+    [
+      "Pickup reliability",
+      "Unquantified",
+      "The trials did not establish a repeatable success rate across shapes."
+    ]
+  ],
+  "reflection": "The fixed finger simplified the mechanism but made the arm responsible for positioning one contact precisely. I would compare the current gripper with a pair of closing jaws and log the pickup outcome by object shape. That would test whether removing the base adjustment improves reliability.",
+  "references": "McMaster University · Warehouse End Effector System, Team Fri-08, December 2025. The team report documents the final mechanism and arm behaviour. Figures 18, 23, 28 and 33 identify my sketches, CAD and software flowchart."
+}

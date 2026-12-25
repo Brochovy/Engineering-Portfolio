@@ -1,0 +1,41 @@
+{
+  "order": 1, "title": "Line Drawing Robot", "category": "Robotics / Mechanism design",
+  "course": "MECHENG 2C04", "dates": "Sep – Dec 2026", "team": "Two-person team", "status": "Prototype tested",
+  "role": "Mechanical design, assembly, programming and test lead",
+  "tags": ["Arduino", "GD&T", "Bench testing"],
+  "evidence": {"design":"Assembly drawings and wheel GD&T", "analysis":"Motor torque and speed", "build":"Mechanical assembly", "testing":"Motor testing and travel calibration"},
+  "objective": "I designed and programmed a compact robot to draw a prescribed pattern on paper. It scored 5/5 for line accuracy in the final test.",
+  "lead": "I designed, assembled and programmed a 272 g robot that scored 5/5 for line accuracy using timed travel and a cam-driven marker.",
+  "cover": ["robot","The assembled black robot with blue wheel treads, exposed drive gears, marker and four AA cells.","The physical build uses rubber bands on the wheels for traction. The push-button below the batteries starts the programmed run."],
+  "hero": ["robot-cad","Final CAD assembly showing the marker sleeve, battery pack and front axle gears."],
+  "overview": "The robot had to travel across a sheet of paper, raising and lowering a marker at specific points. Our first drive motor lacked torque, and a geared encoder introduced too much friction. I programmed the final robot to travel for calibrated time intervals. The robot drew the required pattern accurately during the assessment. As the batteries discharged, it slowed down and drew shorter lines.",
+  "metrics": [["5/5","Line accuracy"],["272 g","Measured mass"],["9/10","Build quality"]],
+  "contribution": [
+    "I designed the complete robot and produced the assembly drawings and front wheel GD&T drawing.",
+    "I assembled the robot, wrote the Arduino control sequence and led testing, including the motor torque–speed measurements.",
+    "My teammate and I developed concepts, prepared the project reports and worked on the cost breakdown together."
+  ],
+  "problem": "The marker had to touch down and lift without disturbing the robot’s path. Straight travel and line placement came first. We also wanted a small, light machine with few parts to manufacture.",
+  "system": "A push-button starts the Arduino Micro sequence. A continuous-rotation servo turns both front wheels through a 1:1 gear pair and a common metal axle. A second, positional servo turns the cam. A spring holds the marker follower against its surface. Four AA cells power the system.",
+  "systemFigure": ["assembly","Robot assembly drawing with component numbers, dimensions and parts list.","The front axle (8) carries the driven wheels (7). The marker assembly (12) sits at the opposite end of the chassis."],
+  "design": [
+    ["Setting line length in code","I used t = d / v to convert each travel distance d into a motor run time t. At the measured speed of 33.85 mm/s, a 16 mm wheel radius gives an angular speed of 2.12 rad/s, or 0.337 rev/s, assuming no slip. The 1:1 transmission gives the same speed at the servo shaft."],
+    ["Controlling marker travel","The cam radius changes by 8 mm over 120° of rotation. That profile converts a servo command into vertical motion, while an M3 bolt lets me change the marker without rebuilding the holder.",["cam","Cam, follower and pink marker within the vertical guide.","The cam lifts the marker inside its sleeve. Spring preload keeps the follower in contact."]],
+    ["Locating the front wheel","The hub needs to fit the axle and accept a transverse fastener. I specified a 3.70 mm H8 through-bore, identified the wheel’s outer cylindrical feature as datum A and the side face as B, and referenced both in the cross-hole position control. The 0.20 mm controls are drawing requirements. The report includes no inspection data for those features.",["wheel","Dimensioned wheel drawing and section A–A with bore fit, position and form tolerances in millimetres.","The section shows the hub wall and nut pocket. The position callout locates the fastener relative to the wheel."]]
+  ],
+  "iterations": [
+    ["Drive torque","The stepper could not supply enough torque. A stronger continuous servo solved the torque problem but removed the step count we had planned to use for distance."],
+    ["Gear mesh","The printed compound gears on the encoder ground against each other. After several attempts to improve the mesh, we calibrated timed travel instead."],
+    ["Clearance and stiffness","The cam struck the chassis. I lengthened the mounting legs, then thickened and braced the marker sleeve after it broke during a test drive."],
+    ["Spring preload","With two springs, the chassis jumped when the marker lifted. Removing one kept the marker in contact with the cam and the wheels on the paper."]
+  ],
+  "testing": "I measured motor performance on the same four-cell supply used in the robot. The team’s torque–speed fit gave an estimated 0.307 N·m at the calculated shaft speed. That figure extrapolates below the plotted test speeds. The earlier 0.01256 N·m estimate covered the minimum torque to start moving, so the two values describe different conditions.",
+  "testFigure": ["pattern","Red lines crossing the printed scoring zones on the final paper test sheet.","The final run earned full marks for line placement. The score describes this pattern and supply condition."],
+  "results": [
+    ["Line placement","5/5","Full marks on the prescribed pattern."],
+    ["Package size","110 mm","Largest measured dimension, against a 157 mm class average."],
+    ["Travel speed","33.85 mm/s","Calibration depended on battery condition."]
+  ],
+  "reflection": "I learned how much a mechanical decision can change the control problem. Replacing the stepper solved propulsion, but made distance sensitive to voltage. I would measure axle rotation directly and compare line-length error across battery states before changing the drive again.",
+  "references": "McMaster University · Team 43, GR3 final report, December 2026. Figures 3–7, 10–11, 20 and 23 document the build, test pattern, motor data and drawings. The GR2 motor test supplied the torque–speed fit."
+}
