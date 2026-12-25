@@ -15,7 +15,7 @@
     "I assembled the robot, wrote the Arduino control sequence and led testing, including the motor torque–speed measurements.",
     "My teammate and I developed concepts, prepared the project reports and worked on the cost breakdown together."
   ],
-  "problem": "The marker had to touch down and lift without disturbing the robot’s path. Straight travel and line placement came first. We also wanted a small, light machine with few parts to manufacture.",
+  "problem": "We decided that accurate straight travel and line placement was the primary goal. Therefore, the marker had to touch down and lift without disturbing the robot’s path. As secondary goals, we wanted a small, light machine with few parts to manufacture.",
   "system": "A push-button starts the Arduino Micro sequence. A continuous-rotation servo turns both front wheels through a 1:1 gear pair and a common metal axle. A second, positional servo turns the cam. A spring holds the marker follower against its surface. Four AA cells power the system.",
   "systemFigure": ["assembly","Robot assembly drawing with component numbers, dimensions and parts list.","The front axle (8) carries the driven wheels (7). The marker assembly (12) sits at the opposite end of the chassis."],
   "design": [
