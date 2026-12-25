@@ -3,7 +3,7 @@
   "course": "MECHENG 2C04", "dates": "Sep – Dec 2026", "team": "Two-person team", "status": "Prototype tested",
   "role": "Mechanical design, assembly, programming and test lead",
   "tags": ["Arduino", "GD&T", "Bench testing"],
-  "evidence": {"design":"Assembly drawings and wheel GD&T", "analysis":"Motor torque and speed", "build":"Mechanical assembly", "testing":"Motor testing and travel calibration"},
+  "evidence": {"design":"GD&T and Assembly Drawings", "analysis":"Motor torque and speed", "build":"Mechanical assembly", "testing":"Motor testing and travel calibration"},
   "objective": "I designed and programmed a compact robot to draw a prescribed pattern on paper. It scored 5/5 for line accuracy in the final test.",
   "lead": "I designed, assembled and programmed a 272 g robot that scored 5/5 for line accuracy using timed travel and a cam-driven marker.",
   "cover": ["robot","The assembled black robot with blue wheel treads, exposed drive gears, marker and four AA cells.","The physical build uses rubber bands on the wheels for traction. The push-button below the batteries starts the programmed run."],

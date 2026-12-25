@@ -98,7 +98,9 @@ function skills(){
   return capabilities.map(([key,glyph,label,anchor])=>{
     const matched=projects.filter(p=>p.evidence[key]).slice(0,2);
     if(!matched.length) return '';
-    return `<article>${icon(glyph)}<h3>${label}</h3><p>${esc(matched.map(p=>p.evidence[key]).join(' · '))}</p>
+    const entries=matched.map(p=>p.evidence[key]);
+    if(key==='design') entries.unshift('SolidWorks CAD');
+    return `<article>${icon(glyph)}<h3>${label}</h3><p>${entries.map(esc).join('<br>')}</p>
     <b>Demonstrated in</b>${matched.map(p=>`<a href="${p.url}#${anchor}">${esc(p.title)} ${icon('arrow-up-right')}</a>`).join('')}</article>`;
   }).join('');
 }
