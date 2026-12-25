@@ -156,7 +156,7 @@ function modelViewer(p, file){
     </div></div>
     <div class="stage"><canvas tabindex="0" aria-label="${esc(p.title)}. Arrow keys pan, Shift and arrows rotate, plus and minus zoom, Home resets."></canvas>
       <div role="status">Loading 3D model…</div></div>
-    <div class="cadHint"><span>Drag to rotate · Scroll to zoom · Right-drag to pan</span><span>Drag to rotate · Pinch to zoom · Two fingers to pan</span></div>
+    <div class="cadHint"><span>Drag to rotate · Ctrl + scroll to zoom · Right-drag to pan</span><span>Drag to rotate · Pinch to zoom · Two fingers to pan</span></div>
     <a hidden href="${file}" download>Download 3D model (.glb)</a>
     <script type="module" src="/assets/model.js?v=${createHash('sha256').update(read('assets/model.js')).digest('hex').slice(0,12)}"></script>
   </div>`;

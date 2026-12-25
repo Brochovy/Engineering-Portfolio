@@ -62,13 +62,33 @@ async function start(){
   const env=new T.RoomEnvironment();
   const pmrem=new T.PMREMGenerator(renderer);
   scene.environment=pmrem.fromScene(env,0.04,0.1,100,{size:64}).texture;
-  const dark=name==='wheelchair-storage-system.glb';
-  scene.environmentIntensity=dark?0.8:0.29;
   pmrem.dispose();
   env.dispose();
-  const key=new T.DirectionalLight(0xfff7ee,dark?3.5:2.2);
-  key.position.set(-4,7,3);
-  scene.add(key,new T.HemisphereLight(0xf4f9ff,0xb7d6ff,0.55));
+  // Compress highlights so the white gears and dark housing stay readable together.
+  renderer.toneMapping=2; // THREE.ReinhardToneMapping in the pinned r180 bundle
+  const dark=name==='wheelchair-storage-system.glb';
+  const mixed=name==='robot-end-effector.glb';
+  renderer.toneMappingExposure=dark?5.8:mixed?2.5:1.6;
+  scene.environmentIntensity=0.19;
+  scene.add(camera,new T.HemisphereLight(0xf4f9ff,0xb7d6ff,0.5));
+  // Aim the studio lights in camera space so rotating never leaves the view unlit.
+  function light(color,intensity,x,y,z){
+    const lamp=new T.DirectionalLight(color,intensity);
+    lamp.position.set(x,y,z);
+    camera.add(lamp,lamp.target);
+  }
+  const key=new T.DirectionalLight(0xfff8f0,5.8);
+  scene.add(key);
+  renderer.shadowMap.enabled=true;
+  renderer.shadowMap.type=2; // THREE.PCFSoftShadowMap
+  key.castShadow=true;
+  key.shadow.mapSize.set(1024,1024);
+  Object.assign(key.shadow.camera,{left:-0.52,right:0.52,top:0.52,bottom:-0.52,near:1,far:3});
+  key.shadow.camera.updateProjectionMatrix();
+  key.shadow.normalBias=0.001;
+  key.shadow.bias=-0.0002;
+  light(0xcce4ff,1.15,5,-2,2);
+  light(0xe4f4ff,2.7,2,3,-4);
   const controls=new T.OrbitControls(camera,canvas);
   controls.minZoom=0.25;
   controls.maxZoom=18;
@@ -82,6 +102,7 @@ async function start(){
   const local=new T.Box3(),v=new T.Vector3();
   model.traverse(mesh=>{
     if(!mesh.isMesh)return;
+    mesh.castShadow=mesh.receiveShadow=true;
     const transform=camera.matrixWorldInverse.clone().multiply(mesh.matrixWorld);
     const positions=mesh.geometry.attributes.position;
     for(let i=0;i<positions.count;i++)local.expandByPoint(v.fromBufferAttribute(positions,i).applyMatrix4(transform));
@@ -89,7 +110,11 @@ async function start(){
   const center=local.getCenter(new T.Vector3()).applyMatrix4(camera.matrixWorld);
   const size=local.getSize(new T.Vector3());
   let fitted=false;
-  function render(){renderer.render(scene,camera)}
+  function render(){
+    // Keep the shadow frustum centred on the assembly even during a pan.
+    key.position.set(-4,6,4).setLength(2).applyQuaternion(camera.quaternion);
+    renderer.render(scene,camera);
+  }
   function reset(){
     controls.target.copy(center);
     camera.position.copy(center).addScaledVector(direction,3);
@@ -120,6 +145,14 @@ async function start(){
     camera.updateProjectionMatrix();
     render();
   }
+  // Intercept before OrbitControls. Plain wheel events retain native page scrolling.
+  canvas.addEventListener('wheel',event=>{
+    event.stopImmediatePropagation();
+    if(!event.ctrlKey)return;
+    event.preventDefault();
+    const unit=event.deltaMode===1?16:event.deltaMode===2?canvas.clientHeight:1;
+    zoom(Math.exp(Math.max(-0.4,Math.min(0.4,event.deltaY*unit*0.002))));
+  },{capture:true,passive:false});
   buttons.in.onclick=()=>zoom(0.8);
   buttons.out.onclick=()=>zoom(1.25);
   buttons.reset.onclick=reset;
