@@ -1,0 +1,27 @@
+# Local tooling
+node_modules/
+*.log
+.env
+.env.*
+!.env.example
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Drafts and source material. Only the reviewed résumé belongs in the site.
+private/
+scratch/
+*.pdf
+*.PDF
+!/Arnold_Henning_Resume.pdf
+*.docx
+*.xlsx
+*.ipt
+*.iam
+*.idw
+*.dwg
+*.step
+*.stp
+*.stl
+*.zip

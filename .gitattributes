@@ -1,0 +1,13 @@
+# Keep stylesheet hashes and generated pages identical across platforms.
+* text=auto eol=lf
+*.pdf binary
+*.woff2 binary
+*.jpg binary
+*.webp binary
+
+# Collapse generated output in GitHub diffs.
+index.html linguist-generated=true
+/404.html linguist-generated=true
+/sitemap.xml linguist-generated=true
+/robots.txt linguist-generated=true
+/src/generated.json linguist-generated=true

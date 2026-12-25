@@ -1,28 +1,40 @@
-# Arnold Henning · Mechanical Engineering Portfolio
+# Arnold Henning · Mechanical Engineering
 
-[arnoldhenning.com](https://arnoldhenning.com/) · GitHub Pages serves the root of the main branch. The site is static HTML, CSS and a small progressive enhancement script. The build uses Node 18 or later and has no package dependencies.
+[**Portfolio**](https://arnoldhenning.com/) · [Résumé (PDF)](https://arnoldhenning.com/Arnold_Henning_Resume.pdf) · [LinkedIn](https://www.linkedin.com/in/philip-arnold-henning/) · [Email](mailto:arnoldhenning.career@gmail.com)
 
-## Change a project
+I study mechanical engineering at McMaster University. I design mechanisms in CAD, build prototypes and test how closely they match my calculations. The case studies below include engineering drawings, design revisions and test results.
 
-1. Edit its JSON file under `src/projects/`. Keep the filename for the same project so links from applications continue to work.
-2. To add a project, duplicate a record with a new descriptive filename such as `pump-test-rig.json`. To replace a different project, remove the old record. Use a unique numeric `order` to rank the work. Keep at least one project.
-3. Replace all content, including the image references, test data, dates, role, limitations and source notes. Use `evidence` keys for the skills the project supports. The available keys are `design`, `analysis`, `build` and `testing`. Each value describes work demonstrated on the page. Use only the applicable keys.
-4. Run `npm run build`. This rebuilds every page, including the homepage hero, four selected cards, capability links, project navigation, related work, social metadata, sitemap and 404. Five or more records also produce a filterable directory at `/projects/`. The generator removes retired pages listed in `src/generated.json`. Review unused public media separately.
-5. Run `npm start` with Python 3 installed. Visit http://localhost:3000 and check the new project, download, links, zoom and mobile layout. Commit source and generated changes together and push to main. GitHub Pages publishes that commit. Editing the JSON in GitHub alone does not regenerate the HTML.
+## Selected projects
 
-## Images and technical evidence
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://arnoldhenning.com/projects/line-drawing-robot/"><img src="assets/media/robot-share.jpg" alt="Assembled line drawing robot with geared front wheels and a vertical marker" width="100%"></a>
+      <h3><a href="https://arnoldhenning.com/projects/line-drawing-robot/">Line Drawing Robot</a></h3>
+      <p>I designed and assembled the robot, wrote the Arduino code and led testing. A cam lifted the marker between strokes. The 272 g robot scored <strong>5/5 for line accuracy</strong>.</p>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://arnoldhenning.com/projects/wheelchair-storage-system/"><img src="assets/media/vault-share.jpg" alt="Wheelchair storage prototype with its front panel open and red fabric sides extended" width="100%"></a>
+      <h3><a href="https://arnoldhenning.com/projects/wheelchair-storage-system/">Wheelchair Storage System</a></h3>
+      <p>I managed the team, led CAD design and assembled the prototype. Two push latches let us open the compartment in one motion with <strong>about 15 N</strong> of force in bench tests.</p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://arnoldhenning.com/projects/bottle-opener/"><img src="assets/media/opener-share.jpg" alt="3D-printed bottle opener with the nested handle extended" width="100%"></a>
+      <h3><a href="https://arnoldhenning.com/projects/bottle-opener/">Bottle Opener</a></h3>
+      <p>I designed and tested a telescoping handle that packs down to <strong>73.18 mm</strong>. Across ten trials, the mean peak force was about 10% above my prediction. I used the results to revise the lever length in CAD.</p>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://arnoldhenning.com/projects/robot-end-effector/"><img src="assets/media/gripper-share.jpg" alt="CAD assembly of the QArm gripper with one fixed jaw and one moving jaw" width="100%"></a>
+      <h3><a href="https://arnoldhenning.com/projects/robot-end-effector/">Robot End Effector</a></h3>
+      <p>I sketched two gripper mechanisms and modelled my concept in Inventor. Our team tested a rack-driven jaw on a <strong>QArm</strong> and found that base rotation also changed the pickup height.</p>
+    </td>
+  </tr>
+</table>
 
-Keep the source reports, student records, contact details of collaborators, private test logs and unapproved images outside the repository. All files in this repository are public. Verify permission and remove identifying details before preparing media.
+## Website source
 
-With ImageMagick installed, run `bash src/import-media.sh /path/to/public-image.png pump`. Choose a new name for each image. This produces a WebP, a compact variant, a JPEG fallback and a 1200 × 630 sharing image. The script strips metadata. Check drawings for visible sensitive details before export.
+[Project records](src/projects/) feed a [static site generator](src/build.js). GitHub Pages serves the generated HTML from `main`. The site uses plain CSS and JavaScript and has no runtime dependencies.
 
-- An image record is an array of image name, descriptive alt text and caption. For example, `["pump", "Section through the pump housing", "The shoulder locates the bearing axially."]`. Omit extensions.
-- `cover` supplies the card and social thumbnail. An optional `hero` can show a second view. In that case the cover appears again in the contribution section. The line robot uses a custom clip path and leader lines in `src/robot.html` for its specific CAD image. Other featured projects use their own image automatically.
-- `systemFigure` shows the assembly. Each `design` entry has a heading, explanation and optional image record. `testFigure` is optional. Only use `readings` for the original ten-trial bottle opener chart, whose axes and units are specific to that experiment.
-- The source fields in each case study identify the course reports. Keep personal work separate from team outcomes, and label calculated, measured and proposed values accurately.
-
-## Site maintenance
-
-The shared template and homepage copy live in `src/build.js`. Edit the contact details there and replace `Arnold_Henning_Resume.pdf` with a reviewed one-page version as needed. Homepage credentials, availability and résumé dates require a personal review each term. Keep the custom domain in `CNAME`. Fonts and icons are self-hosted, with notices in `assets/licenses.txt`.
-
-After a release, check the Pages build, open a direct project URL, test the email and LinkedIn links and verify the résumé on desktop and mobile. Retain previous commits so the site can be restored.
+See the [maintenance guide](.github/MAINTENANCE.md) for local setup, project updates and release checks. [Third-party notices](assets/licenses.txt) cover the fonts and icons.
