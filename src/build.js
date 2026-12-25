@@ -124,8 +124,9 @@ ${directory?'<a class="action all" href="/projects/">View All Engineering Projec
 <section class="skills"><div class="wrap">${heading('02','Skills','Technical capabilities')}<div class="groups">${skills()}</div></div></section>
 <div class="wrap background" id="about">
 <section>${heading('03','About','The mind behind it all')}
-<p>I learn the most when a mechanism behaves differently on the bench than it did in CAD. I start by isolating the part that’s causing trouble, then use a quick prototype to test the change.</p>
-<p>I’m especially curious about how loads and flow affect the design of propulsion hardware and turbomachinery. Outside the lab, I build and fly FPV drones, play baseball and photograph aircraft at airshows.</p></section>
+<p>I enjoy taking ideas beyond the drawing board through hands-on engineering: developing concepts in CAD, simulating performance, bringing designs to life through fabrication, and identifying opportunities for improvement through testing and iterations.</p>
+<p>I am particularly interested in aerospace, defence and motorsport applications, where performance and practical engineering come together. I’m fascinated by how mechanical systems behave; especially how mechanical loads and fluid dynamics influence the design of propulsion systems and vehicles.</p>
+<p>Through personal and academic projects, I'm continually developing my engineering skills and seeking to apply theoretical knowledge to practical challenges. Outside the lab, I enjoy airshow photography and playing sports.</p></section>
 <section>${heading('04','Background','Experience and credentials')}
 <ol class="timeline"><li><span>2025 – 2029 · Expected</span><h3>Mechanical Engineering Co-op, BEng</h3>McMaster University · Hamilton, ON</li>
 <li><span>September 2026</span><h3>Introduction to Ansys Fluent</h3>Ansys Innovation Course · CFD workflow and interface</li>
