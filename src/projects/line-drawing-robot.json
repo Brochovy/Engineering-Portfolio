@@ -24,9 +24,9 @@
     ["Locating the front wheel","The front wheel hub is connected to the axle using a M3 set screw and nut. The hub included a nut pocket, and the set screw was fastened onto a flat section on the axle. My GD&T drawing follows the specification that the axle needs to be concentric with the outer wheel circumference, and that the wheel must be circular for smooth and accurate operation.",["wheel","Dimensioned wheel drawing and section A–A with bore fit, position and form tolerances in millimetres.","The section shows the hub wall and nut pocket. The position callout locates the fastener relative to the wheel."]]
   ],
   "iterations": [
-    ["Drive torque","The stepper could not supply enough torque. A stronger continuous servo solved the torque problem but removed the step count we had planned to use for distance."],
-    ["Gear mesh","The printed compound gears on the encoder ground against each other. After several attempts to improve the mesh, we calibrated timed travel instead."],
-    ["Clearance and stiffness","The cam struck the chassis. I lengthened the mounting legs, then thickened and braced the marker sleeve after it broke during a test drive."],
+    ["Drive Torque","The initial stepper drive motor could not supply enough torque. A stronger continuous-rotation servo solved the torque problem but removed the step count we had planned to use for distance."],
+    ["Gear mesh","Following the motor change, we decided to use an encoder for distance measurement. However, the 3D-printed compound gears on the encoder ground against each other. After several failed attempts to improve the mesh, we moved away from this idea and used calibrated timed travel instead."],
+    ["Clearance and stiffness","Initially, the cam struck the chassis. I lengthened the mounting legs, then thickened and braced the marker sleeve after it broke during a test drive."],
     ["Spring preload","With two springs, the chassis jumped when the marker lifted. Removing one kept the marker in contact with the cam and the wheels on the paper."]
   ],
   "testing": "I measured motor performance on the same four-cell supply used in the robot. The team’s torque–speed fit gave an estimated 0.307 N·m at the calculated shaft speed. That figure extrapolates below the plotted test speeds. The earlier 0.01256 N·m estimate covered the minimum torque to start moving, so the two values describe different conditions.",
