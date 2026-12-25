@@ -108,7 +108,7 @@ page('/','Arnold Henning | Mechanical Engineering Portfolio','Mechanical enginee
 <div class="intro">
 <div class="eyebrow">Mechanical Engineering <span>/</span> McMaster University</div>
 <h1>Arnold Henning<span>.</span></h1>
-<p class="position">Mechanical design, from CAD to the test bench.</p>
+<p class="position">Mechanical design, from CAD to testing.</p>
 <p class="statement">I’m a second-year engineering student interested in propulsion and mechanisms for aerospace, defence and motorsport.</p>
 <div class="buttons"><a class="btn" href="#projects">Explore Projects ${icon('arrow-down')}</a><a class="btn secondary" href="#contact">Get in Touch ${icon('arrow-up-right')}</a></div>
 ${links}</div>
