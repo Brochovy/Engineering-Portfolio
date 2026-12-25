@@ -91,7 +91,7 @@ function heading(n,label,title){
 const snapshot=[
   ['graduation-cap','Education','McMaster University'],
   ['calendar-days','Academic status','Year 2 · Class of 2029'],
-  ['crosshair','Engineering focus','Propulsion & mechanisms'],
+  ['crosshair','Engineering focus','Propulsion & Mechanisms'],
   ['award','Level 1 GPA','11.8 / 12']
 ];
 function skills(){
