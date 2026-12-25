@@ -17,7 +17,7 @@
   ],
   "problem": "We decided that accurate straight travel and line placement was the primary goal. Therefore, the marker had to touch down and lift without disturbing the robot’s path. As secondary goals, we wanted a small, light machine with few parts to manufacture.",
   "system": "A push-button starts the Arduino Micro sequence. A continuous-rotation servo turns both front wheels through a 1:1 gear pair and a common metal axle. A second, positional servo turns the cam. A spring holds the marker follower against its surface. Four AA cells power the system.",
-  "systemFigure": ["robot-assembly-v2","Robot assembly drawing with component numbers, dimensions and parts list.","The front axle (8) carries the driven wheels (7). The marker assembly (12) sits at the opposite end of the chassis."],
+  "systemFigure": ["robot-assembly-v2","Robot assembly drawing with component numbers, dimensions and parts list.","The front axle (8) carries the driven wheels (7). The marker assembly (12) sits at the back of the chassis."],
   "design": [
     ["Setting line length in code","I used t = d / v to convert each travel distance d into a motor run time t. At the measured speed of 33.85 mm/s, a 16 mm wheel radius gives an angular speed of 2.12 rad/s, or 0.337 rev/s, assuming no slip. The 1:1 transmission gives the same speed at the servo shaft."],
     ["Controlling marker travel","The cam radius changes by 8 mm over 120° of rotation. That profile converts a servo command into vertical motion, while an M3 bolt lets me change the marker without rebuilding the holder.",["cam","Cam, follower and pink marker within the vertical guide.","The cam lifts the marker inside its sleeve. Spring preload keeps the follower in contact."]],
