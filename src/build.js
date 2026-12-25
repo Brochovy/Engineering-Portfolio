@@ -132,7 +132,7 @@ ${directory?'<a class="action all" href="/projects/">View All Engineering Projec
 <li><span>2019 – 2024</span><h3>Co-founder, ByeBroers</h3>Financial oversight and customer service for a small family business in South Africa</li></ol></section>
 </div>
 <section id="contact" class="dark"><div class="wrap"><div>${heading('05','Contact','Let’s connect.')}
-<p>I’m based in Oakville, Ontario, and available for a four-month engineering internship starting in May 2027.</p></div>
+<p>I’m based in Oakville, Ontario, and I'm available for a four-month engineering internship/Co-op starting in May 2027.</p></div>
 <div><a class="btn" href="mailto:${email}">${icon('mail')}${email}</a>${links}</div></div></section>`);
 
 const crumbs=title=>`<nav class="wrap crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / ${title?'<a href="'+gallery+'">Projects</a> / ':''}<span>${esc(title||'Projects')}</span></nav>`;
