@@ -189,7 +189,7 @@ function study(p){
   ${section('contribution','My contribution',list(p.contribution),p.hero?figure(p.cover):'')}
   ${section('problem','The challenge',paragraph(p.problem))}
   ${section('system','How it works',paragraph(p.system),(hasModel?modelViewer(p,model):'')+figure(p.systemFigure))}
-  ${section('design','Engineering approach',p.design.map(([title,body,asset])=>`<div class="decision ${asset?'paired':''}"><div><h3>${esc(title)}</h3>${paragraph(body)}</div>${asset?figure(asset):''}</div>`).join(''))}
+  ${section('design','Engineering approach',p.design.map(([title,body,asset,layout])=>`<div class="decision ${asset||layout==='compact'?'paired':''}"><div><h3>${esc(title)}</h3>${paragraph(body)}</div>${asset?figure(asset):''}</div>`).join(''))}
   ${section('iterations','Design iterations',`<ol>${p.iterations.map(([title,body])=>`<li><h3>${esc(title)}</h3>${paragraph(body)}</li>`).join('')}</ol>`)}
   ${section('testing','Testing and limitations',paragraph(p.testing),p.readings?chart(p.readings):p.testFigure?figure(p.testFigure):'')}
   ${section('results','Results and conclusions',`<table><thead><tr><th scope="col">Measure</th><th scope="col">Result</th><th scope="col">Assessment</th></tr></thead><tbody>${p.results.map(row=>`<tr><th scope="row">${esc(row[0])}</th><td>${esc(row[1])}</td><td>${esc(row[2])}</td></tr>`).join('')}</tbody></table>`)}
