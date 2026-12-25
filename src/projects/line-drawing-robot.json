@@ -29,7 +29,7 @@
     ["Clearance and stiffness","Initially, the cam struck the chassis. I lengthened the mounting legs, then thickened and braced the marker sleeve after it broke during a test drive."],
     ["Spring preload","With two springs, the chassis jumped when the marker lifted. Removing one kept the marker in contact with the cam and the wheels on the paper."]
   ],
-  "testing": "I measured motor performance on the same four-cell supply used in the robot. The team’s torque–speed fit gave an estimated 0.307 N·m at the calculated shaft speed. That figure extrapolates below the plotted test speeds. The earlier 0.01256 N·m estimate covered the minimum torque to start moving, so the two values describe different conditions.",
+  "testing": "The main limitation found in our final testing was that the robot distance depended on the speed which depended on the battery voltage. As the batteries got depleted, the distance moved per time interval decreased, reducing the accuracy of the overall robot. This could be solved by moving back to an encoder setup but using metal or laser-cut gears to improve meshing. Using infra-red or laser measuring devices is also a good alternative.",
   "testFigure": ["pattern","Red lines crossing the printed scoring zones on the final paper test sheet.","The final run earned full marks for line placement. The score describes this pattern and supply condition."],
   "results": [
     ["Line placement","5/5","Full marks on the prescribed pattern."],
