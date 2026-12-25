@@ -147,7 +147,23 @@ function chart(values){
   ${values.map(point).join('')}<text x="289" text-anchor="middle" y="275">Trial number</text></svg>
   <figcaption>Peak force when the meter signalled 2 N·m. Trial 9 had the highest reading.</figcaption><details><summary>View readings in newtons</summary>${values.map(v=>v.toFixed(2)).join(' · ')}</details></figure>`;
 }
+function modelViewer(p, file){
+  const button=(key,label,glyph)=>`<button type="button" data-action="${key}" aria-label="${label}" title="${label}" disabled>${icon(glyph)}</button>`;
+  return `<div id="model" class="cad" role="region" aria-label="${esc(p.title)} 3D viewer" tabindex="-1">
+    <div class="cadBar"><strong>${icon('box')} 3D model</strong><div>
+      ${button('out','Zoom out','zoom-out')}${button('in','Zoom in','zoom-in')}
+      ${button('reset','Reset view','crosshair')}${button('full','Enter fullscreen','expand')}
+    </div></div>
+    <div class="stage"><canvas tabindex="0" aria-label="${esc(p.title)}. Arrow keys pan, Shift and arrows rotate, plus and minus zoom, Home resets."></canvas>
+      <div role="status">Loading 3D model…</div></div>
+    <div class="cadHint"><span>Drag to rotate · Scroll to zoom · Right-drag to pan</span><span>Drag to rotate · Pinch to zoom · Two fingers to pan</span></div>
+    <a hidden href="${file}" download>Download 3D model (.glb)</a>
+    <script type="module" src="/assets/model.js?v=${createHash('sha256').update(read('assets/model.js')).digest('hex').slice(0,12)}"></script>
+  </div>`;
+}
 function study(p){
+  const model='/assets/models/'+p.slug+'.glb';
+  const hasModel=existsSync('.'+model);
   const navigation={overview:'Overview',contribution:'My contribution',design:'Design',iterations:'Iterations',testing:'Testing',results:'Results',reflection:'Reflection'};
   let count=0;
   function section(id,title,content,media='',className=''){
@@ -163,7 +179,7 @@ function study(p){
   <div class="wrap split"><div>
   <div class="eyebrow">${esc(p.category)}</div><h1>${esc(p.title)}</h1><p>${esc(p.lead)}</p>
   <div class="meta">${info.map(([glyph,s])=>`<span>${icon(glyph)}${esc(s)}</span>`).join('')}</div>
-  <div class="course">${esc(p.course)} <span>${esc(p.status)}</span></div></div>
+  <div class="course">${esc(p.course)} <span>${esc(p.status)}</span>${hasModel?`<a class="cadLink" href="#model">${icon('box')} View 3D model ${icon('arrow-down')}</a>`:''}</div></div>
   ${figure([...(p.hero||p.cover).slice(0,2)],true)}</div></div>
   <nav class="toc" aria-label="In this project"><div class="wrap">${Object.entries(navigation).map(([id,label])=>`<a href="#${id}">${label}</a>`).join('')}</div></nav>
   <div class="wrap study">
@@ -172,7 +188,7 @@ function study(p){
     <div class="tags">${(p.skills || p.tags).map(t=>'<span>'+esc(t)+'</span>').join('')}</div></div></div>`)}
   ${section('contribution','My contribution',list(p.contribution),p.hero?figure(p.cover):'')}
   ${section('problem','The challenge',paragraph(p.problem))}
-  ${section('system','How it works',paragraph(p.system),figure(p.systemFigure))}
+  ${section('system','How it works',paragraph(p.system),(hasModel?modelViewer(p,model):'')+figure(p.systemFigure))}
   ${section('design','Engineering approach',p.design.map(([title,body,asset])=>`<div class="decision ${asset?'paired':''}"><div><h3>${esc(title)}</h3>${paragraph(body)}</div>${asset?figure(asset):''}</div>`).join(''))}
   ${section('iterations','Design iterations',`<ol>${p.iterations.map(([title,body])=>`<li><h3>${esc(title)}</h3>${paragraph(body)}</li>`).join('')}</ol>`)}
   ${section('testing','Testing and limitations',paragraph(p.testing),p.readings?chart(p.readings):p.testFigure?figure(p.testFigure):'')}

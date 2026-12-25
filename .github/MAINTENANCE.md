@@ -48,3 +48,11 @@ The shared template and homepage copy live in `src/build.js`. Edit the contact d
 Review `git status --short` and the staged diff. Commit the source and generated files together. GitHub Pages serves the root of `main` directly. A push to `main` publishes files as committed. Editing a JSON record alone leaves the published HTML unchanged. Preserve `.nojekyll` and `CNAME`.
 
 After a release, check the Pages build, open a direct project URL, test the email and LinkedIn links and verify the résumé on desktop and mobile. Retain previous commits so the site can be restored.
+
+## Interactive assemblies
+
+Add a self-contained, uncompressed GLB in `assets/models/` with the same basename as the project JSON, then run `npm run build`. The generator adds the hero shortcut and viewer when it finds the file. Remove unused GLBs when retiring a project. Published models are publicly downloadable.
+
+The viewer in `assets/model.js` fits the model automatically. Use the optional `views` entry to set the opening camera direction. Check the starting view, touch controls and fullscreen using `npm start`. Loading the viewer requires HTTP or HTTPS and WebGL 2.
+
+The site serves a prebuilt Three.js bundle. To rebuild only that library, run `npm ci --prefix src/three` and `npm run bundle --prefix src/three`. When upgrading Three.js, update the versioned filename in the bundle script and viewer, refresh the licence and commit the new bundle.

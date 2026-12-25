@@ -1,0 +1,5 @@
+{
+  "private": true,
+  "scripts": {"bundle":"esbuild entry.js --bundle --minify --format=esm --outfile=../../assets/three-180.js"},
+  "devDependencies":{"three":"0.180.0","esbuild":"0.25.12"}
+}

@@ -359,3 +359,33 @@ html{scroll-behavior:auto}
 .fig-cam .zoom{background:#9395ae}
 .fig-pattern .zoom{padding-bottom:46px}
 .fig-pattern .zoom span{bottom:3px}
+
+/* Interactive project assemblies */
+.course{flex-wrap:wrap;row-gap:10px}
+.course .cadLink{display:inline-flex;align-items:center;gap:6px;font:550 14px/2 Inter,sans-serif;letter-spacing:0;text-transform:none;color:#80cdf7}
+.cadLink .icon:last-child{width:14px}
+#system:has(.cad){row-gap:28px}
+.cad{grid-column:1/-1;display:flex;flex-direction:column;border-radius:10px;overflow:hidden;color:#eff7fc;background:#101e2b;isolation:isolate}
+@media(min-width:761px){.js #system .cad+figure{grid-column:2;grid-row:1}}
+.cadBar,.cadBar strong,.cadBar>div{display:flex;align-items:center}
+.cadBar{padding:8px 14px 8px 22px;justify-content:space-between;border-bottom:1px solid #304558}
+.cadBar strong{font-size:15px;gap:9px;font-weight:580}
+.cadBar strong .icon{color:#73c7f6;width:21px;height:21px}
+.cadBar button{width:42px;height:42px;display:grid;place-items:center;border-radius:5px;color:#d5e4ee}
+.cadBar button:hover,.cadBar button:focus-visible{background:#274359;color:white}
+.cadBar button:last-child{margin-left:8px;border:1px solid #456074}
+.stage{height:clamp(300px,51vh,580px);position:relative;background:radial-gradient(ellipse,#31495e,#162737)}
+.stage:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#adcfea0b 1px,transparent 1px),linear-gradient(90deg,#adcfea0b 1px,transparent 1px);background-size:36px 36px;background-position:center}
+.stage canvas,.stage [role=status]{position:absolute;inset:0;width:100%;height:100%}
+.stage canvas{cursor:grab;outline-offset:-3px}
+.stage canvas:active{cursor:grabbing}
+.stage [role=status]:not([hidden]){display:grid;place-items:center;text-align:center;padding:18px}
+.cadHint,.cad>a{font-size:13px;text-align:center;padding:11px;color:#c1d3e0}
+.cad>a{color:#86d5ff;text-decoration:underline}
+.cadHint span+span{display:none}
+@media(pointer:coarse){.cadHint span:first-child{display:none}.cadHint span+span{display:inline}}
+@media(max-width:530px){.cadBar{padding:7px}.cadBar strong{font-size:14px;gap:5px}.cadBar button{width:38px}.cadBar button:last-child{margin-left:2px}.cadHint{font-size:12px}.stage{height: min(88vw,46svh)}}
+.cad.expanded{position:fixed;inset:0;z-index:1000;border-radius:0;width:100%;height:100%}
+.cad.expanded .stage{flex:1;height:auto}
+html:has(.cad.expanded){overflow:hidden}
+html:not(.js) :is(.cadLink,.cad){display:none}

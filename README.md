@@ -35,6 +35,6 @@ I study mechanical engineering at McMaster University. I design mechanisms in CA
 
 ## Website source
 
-[Project records](src/projects/) feed a [static site generator](src/build.js). GitHub Pages serves the generated HTML from `main`. The site uses plain CSS and JavaScript and has no runtime dependencies.
+[Project records](src/projects/) feed a [static site generator](src/build.js). GitHub Pages serves the generated HTML from `main`. Project pages load a self-hosted [Three.js](assets/three-LICENSE.txt) viewer on demand for interactive CAD assemblies.
 
 See the [maintenance guide](.github/MAINTENANCE.md) for local setup, project updates and release checks. [Third-party notices](assets/licenses.txt) cover the fonts and icons.

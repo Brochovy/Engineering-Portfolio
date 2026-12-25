@@ -12,7 +12,7 @@
 <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
 <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/inter.woff2" crossorigin>
 
-<link rel="stylesheet" href="/assets/site.css?v=d647681dc508"><script src="/assets/site.js" defer></script>
+<link rel="stylesheet" href="/assets/site.css?v=d732958d3606"><script src="/assets/site.js" defer></script>
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header><div class="wrap bar"><a class="brand" href="/"><img width="41" height="28" src="/assets/mark.svg" alt="">Arnold Henning</a>
@@ -43,7 +43,10 @@
   <path d="M12 17h.01" />
   <path d="M16 17h.01" /></svg>Sep – Dec 2026</span><span><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="5" />
   <path d="M20 21a8 8 0 0 0-16 0" /></svg>Mechanical design, assembly, programming and test lead</span></div>
-  <div class="course">MECHENG 2C04 <span>Prototype tested</span></div></div>
+  <div class="course">MECHENG 2C04 <span>Prototype tested</span><a class="cadLink" href="#model"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" />
+  <path d="m3.3 7 8.7 5 8.7-5" />
+  <path d="M12 22V12" /></svg> View 3D model <svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14" />
+  <path d="m19 12-7 7-7-7" /></svg></a></div></div>
   <figure class="fig-robot-cad"><a class="zoom" href="/assets/media/robot-cad.jpg" aria-label="Enlarge — Final CAD assembly showing the marker sleeve, battery pack and front axle gears."><picture><source type="image/webp" srcset="/assets/media/robot-cad-sm.webp 640w, /assets/media/robot-cad.webp 764w" sizes="(max-width: 760px) 100vw, 600px"><img src="/assets/media/robot-cad.jpg" alt="Final CAD assembly showing the marker sleeve, battery pack and front axle gears." fetchpriority="high" decoding="async"></picture><span><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 15 6 6" />
   <path d="m15 9 6-6" />
   <path d="M21 16v5h-5" />
@@ -66,7 +69,35 @@
   <path d="M3 8V3h5" />
   <path d="M9 9 3 3" /></svg></span></a><figcaption>The physical build uses rubber bands on the wheels for traction. The push-button beside the batteries starts the programmed run.</figcaption></figure></section>
   <section id="problem" class="part  "><div><h2><span>03</span>The challenge</h2><p>We decided that accurate straight travel and line placement was the primary goal. Therefore, the marker had to touch down and lift without disturbing the robot’s path. As secondary goals, we wanted a small, light machine with few parts to manufacture.</p></div></section>
-  <section id="system" class="part paired "><div><h2><span>04</span>How it works</h2><p>A push-button starts the Arduino Micro sequence. The continuous-rotation servo motor turns both front wheels through a 1:1 gear drive and a common metal axle. A second, 5g positional servo turns the cam, which controls the marker mechanism. A spring holds the marker follower against the cam wheel. The system is powered by four AA batteries.</p></div><figure class="fig-robot-assembly-v2"><a class="zoom" href="/assets/media/robot-assembly-v2.jpg" aria-label="Enlarge — Robot assembly drawing with component numbers, dimensions and parts list."><picture><source type="image/webp" srcset="/assets/media/robot-assembly-v2-sm.webp 640w, /assets/media/robot-assembly-v2.webp 3672w" sizes="(max-width: 760px) 100vw, 600px"><img src="/assets/media/robot-assembly-v2.jpg" alt="Robot assembly drawing with component numbers, dimensions and parts list." loading="lazy" decoding="async"></picture><span><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 15 6 6" />
+  <section id="system" class="part paired "><div><h2><span>04</span>How it works</h2><p>A push-button starts the Arduino Micro sequence. The continuous-rotation servo motor turns both front wheels through a 1:1 gear drive and a common metal axle. A second, 5g positional servo turns the cam, which controls the marker mechanism. A spring holds the marker follower against the cam wheel. The system is powered by four AA batteries.</p></div><div id="model" class="cad" role="region" aria-label="Line Drawing Robot 3D viewer" tabindex="-1">
+    <div class="cadBar"><strong><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" />
+  <path d="m3.3 7 8.7 5 8.7-5" />
+  <path d="M12 22V12" /></svg> 3D model</strong><div>
+      <button type="button" data-action="out" aria-label="Zoom out" title="Zoom out" disabled><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8" />
+  <line x1="21" x2="16.65" y1="21" y2="16.65" />
+  <line x1="8" x2="14" y1="11" y2="11" /></svg></button><button type="button" data-action="in" aria-label="Zoom in" title="Zoom in" disabled><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8" />
+  <line x1="21" x2="16.65" y1="21" y2="16.65" />
+  <line x1="11" x2="11" y1="8" y2="14" />
+  <line x1="8" x2="14" y1="11" y2="11" /></svg></button>
+      <button type="button" data-action="reset" aria-label="Reset view" title="Reset view" disabled><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" />
+  <line x1="22" x2="18" y1="12" y2="12" />
+  <line x1="6" x2="2" y1="12" y2="12" />
+  <line x1="12" x2="12" y1="6" y2="2" />
+  <line x1="12" x2="12" y1="22" y2="18" /></svg></button><button type="button" data-action="full" aria-label="Enter fullscreen" title="Enter fullscreen" disabled><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 15 6 6" />
+  <path d="m15 9 6-6" />
+  <path d="M21 16v5h-5" />
+  <path d="M21 8V3h-5" />
+  <path d="M3 16v5h5" />
+  <path d="m3 21 6-6" />
+  <path d="M3 8V3h5" />
+  <path d="M9 9 3 3" /></svg></button>
+    </div></div>
+    <div class="stage"><canvas tabindex="0" aria-label="Line Drawing Robot. Arrow keys pan, Shift and arrows rotate, plus and minus zoom, Home resets."></canvas>
+      <div role="status">Loading 3D model…</div></div>
+    <div class="cadHint"><span>Drag to rotate · Scroll to zoom · Right-drag to pan</span><span>Drag to rotate · Pinch to zoom · Two fingers to pan</span></div>
+    <a hidden href="/assets/models/line-drawing-robot.glb" download>Download 3D model (.glb)</a>
+    <script type="module" src="/assets/model.js?v=acc29b08901f"></script>
+  </div><figure class="fig-robot-assembly-v2"><a class="zoom" href="/assets/media/robot-assembly-v2.jpg" aria-label="Enlarge — Robot assembly drawing with component numbers, dimensions and parts list."><picture><source type="image/webp" srcset="/assets/media/robot-assembly-v2-sm.webp 640w, /assets/media/robot-assembly-v2.webp 3672w" sizes="(max-width: 760px) 100vw, 600px"><img src="/assets/media/robot-assembly-v2.jpg" alt="Robot assembly drawing with component numbers, dimensions and parts list." loading="lazy" decoding="async"></picture><span><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 15 6 6" />
   <path d="m15 9 6-6" />
   <path d="M21 16v5h-5" />
   <path d="M21 8V3h-5" />
