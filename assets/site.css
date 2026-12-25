@@ -110,7 +110,7 @@ header{position:sticky;top:0;z-index:10;border-bottom:1px solid #30404e}
 .feature h3{font-size:29px}
 .feature p{font-size:16px}
 .all{margin-top:32px}
-.skills,.more,.toc{background:white;border-block:1px solid var(--line)}
+.skills,.more{background:white;border-block:1px solid var(--line)}
 .skills,.background,.more{padding-block:88px}
 .groups{display:grid;grid-template-columns:repeat(4,1fr)}
 .groups article{display:flex;flex-direction:column;padding:4px 26px 4px 0}
@@ -138,7 +138,10 @@ footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:2
 footer b{color:white;display:block;font-weight:620;font-size:17px}
 footer small{font-size:13px}
 .crumbs{flex-wrap:wrap;padding-block:15px;gap:12px;font-size:14px;color:#526777}
-.projectHero .split{gap:6%;padding-block:44px}
+.projectHero .crumbs{color:#93a9ba;padding-block:20px 0}
+.projectHero .crumbs a{color:#c5d4df}
+.projectHero .crumbs a:hover{color:#80d1ff}
+.projectHero .split{gap:6%;padding-block:26px 44px}
 .projectHero h1,.directory h1,.missing h1{font-size:clamp(36px,3.8vw,54px)}
 .projectHero p{margin-top:16px}
 .meta{flex-wrap:wrap;gap:12px 24px;margin:22px 0 18px;font-size:15px}
@@ -154,7 +157,7 @@ footer small{font-size:13px}
 .projectHero img{height:auto;max-height:370px;width:100%}
 .projectHero .fig-robot-cad .zoom{background:#9294ad}
 .projectHero .fig-gripper .zoom{background:#303744}
-.toc .wrap{display:flex;gap:8px 28px;flex-wrap:wrap;justify-content:space-between}
+.toc .wrap{display:flex;gap:8px 28px;flex-wrap:wrap;justify-content:space-between;border-bottom:1px solid var(--line)}
 .toc a{display:block;padding:16px 0 14px;color:var(--surface);font-size:14px;font-weight:580;border-bottom:2px solid transparent}
 .toc a:hover,.toc a[aria-current]{color:var(--link);border-color:var(--blue);text-decoration:none}
 .study{padding-block:10px 36px}
@@ -305,7 +308,7 @@ h2{font-size:30px}
 #contact .links{justify-content:start}
 footer .wrap{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
 .crumbs{font-size:12px;gap:8px}
-.projectHero .split{padding-block:32px;gap:24px}
+.projectHero .split{padding-block:22px 32px;gap:24px}
 .projectHero img{height:auto;max-height:320px}
 .meta{font-size:14px}
 .projectHero p{font-size:16px}

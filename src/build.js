@@ -152,8 +152,9 @@ function study(p){
   const related=projects.filter(q=>q!==p).sort((a,b)=>relevance(b)-relevance(a)).slice(0,2);
   const info=[['users',p.team],['calendar-days',p.dates],['user-round',p.role]];
   page(p.url,p.title+' | Arnold Henning',p.lead,`
+  <div class="dark projectHero">
   ${crumbs(p.title)}
-  <div class="dark projectHero"><div class="wrap split"><div>
+  <div class="wrap split"><div>
   <div class="eyebrow">${esc(p.category)}</div><h1>${esc(p.title)}</h1><p>${esc(p.lead)}</p>
   <div class="meta">${info.map(([glyph,s])=>`<span>${icon(glyph)}${esc(s)}</span>`).join('')}</div>
   <div class="course">${esc(p.course)} <span>${esc(p.status)}</span></div></div>
