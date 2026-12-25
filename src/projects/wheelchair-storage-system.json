@@ -2,6 +2,7 @@
   "order": 2, "title": "Wheelchair Storage System", "category": "Assistive technology",
   "course": "ENGINEER 1P13", "dates": "Jan – Apr 2026", "team": "Team project", "status": "Prototype tested",
   "role": "Team manager, lead CAD designer and assembler",
+  "skills": ["Autodesk Inventor", "Engineering drawings", "3D printing", "Mechanical assembly", "Accessibility testing"],
   "tags": ["Inventor", "3D printing", "Prototyping"],
   "evidence": {"design":"Autodesk Inventor assemblies", "build":"3D-printing and fitting", "testing":"Accessibility trials"},
   "objective": "Our team built a wheelchair-mounted compartment that opens with a palm press so a user with limited dexterity can reach everyday items.",

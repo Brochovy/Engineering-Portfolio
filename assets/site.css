@@ -173,6 +173,11 @@ footer small{font-size:13px}
 .part ul li+li{margin-top:12px}
 .part li::marker{color:var(--blue)}
 .paired{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:6%}
+#overview{align-items:start}
+.projectSkills{margin-top:14px;padding:20px;border:1px solid var(--line);background:#fff;border-radius:8px}
+.projectSkills h3{font-size:18px}
+.projectSkills .tags{margin:12px 0 0}
+.projectSkills .tags span{font-size:13px}
 .metrics{display:flex;justify-content:space-evenly;text-align:center;border:1px solid var(--line);background:#fff;padding:24px 6px;border-radius:8px}
 .metrics div{display:flex;flex:1;flex-direction:column-reverse;justify-content:flex-end;padding-inline:10px}
 .metrics div+div{border-left:1px solid var(--line)}

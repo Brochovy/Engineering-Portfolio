@@ -167,7 +167,9 @@ function study(p){
   ${figure([...(p.hero||p.cover).slice(0,2)],true)}</div></div>
   <nav class="toc" aria-label="In this project"><div class="wrap">${Object.entries(navigation).map(([id,label])=>`<a href="#${id}">${label}</a>`).join('')}</div></nav>
   <div class="wrap study">
-  ${section('overview','Overview',paragraph(p.overview),`<dl class="metrics">${p.metrics.map(([number,label])=>`<div><dt>${esc(label)}</dt><dd>${esc(number)}</dd></div>`).join('')}</dl>`)}
+  ${section('overview','Overview',paragraph(p.overview),`<div><dl class="metrics">${p.metrics.map(([number,label])=>`<div><dt>${esc(label)}</dt><dd>${esc(number)}</dd></div>`).join('')}</dl>
+    <div class="projectSkills"><h3>Technical Skills &amp; Tools</h3>
+    <div class="tags">${(p.skills || p.tags).map(t=>'<span>'+esc(t)+'</span>').join('')}</div></div></div>`)}
   ${section('contribution','My contribution',list(p.contribution),p.hero?figure(p.cover):'')}
   ${section('problem','The challenge',paragraph(p.problem))}
   ${section('system','How it works',paragraph(p.system),figure(p.systemFigure))}

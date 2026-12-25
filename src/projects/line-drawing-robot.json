@@ -2,6 +2,7 @@
   "order": 1, "title": "Line Drawing Robot", "category": "Robotics / Mechanism design",
   "course": "MECHENG 2C04", "dates": "Sep – Dec 2026", "team": "Two-person team", "status": "Prototype tested",
   "role": "Mechanical design, assembly, programming and test lead",
+  "skills": ["CAD modelling", "Assembly drawings", "GD&T", "Arduino Micro", "Servo control", "Motor testing", "Travel calibration"],
   "tags": ["CAD", "GD&T", "Arduino", "Bench testing"],
   "evidence": {"design":"GD&T and Assembly Drawings", "analysis":"Motor torque and speed", "build":"Mechanical assembly", "testing":"Motor testing and travel calibration"},
   "objective": "I designed and programmed a compact robot to draw a prescribed pattern on paper. It scored 5/5 for line accuracy in the final test.",
