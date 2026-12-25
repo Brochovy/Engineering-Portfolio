@@ -78,8 +78,9 @@ ${detail?`<dialog aria-label="Enlarged engineering figure"><div class="tools"><b
 </body></html>`);
 }
 function card(p,strong=false){
+  const thumbnail = p.hero || p.cover;
   return `<a href="${p.url}" class="card ${strong?'feature':''}" data-caps="${Object.keys(p.evidence).join(' ')}">
-  <div class="thumb ${p.cover[0]}">${photo(p.cover)}</div>
+  <div class="thumb ${thumbnail[0]}">${photo(thumbnail)}</div>
   <div class="copy"><span class="label">${esc(p.category)}</span><h3>${esc(p.title)}</h3>
   <p>${esc(p.objective)}</p><p class="role"><b>My role</b> · ${esc(p.role)}</p>
   <div class="tags">${p.tags.map(t=>'<span>'+esc(t)+'</span>').join('')}</div>
