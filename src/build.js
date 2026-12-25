@@ -175,7 +175,6 @@ function study(p){
   ${section('testing','Testing and limitations',paragraph(p.testing),p.readings?chart(p.readings):p.testFigure?figure(p.testFigure):'')}
   ${section('results','Results and conclusions',`<table><thead><tr><th scope="col">Measure</th><th scope="col">Result</th><th scope="col">Assessment</th></tr></thead><tbody>${p.results.map(row=>`<tr><th scope="row">${esc(row[0])}</th><td>${esc(row[1])}</td><td>${esc(row[2])}</td></tr>`).join('')}</tbody></table>`)}
   ${section('reflection','What I would do next',paragraph(p.reflection))}
-  ${section('sources','References and acknowledgements',paragraph(p.references))}
   </div><section class="more"><div class="wrap">${related.length?'<h2>Related projects</h2>':''}
   <div>${related.map(q=>`<a href="${q.url}">${photo(q.cover)}${esc(q.title)} ${icon('arrow-up-right')}</a>`).join('')}</div>
   <a class="action" href="${gallery}">${icon('arrow-left')} Back to projects</a></div></section>`,p);
