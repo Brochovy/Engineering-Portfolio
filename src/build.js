@@ -73,7 +73,7 @@ ${path==='/'&&featured.hero?.[0]==='robot-cad'?'<link rel="preload" as="image" h
 <nav aria-label="Primary" id="navigation"><a href="${gallery}" ${path.startsWith('/projects/')?'aria-current="true"':''}>Projects</a><a href="/#about">About</a><a href="/#contact">Contact</a>${resume}</nav></div></header>
 <main id="main">${body}</main>
 <footer><div class="wrap"><div><b>Arnold Henning</b><span>Mechanical Engineering Student</span></div>
-<a href="mailto:${email}">${email}</a>${linkedin}<small>© ${new Date().getFullYear()} Arnold Henning</small></div></footer>
+${path==='/'?'':`<a href="mailto:${email}">${email}</a>${linkedin}`}<small>© ${new Date().getFullYear()} Arnold Henning</small></div></footer>
 ${detail?`<dialog aria-label="Enlarged engineering figure"><div class="tools"><button aria-label="Zoom out">${icon('zoom-out')}</button><button aria-label="Zoom in">${icon('zoom-in')}</button><button aria-label="Close image" autofocus>${icon('x')}</button></div><div class="viewer" tabindex="0" role="region" aria-label="Use arrow keys to pan enlarged image"><img alt=""></div><p id="caption"></p></dialog>`:''}
 </body></html>`);
 }
