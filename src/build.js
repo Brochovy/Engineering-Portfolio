@@ -139,7 +139,11 @@ ${directory?'<a class="action all" href="/projects/">View All Engineering Projec
 <div><a class="btn" href="mailto:${email}">${icon('mail')}${email}</a>${links}</div></div></section>`);
 
 const crumbs=title=>`<nav class="wrap crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / ${title?'<a href="'+gallery+'">Projects</a> / ':''}<span>${esc(title||'Projects')}</span></nav>`;
-const figure=([id,alt,caption],primary=false)=>`<figure class="fig-${id}"><a class="zoom" href="/assets/media/${id}.jpg" aria-label="Enlarge — ${esc(alt)}">${photo([id,alt],primary)}<span>${icon('expand')}</span></a>${caption?'<figcaption>'+esc(caption)+'</figcaption>':''}</figure>`;
+const figure=([id,alt,caption],primary=false)=>{
+  const svg=existsSync('assets/media/'+id+'.svg');
+  const url='/assets/media/'+id+(svg?'.svg':'.jpg');
+  return `<figure class="fig-${id}"><a class="zoom" href="${url}" aria-label="Enlarge — ${esc(alt)}">${svg?`<img src="${url}" alt="${esc(alt)}" loading="lazy">`:photo([id,alt],primary)}<span>${icon('expand')}</span></a>${caption?'<figcaption>'+esc(caption)+'</figcaption>':''}</figure>`;
+};
 const list=items=>'<ul>'+items.map(s=>'<li>'+esc(s)+'</li>').join('')+'</ul>';
 function chart(values){
   const point=(v,i)=>`<circle cx="${68+i*49}" cy="${35+(12.1-v)*170}" r="5" fill="#155e85"/><text x="${68+i*49}" y="246" text-anchor="middle">${i+1}</text>`;
@@ -162,6 +166,20 @@ function modelViewer(p, file){
     <script type="module" src="/assets/model.js?v=${createHash('sha256').update(read('assets/model.js')).digest('hex').slice(0,12)}"></script>
   </div>`;
 }
+function testRun(p){
+  const [id,caption]=p.testVideo;
+  return `<div class="testRun paired">
+    <figure><video id="test-run" controls playsinline muted preload="none" poster="/assets/media/${id}.jpg" src="/assets/media/${id}.mp4" aria-describedby="run-description"></video>
+    <figcaption id="run-description">${esc(caption)}</figcaption></figure>
+    ${figure(p.testFigure)}
+  </div><p>${esc(p.testing)}</p><script src="/assets/watch.js" defer></script>`;
+}
+function iterations(items){
+  return '<ol>'+items.map(([title,body,images])=>{
+    const comparison=images?`<div class="comparison">${images.map((asset,i)=>`<div><b class="label">${i?'After':'Before'}</b>${figure(asset)}</div>`).join('')}</div>`:'';
+    return `<li><h3>${esc(title)}</h3><p>${esc(body)}</p>${comparison}</li>`;
+  }).join('')+'</ol>';
+}
 function study(p){
   const model='/assets/models/'+p.slug+'.glb';
   const hasModel=existsSync('.'+model);
@@ -180,7 +198,7 @@ function study(p){
   <div class="wrap split"><div>
   <div class="eyebrow">${esc(p.category)}</div><h1>${esc(p.title)}</h1><p>${esc(p.lead)}</p>
   <div class="meta">${info.map(([glyph,s])=>`<span>${icon(glyph)}${esc(s)}</span>`).join('')}</div>
-  <div class="course">${esc(p.course)} <span>${esc(p.status)}</span>${hasModel?`<a class="cadLink" href="#model">${icon('box')} View 3D model ${icon('arrow-down')}</a>`:''}</div></div>
+  <div class="course">${esc(p.course)} <span>${esc(p.status)}</span>${p.testVideo?'<div class="runLinks">':''}${hasModel?`<a class="cadLink" href="#model">${icon('box')} View 3D model ${icon('arrow-down')}</a>`:''}${p.testVideo?`<a href="#test-run" class="cadLink watch"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l5-3.5Z" fill="currentColor"/></svg>Watch it draw</a></div>`:''}</div></div>
   ${figure([...(p.hero||p.cover).slice(0,2)],true)}</div></div>
   <nav class="toc" aria-label="In this project"><div class="wrap">${Object.entries(navigation).map(([id,label])=>`<a href="#${id}">${label}</a>`).join('')}</div></nav>
   <div class="wrap study">
@@ -191,8 +209,8 @@ function study(p){
   ${section('problem','The challenge',paragraph(p.problem))}
   ${section('system','How it works',paragraph(p.system),(hasModel?modelViewer(p,model):'')+figure(p.systemFigure))}
   ${section('design','Engineering approach',p.design.map(([title,body,asset,layout])=>`<div class="decision ${asset||layout==='compact'?'paired':''}"><div><h3>${esc(title)}</h3>${paragraph(body)}</div>${asset?figure(asset):''}</div>`).join(''))}
-  ${section('iterations','Design iterations',`<ol>${p.iterations.map(([title,body])=>`<li><h3>${esc(title)}</h3>${paragraph(body)}</li>`).join('')}</ol>`)}
-  ${section('testing','Testing and limitations',paragraph(p.testing),p.readings?chart(p.readings):p.testFigure?figure(p.testFigure):'')}
+  ${section('iterations','Design iterations',iterations(p.iterations))}
+  ${section('testing','Testing and limitations',p.testVideo?testRun(p):paragraph(p.testing),p.testVideo?'':p.readings?chart(p.readings):p.testFigure?figure(p.testFigure):'')}
   ${section('results','Results and conclusions',`<table><thead><tr><th scope="col">Measure</th><th scope="col">Result</th><th scope="col">Assessment</th></tr></thead><tbody>${p.results.map(row=>`<tr><th scope="row">${esc(row[0])}</th><td>${esc(row[1])}</td><td>${esc(row[2])}</td></tr>`).join('')}</tbody></table>`)}
   ${section('reflection','What I would do next',paragraph(p.reflection))}
   </div><section class="more"><div class="wrap">${related.length?'<h2>Related projects</h2>':''}

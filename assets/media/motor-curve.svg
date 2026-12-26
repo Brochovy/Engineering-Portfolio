@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="630" viewBox="0 0 540 315" font-family="Arial,sans-serif" font-size="14" fill="#405564">
+<title>Experimental torque–speed curve at 6.2 V</title>
+<desc>Five measurements and the linear fit from Figure 11 of the Line Drawing Robot report. The horizontal axis starts at 0.46 revolutions per second.</desc>
+<rect width="540" height="315" fill="white"/>
+<text x="24" y="31" font-size="18" font-weight="bold" fill="#101b26">Experimental torque–speed curve</text>
+<path d="M80 56H512M80 104H512M80 152H512M80 200H512M80 248H512 M80 56V248M152 56V248M224 56V248M296 56V248M368 56V248M440 56V248M512 56V248" stroke="#d8e1e7"/>
+<path d="M80 56V248H512" fill="none" stroke="#829aaa"/>
+<g text-anchor="end">
+<text x="69" y="61">0.16</text><text x="69" y="109">0.12</text><text x="69" y="157">0.08</text><text x="69" y="205">0.04</text><text x="69" y="253">0</text>
+</g>
+<g text-anchor="middle">
+<text x="80" y="270">0.46</text><text x="152" y="270">0.48</text><text x="224" y="270">0.50</text><text x="296" y="270">0.52</text><text x="368" y="270">0.54</text><text x="440" y="270">0.56</text><text x="512" y="270">0.58</text>
+<text x="296" y="299" font-weight="bold">Speed (rev/s)</text>
+<text transform="translate(23 152) rotate(-90)" font-weight="bold">Torque (N·m)</text>
+</g>
+<text x="270" y="88" fill="#155e85" font-size="15">y = −1.2343x + 0.723</text>
+<!-- Point positions digitized from Figure 11, with the reported linear fit. -->
+<path d="M89.6 66.1L505.4 237.2" stroke="#348cbb" stroke-width="2.3"/>
+<g fill="#155e85" stroke="white" stroke-width="1.3">
+<circle cx="89.6" cy="70.3" r="4.7"/><circle cx="356.5" cy="158.6" r="4.7"/>
+<circle cx="384.6" cy="187.3" r="4.7"/><circle cx="464.2" cy="217.1" r="4.7"/><circle cx="504.8" cy="245.5" r="4.7"/>
+</g>
+</svg>
