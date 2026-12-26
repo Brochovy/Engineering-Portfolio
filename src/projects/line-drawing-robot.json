@@ -34,7 +34,7 @@
     ["Spring preload","With two springs, the chassis jumped when the marker lifted. Removing one kept the marker in contact with the cam and the wheels on the paper."]
   ],
   "testing": "The main limitation found in our final testing was that the robot distance depended on the speed which depended on the battery voltage. As the batteries got depleted, the distance moved per time interval decreased, reducing the accuracy of the overall robot. This could be solved by moving back to an encoder setup but using metal or laser-cut gears to improve meshing. Using infra-red or laser measuring devices is also a good alternative.",
-  "testVideo": ["robot-run","The robot moves across the 24″ × 36″ test sheet, lifting the marker between line segments."],
+  "testVideo": ["robot-run-wide","The robot moves across the 24″ × 36″ test sheet, lifting the marker between line segments."],
   "testFigure": ["pattern","Red lines crossing the printed scoring zones on the final paper test sheet.","The final pattern scored 5/5 for line placement."],
   "results": [
     ["Line placement","5/5","Full marks on the prescribed pattern."],
