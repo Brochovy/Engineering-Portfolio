@@ -83,7 +83,7 @@ function card(p,strong=false){
   <div class="thumb ${thumbnail[0]}">${photo(thumbnail)}</div>
   <div class="copy"><span class="label">${esc(p.category)}</span><h3>${esc(p.title)}</h3>
   <p>${esc(p.objective)}</p><p class="role"><b>My role</b> · ${esc(p.role)}</p>
-  <div class="tags">${p.tags.map(t=>'<span>'+esc(t)+'</span>').join('')}</div>
+  <div class="tags">${(p.cardTagsFirst || []).concat(p.tags).map(t=>'<span>'+esc(t)+'</span>').join('')}</div>
   <span class="action">View Project ${icon('arrow-up-right')}</span></div></a>`;
 }
 function heading(n,label,title){
