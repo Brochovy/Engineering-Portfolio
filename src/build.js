@@ -131,6 +131,7 @@ ${directory?'<a class="action all" href="/projects/">View All Engineering Projec
 <section>${heading('04','Background','Experience and credentials')}
 <ol class="timeline"><li><span>2025 – 2029 · Expected</span><h3>Mechanical Engineering Co-op, BEng</h3>McMaster University · Hamilton, ON</li>
 <li><span>September 2026</span><h3>Introduction to Ansys Fluent</h3>Ansys Innovation Course · CFD workflow and interface</li>
+<li><span>March 2025</span><h3>Assistant Baseball Coach, The Baseball Zone</h3>Taught pitching fundamentals to groups of 10 or more children aged 5 to 12 at a camp in Mississauga, ON</li>
 <li><span>2019 – 2024</span><h3>Co-founder, ByeBroers</h3>Financial oversight and customer service for a small family business in South Africa</li></ol></section>
 </div>
 <section id="contact" class="dark"><div class="wrap"><div>${heading('05','Contact','Let’s connect.')}
