@@ -54,7 +54,7 @@ async function start(){
   model.updateMatrixWorld();
   const name=file.pathname.split('/').pop();
   const views={
-    'line-drawing-robot.glb':[-1.7,0.65,1],
+    'line-drawing-robot.glb':[0.89,0.266,1],
     'bottle-opener.glb':[0.9,1.6,1.6],
     'wheelchair-storage-system.glb':[1.2,1,1.6],
     'robot-end-effector.glb':[0.8,1.4,1.6]
@@ -129,7 +129,8 @@ async function start(){
     renderer.setPixelRatio(Math.min(devicePixelRatio,2,Math.sqrt(3200000/(w*h))));
     renderer.setSize(w,h,false);
     const aspect=w/h;
-    const half=0.62*Math.max(size.x/aspect,size.y);
+    const padding=name==='line-drawing-robot.glb'?0.648:0.62;
+    const half=padding*Math.max(size.x/aspect,size.y);
     camera.left=-half*aspect;
     camera.right=half*aspect;
     camera.top=half;
