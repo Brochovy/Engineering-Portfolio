@@ -3,6 +3,7 @@
   "course": "MECHENG 2C04", "dates": "Oct – Dec 2026", "team": "Individual project", "status": "Prototype tested",
   "role": "Design, fabrication, testing and costing",
   "skills": ["Autodesk Inventor", "CAD modelling", "GD&T", "Lever calculations", "Prototyping", "Force and torque testing", "Cost analysis"],
+  "cardTagsFirst": ["CAD"],
   "tags": ["GD&T", "Force testing", "Cost analysis"],
   "evidence": {"analysis":"Lever calculations and costing", "testing":"Force and torque measurements", "design":"Slider tolerances"},
   "objective": "I built a sliding lever that packs into a small handle and measured the force needed to turn a bottle cap at 2 N·m.",
