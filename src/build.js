@@ -64,7 +64,7 @@ ${notFound?'<meta name="robots" content="noindex">':'<link rel="canonical" href=
 <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
 <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/inter.woff2" crossorigin>
 ${path==='/'&&featured.hero?.[0]==='robot-cad'?'<link rel="preload" as="image" href="/assets/media/robot-cad.webp" fetchpriority="high">':''}
-<link rel="stylesheet" href="${stylesheet}"><script src="/assets/site.js" defer></script>
+<link rel="stylesheet" href="${stylesheet}"><script src="/assets/site.js?v=${createHash('sha256').update(read('assets/site.js')).digest('hex').slice(0,12)}" defer></script>
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header><div class="wrap bar">${brand}
@@ -74,7 +74,7 @@ ${path==='/'&&featured.hero?.[0]==='robot-cad'?'<link rel="preload" as="image" h
 <main id="main">${body}</main>
 <footer><div class="wrap"><div><b>Arnold Henning</b><span>Mechanical Engineering Student</span></div>
 ${path==='/'?'':`<a href="mailto:${email}">${email}</a>${linkedin}`}<small>© ${new Date().getFullYear()} Arnold Henning</small></div></footer>
-${detail?`<dialog aria-label="Enlarged engineering figure"><div class="tools"><button aria-label="Zoom out">${icon('zoom-out')}</button><button aria-label="Zoom in">${icon('zoom-in')}</button><button aria-label="Close image" autofocus>${icon('x')}</button></div><div class="viewer" tabindex="0" role="region" aria-label="Use arrow keys to pan enlarged image"><img alt=""></div><p id="caption"></p></dialog>`:''}
+${detail?`<dialog aria-label="Enlarged engineering figure"><div class="tools"><button aria-label="Zoom out">${icon('zoom-out')}</button><button aria-label="Zoom in">${icon('zoom-in')}</button><button aria-label="Close image" autofocus>${icon('x')}</button></div><div class="viewer" tabindex="0" role="region" aria-label="Use arrow keys to pan enlarged image"><img alt=""></div><button hidden class="photoStep prev" aria-label="Previous photo">${icon('arrow-left')}</button><button hidden class="photoStep next" aria-label="Next photo">${icon('arrow-right')}</button><p id="caption" aria-live="polite"></p></dialog>`:''}
 </body></html>`);
 }
 function card(p,strong=false){

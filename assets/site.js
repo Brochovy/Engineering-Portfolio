@@ -36,7 +36,26 @@ const dialog=document.querySelector('dialog');
 if(dialog){
   const viewport=dialog.querySelector('.viewer');
   const image=viewport.querySelector('img');
-  const [less,more,close]=dialog.querySelectorAll('button');
+  const [less,more,close]=dialog.querySelectorAll('.tools button');
+  const [prev,next]=dialog.querySelectorAll('.photoStep');
+  let photos=[],index=0;
+  function showPhoto(offset){
+    index=(index+offset+photos.length)%photos.length;
+    const link=photos[index];
+    image.alt=link.querySelector('img').alt;
+    image.src=link.href;
+    dialog.querySelector('#caption').textContent=link.nextElementSibling?.textContent||image.alt;
+    zoom(1);
+    viewport.scrollTo(0,0);
+  }
+  prev.onclick=()=>showPhoto(-1);
+  next.onclick=()=>showPhoto(1);
+  dialog.addEventListener('keydown',e=>{
+    if(photos.length<2||scale>1||e.altKey||e.ctrlKey||e.metaKey)return;
+    if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;
+    e.preventDefault();
+    showPhoto(e.key==='ArrowLeft'?-1:1);
+  });
   let scale=1;
   function zoom(value){
     scale=Math.min(5,Math.max(1,value));
@@ -54,11 +73,12 @@ if(dialog){
     link.addEventListener('click',e=>{
       if(e.metaKey||e.ctrlKey||e.shiftKey)return;
       e.preventDefault();
-      image.alt=link.querySelector('img').alt;
-      image.src=link.href;
-      dialog.querySelector('p').textContent=link.nextElementSibling?.textContent||image.alt;
+      const group=link.closest('.buildPhotos');
+      photos=group?[...group.querySelectorAll('.zoom')]:[link];
+      index=photos.indexOf(link);
+      prev.hidden=next.hidden=photos.length<2;
       dialog.showModal();
-      zoom(1);
+      showPhoto(0);
     });
   }
   less.onclick=()=>zoom(scale-1);
