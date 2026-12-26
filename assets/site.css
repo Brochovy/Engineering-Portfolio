@@ -93,8 +93,9 @@ header{position:sticky;top:0;z-index:10;border-bottom:1px solid #30404e}
 .thumb img{object-position:50% 55%}
 .thumb.robot-cad img{object-fit:contain;background:#9294ad;padding-top:1%}
 .thumb.gripper img{object-fit:contain;background:#303744}
-.thumb.vault img{object-position:50% 60%}
-.card:hover .thumb img{transform:scale(1.02)}
+.thumb.vault::before{content:"";position:absolute;inset:-12%;background:url(media/vault-sm.webp) center/100% 100%;filter:blur(24px);opacity:.35}
+.thumb.vault img{position:relative;object-fit:contain;object-position:center}
+.card:hover .thumb:not(.vault) img{transform:scale(1.02)}
 .copy{display:flex;flex-direction:column;padding:26px;flex:1}
 .copy h3{margin:9px 0 12px}
 .copy p{font-size:15px;line-height:1.58}
