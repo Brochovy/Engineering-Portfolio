@@ -24,7 +24,7 @@ function fullscreen(){
     button.setAttribute('aria-label',button.title);
     if(!active)panel.scrollIntoView({block:'nearest',behavior:'instant'});
   }
-  document.addEventListener('fullscreenchange',()=>expand(document.fullscreenElement===panel));
+  panel.addEventListener('fullscreenchange',()=>expand(document.fullscreenElement===panel));
   button.onclick=async()=>{
     if(document.fullscreenElement===panel)return document.exitFullscreen();
     if(panel.classList.contains('expanded'))return expand(false);

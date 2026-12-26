@@ -172,7 +172,7 @@ function testRun(p){
     <figure><video id="test-run" controls playsinline muted preload="none" poster="/assets/media/${id}.jpg" src="/assets/media/${id}.mp4" aria-describedby="run-description"></video>
     <figcaption id="run-description">${esc(caption)}</figcaption></figure>
     ${figure(p.testFigure)}
-  </div><p>${esc(p.testing)}</p><script src="/assets/watch.js" defer></script>`;
+  </div><p>${esc(p.testing)}</p><script src="/assets/watch.js?v=${createHash('sha256').update(read('assets/watch.js')).digest('hex').slice(0,12)}" defer></script>`;
 }
 function iterations(items){
   return '<ol>'+items.map(([title,body,images])=>{
