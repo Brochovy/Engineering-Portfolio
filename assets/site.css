@@ -409,3 +409,10 @@ html:not(.js) :is(.cadLink,.cad){display:none}
   .testRun .fig-pattern .zoom{aspect-ratio:auto;padding-bottom:40px}
   .testRun .fig-pattern .zoom span{bottom:2px}
 }
+
+.buildPhotos>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(8px,1vw,16px)}
+.buildPhotos .zoom,.buildPhotos picture,.buildPhotos img{width:100%}
+.buildPhotos .zoom img{aspect-ratio:764/791;object-fit:cover;object-position:center 46%}
+.part .buildPhotos p{font-size:14px;line-height:1.55;color:#526777;text-align:center;margin:10px auto 0;max-width:440px}
+@media(max-width:950px){.buildPhotos .zoom span{width:30px;height:30px;font-size:12px;bottom:5px;right:5px}}
+.buildPhotos .fig-robot-rear .zoom span{left:6px;right:auto}

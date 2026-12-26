@@ -180,6 +180,11 @@ function iterations(items){
     return `<li><h3>${esc(title)}</h3><p>${esc(body)}</p>${comparison}</li>`;
   }).join('')+'</ol>';
 }
+function contributionMedia(p){
+  if(!p.contributionPhoto || !existsSync('assets/media/'+p.contributionPhoto[0]+'.jpg'))return p.hero?figure(p.cover):'';
+  const [id,alt,caption]=p.cover;
+  return `<div class="buildPhotos"><div>${figure([id,alt])}${figure(p.contributionPhoto)}</div><p>${esc(caption)}</p></div>`;
+}
 function study(p){
   const model='/assets/models/'+p.slug+'.glb';
   const hasModel=existsSync('.'+model);
@@ -205,7 +210,7 @@ function study(p){
   ${section('overview','Overview',paragraph(p.overview),`<div><dl class="metrics">${p.metrics.map(([number,label])=>`<div><dt>${esc(label)}</dt><dd>${esc(number)}</dd></div>`).join('')}</dl>
     <div class="projectSkills"><h3>Technical Skills &amp; Tools</h3>
     <div class="tags">${(p.skills || p.tags).map(t=>'<span>'+esc(t)+'</span>').join('')}</div></div></div>`)}
-  ${section('contribution','My contribution',list(p.contribution),p.hero?figure(p.cover):'')}
+  ${section('contribution','My contribution',list(p.contribution),contributionMedia(p))}
   ${section('problem','The challenge',paragraph(p.problem))}
   ${section('system','How it works',paragraph(p.system),(hasModel?modelViewer(p,model):'')+figure(p.systemFigure))}
   ${section('design','Engineering approach',p.design.map(([title,body,asset,layout])=>`<div class="decision ${asset||layout==='compact'?'paired':''}"><div><h3>${esc(title)}</h3>${paragraph(body)}</div>${asset?figure(asset):''}</div>`).join(''))}
