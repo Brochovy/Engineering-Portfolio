@@ -139,10 +139,10 @@ ${directory?'<a class="action all" href="/projects/">View All Engineering Projec
 <div><a class="btn" href="mailto:${email}">${icon('mail')}${email}</a>${links}</div></div></section>`);
 
 const crumbs=title=>`<nav class="wrap crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / ${title?'<a href="'+gallery+'">Projects</a> / ':''}<span>${esc(title||'Projects')}</span></nav>`;
-const figure=([id,alt,caption],primary=false)=>{
+const figure=([id,alt,caption],primary=false,enlargedCaption)=>{
   const svg=existsSync('assets/media/'+id+'.svg');
   const url='/assets/media/'+id+(svg?'.svg':'.jpg');
-  return `<figure class="fig-${id}"><a class="zoom" href="${url}" aria-label="Enlarge — ${esc(alt)}">${svg?`<img src="${url}" alt="${esc(alt)}" loading="lazy">`:photo([id,alt],primary)}<span>${icon('expand')}</span></a>${caption?'<figcaption>'+esc(caption)+'</figcaption>':''}</figure>`;
+  return `<figure class="fig-${id}"><a class="zoom" href="${url}" aria-label="Enlarge — ${esc(alt)}">${svg?`<img src="${url}" alt="${esc(alt)}" loading="lazy">`:photo([id,alt],primary)}<span>${icon('expand')}</span></a>${enlargedCaption?'<figcaption hidden>'+esc(enlargedCaption)+'</figcaption>':caption?'<figcaption>'+esc(caption)+'</figcaption>':''}</figure>`;
 };
 const list=items=>'<ul>'+items.map(s=>'<li>'+esc(s)+'</li>').join('')+'</ul>';
 function chart(values){
@@ -183,7 +183,7 @@ function iterations(items){
 function contributionMedia(p){
   if(!p.contributionPhoto || !existsSync('assets/media/'+p.contributionPhoto[0]+'.jpg'))return p.hero?figure(p.cover):'';
   const [id,alt,caption]=p.cover;
-  return `<div class="buildPhotos"><div>${figure([id,alt])}${figure(p.contributionPhoto)}</div><p>${esc(caption)}</p></div>`;
+  return `<div class="buildPhotos"><div>${figure([id,alt],false,p.enlargedCaptions?.[0])}${figure(p.contributionPhoto,false,p.enlargedCaptions?.[1])}</div><p>${esc(caption)}</p></div>`;
 }
 function study(p){
   const model='/assets/models/'+p.slug+'.glb';
