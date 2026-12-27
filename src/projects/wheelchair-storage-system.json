@@ -38,7 +38,7 @@
     ["The push location mattered","Two corner latches prevented the lid from wiggling and stiffened the closure, but required even pressure to properly open the lid. I added a raised centre strip to guide the palm and indicate where to press to reliably open and close the lid."],
     ["Fit and sealing","I enlarged tight fastener holes and we reduced the door gap after water reached the contents inside during testing. I also added dense foam to stabilize the mount on the armrest."]
   ],
-  "testing": "We used a scale to assess release force, checked the closure after a drop and simulated limited dexterity by curling our fingers during retrieval. We also moved a chair with the unit attached and checked for shifting while reaching inside. These were proxy tests. A trial with the intended user remains outstanding.",
+  "testing": "Since a force-meter was not available to us at the time, we used a kitchen scale combined with video recordings to assess the release force (scale measurement in kg * 9.81). This resulted in a large error as it was difficult to obtain accurate readings. We drop tested the storage compartment from 0.5m and checked the lid closure afterwards. The final prototype passed this test. We also simulated limited dexterity by curling our fingers during retrieval of items. These were proxy tests. A trial with the intended user remains outstanding.",
   "results": [
     ["Opening force","≈15 N","Close to the target. The rounded value cannot confirm less than 15 N."],
     ["External size","205 × 70 × 182.5 mm","The width leaves 5 mm below the specified limit."],
