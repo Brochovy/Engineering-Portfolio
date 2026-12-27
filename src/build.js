@@ -204,7 +204,7 @@ function study(p){
   <div class="eyebrow">${esc(p.category)}</div><h1>${esc(p.title)}</h1><p>${esc(p.lead)}</p>
   <div class="meta">${info.map(([glyph,s])=>`<span>${icon(glyph)}${esc(s)}</span>`).join('')}</div>
   <div class="course">${esc(p.course)} <span>${esc(p.status)}</span>${p.testVideo?'<div class="runLinks">':''}${hasModel?`<a class="cadLink" href="#model">${icon('box')} View 3D model ${icon('arrow-down')}</a>`:''}${p.testVideo?`<a href="#test-run" class="cadLink watch"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l5-3.5Z" fill="currentColor"/></svg>Watch it draw</a></div>`:''}</div></div>
-  ${figure([...(p.hero||p.cover).slice(0,2)],true)}</div></div>
+  ${figure([...(p.hero||p.cover).slice(0,2)],true,p.heroCaption)}</div></div>
   <nav class="toc" aria-label="In this project"><div class="wrap">${Object.entries(navigation).map(([id,label])=>`<a href="#${id}">${label}</a>`).join('')}</div></nav>
   <div class="wrap study">
   ${section('overview','Overview',paragraph(p.overview),`<div><dl class="metrics">${p.metrics.map(([number,label])=>`<div><dt>${esc(label)}</dt><dd>${esc(number)}</dd></div>`).join('')}</dl>
