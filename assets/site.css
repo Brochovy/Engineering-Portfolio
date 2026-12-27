@@ -400,6 +400,7 @@ html:not(.js) :is(.cadLink,.cad){display:none}
 .comparison .label{display:block;margin-bottom:7px}
 .comparison img{width:100%;aspect-ratio:1169/790;object-fit:cover}
 .comparison:has(.fig-vault-magnetic) img{aspect-ratio:928/679}
+.comparison .fig-vault-mechanical img{object-position:24% center}
 .comparison:has(.fig-vault-magnetic) .zoom span{left:6px;right:auto}
 .testRun{margin:26px 0;align-items:start;column-gap:4%}
 #system-demo,.testRun video{width:100%;display:block;border-radius:8px;background:var(--dark)}
