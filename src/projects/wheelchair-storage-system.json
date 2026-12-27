@@ -14,9 +14,9 @@
   "overview": "Zippers and snap lids can make everyday items difficult to reach for someone who has limited grip strength and dexterity. We developed DexVault, a shallow and accessible storage unit with a hinged front panel. An early version used a magnetic catch, but still required a pull to fully open. Our final prototype used two mechanical push latches and a raised centre strip that let a user open and close the compartment with a single palm press during prototype trials.",
   "metrics": [["460 g","Assembly mass"],["70 mm","External width"],["CA$57.50","Reported unit cost"]],
   "contribution": [
-    "I managed the team, set meeting agendas, researched existing solutions and developed sketches and an early spring mechanism.",
-    "I completed about 90% of the CAD work in Autodesk Inventor and produced the final engineering drawings.",
-    "I sliced the models, printed most of the parts and assembled the complete final unit. I also refined and ran tests with the team."
+    "I managed the team, set meeting agendas, researched existing solutions and brainstormed new ideas, and developed sketches and an early spring mechanism.",
+    "I completed 95% of the CAD work in Autodesk Inventor and produced the final engineering drawings.",
+    "I sliced the models, 3D-printed the parts and assembled the complete final unit. I also refined prototypes and ran tests with the team."
   ],
   "problem": "A user needed to retrieve small items with one hand, without pinching or gripping. The unit had to stay closed during travel and fit alongside an armrest. Our limits included a width below 75 mm, mass below 1.5 kg and budget of CA$75. We targeted less than 15 N of opening force.",
   "system": "A palm press releases two corner latches. The front panel rotates out on a brass rod and the fabric sides unfold to retain loose items. Nylon straps and adjustable buckles secure the housing to the armrest. Dense foam takes up differences in armrest shape.",
