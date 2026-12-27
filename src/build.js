@@ -196,7 +196,7 @@ function study(p){
   const paragraph=s=>'<p>'+esc(s)+'</p>';
   const relevance=q=>q.tags.filter(t=>p.tags.includes(t)).length*2+Object.keys(q.evidence).filter(k=>p.evidence[k]).length;
   const related=projects.filter(q=>q!==p).sort((a,b)=>relevance(b)-relevance(a)).slice(0,2);
-  const info=[['users',p.team],['calendar-days',p.dates],['user-round',p.role]];
+  const info=[['users',p.team],['calendar-days',p.dates],['user-round',p.heroRole || p.role]];
   page(p.url,p.title+' | Arnold Henning',p.lead,`
   <div class="dark projectHero">
   ${crumbs(p.title)}
