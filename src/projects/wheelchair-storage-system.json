@@ -11,7 +11,7 @@
   "lead": "I managed the team, led CAD design, 3D-printed and assembled an accessible wheelchair armrest compartment that opens and closes with one centered palm press.",
   "heroCaption": "Wheelchair storage system - open configuration.",
   "cover": ["vault","Open wheelchair storage prototype with red fabric sides and black armrest straps."],
-  "overview": "Zippers and snap lids can make a set of keys difficult to reach for someone who has limited grip strength. We developed DexVault, a shallow storage unit with a hinged front panel. An early magnetic catch released but still required a pull. Two mechanical push latches and a raised centre strip let a user open the compartment in one motion during prototype trials.",
+  "overview": "Zippers and snap lids can make everyday items difficult to reach for someone who has limited grip strength and dexterity. We developed DexVault, a shallow and accessible storage unit with a hinged front panel. An early version used a magnetic catch, but still required a pull to fully open. Our final prototype used two mechanical push latches and a raised centre strip that let a user open and close the compartment with a single palm press during prototype trials.",
   "metrics": [["460 g","Assembly mass"],["70 mm","External width"],["CA$57.50","Reported unit cost"]],
   "contribution": [
     "I managed the team, set meeting agendas, researched existing solutions and developed sketches and an early spring mechanism.",
