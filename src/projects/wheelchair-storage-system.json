@@ -36,7 +36,7 @@
       ["vault-mechanical","Open CAD assembly with a push-to-open latch at each upper corner and two matching pins on the door.","CAD model with two mechanical push-to-open latches."]
     ]],
     ["The push location mattered","Two corner latches prevented the lid from wiggling and stiffened the closure, but required even pressure to properly open the lid. I added a raised centre strip to guide the palm and indicate where to press to reliably open and close the lid."],
-    ["Fit and sealing","We enlarged tight fastener holes. We reduced the door gap after water reached the contents and added foam to stabilize the mount."]
+    ["Fit and sealing","I enlarged tight fastener holes and we reduced the door gap after water reached the contents inside during testing. I also added dense foam to stabilize the mount on the armrest."]
   ],
   "testing": "We used a scale to assess release force, checked the closure after a drop and simulated limited dexterity by curling our fingers during retrieval. We also moved a chair with the unit attached and checked for shifting while reaching inside. These were proxy tests. A trial with the intended user remains outstanding.",
   "results": [
