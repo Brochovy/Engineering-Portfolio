@@ -31,7 +31,7 @@
     ["Housing and door assembly","I 3D-printed the housing and fitted countersunk M3 screws to keep the exterior smooth. I joined the front panel to the housing with a brass rod and installed a push-to-open latch at each upper corner. I connected the fabric using M3 screws and a plastic beam.",["vault-parts","Exploded drawing of the housing, door, hinge rod, latches and fasteners.","The two latches (7) sit at the top, on the inside of the housing. The brass rod (2) forms the pivot and the central strip (12) marks where to press."]]
   ],
   "iterations": [
-    ["The catch released halfway","One magnetic latch, and then two, left the magnets attached after the initial push. The door also opened when dropped from 0.5m. Changing to two mechanical push-to-open latches eliminated the need to pull the lid to fully open it and remained closed during a repeat drop test.", [
+    ["The catch released halfway","One magnetic latch, and then two magnetic latches in the next iteration, left the magnets attached after the initial push. The door also opened when dropped from 0.5m. Changing to two mechanical push-to-open latches eliminated the need to pull the lid to fully open it and remained closed during a repeat drop test.", [
       ["vault-magnetic","Open prototype with red fabric sides and a single magnetic latch above the pink panel.","First prototype with a single magnetic latch."],
       ["vault-mechanical","Open CAD assembly with a push-to-open latch at each upper corner and two matching pins on the door.","CAD model with two mechanical push-to-open latches."]
     ]],
