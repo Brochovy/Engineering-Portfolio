@@ -181,9 +181,13 @@ function iterations(items){
   }).join('')+'</ol>';
 }
 function contributionMedia(p){
-  if(!p.contributionPhoto || !existsSync('assets/media/'+p.contributionPhoto[0]+'.jpg'))return p.hero?figure(p.cover):'';
-  const [id,alt,caption]=p.cover;
-  return `<div class="buildPhotos"><div>${figure([id,alt],false,p.enlargedCaptions?.[0])}${figure(p.contributionPhoto,false,p.enlargedCaptions?.[1])}</div><p>${esc(caption)}</p></div>`;
+  if(!p.contributionPhotos)return p.hero?figure(p.cover):'';
+  const photos=p.contributionPhotos.map((key,i)=>{
+    const [id,alt]=p[key];
+    return figure([id,alt],false,p.enlargedCaptions?.[i]);
+  });
+  const caption=p.contributionCaption || p.cover[2];
+  return `<div class="buildPhotos"><div>${photos.join('')}</div>${caption?'<p>'+esc(caption)+'</p>':''}</div>`;
 }
 function study(p){
   const model='/assets/models/'+p.slug+'.glb';

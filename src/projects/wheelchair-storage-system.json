@@ -13,6 +13,9 @@
   "cover": ["vault","Open wheelchair storage prototype with red fabric sides and black armrest straps."],
   "overview": "Zippers and snap lids can make everyday items difficult to reach for someone who has limited grip strength and dexterity. We developed DexVault, a shallow and accessible storage unit with a hinged front panel. An early version used a magnetic catch, but still required a pull to fully open. Our final prototype used two mechanical push latches and a raised centre strip that let a user open and close the compartment with a single palm press during prototype trials.",
   "metrics": [["460 g","Assembly mass"],["70 mm","External width"],["CA$57.50","Reported unit cost"]],
+  "contributionPhotos": ["testFigure", "cover"],
+  "contributionCaption": "Final DexVault prototype with the front panel closed and open.",
+  "enlargedCaptions": ["Wheelchair storage system - closed configuration.", "Wheelchair storage system - open configuration."],
   "contribution": [
     "I managed the team, set meeting agendas, researched existing solutions and brainstormed new ideas, and developed sketches and an early spring mechanism.",
     "I completed 95% of the CAD work in Autodesk Inventor and produced the final engineering drawings.",
