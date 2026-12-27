@@ -166,11 +166,13 @@ function modelViewer(p, file){
     <script type="module" src="/assets/model.js?v=${createHash('sha256').update(read('assets/model.js')).digest('hex').slice(0,12)}"></script>
   </div>`;
 }
+function videoFigure([id,caption],playerId){
+  return `<figure><video id="${playerId}" controls playsinline muted preload="none" poster="/assets/media/${id}.jpg" src="/assets/media/${id}.mp4" aria-describedby="${playerId}-description"></video>
+    <figcaption id="${playerId}-description">${esc(caption)}</figcaption></figure>`;
+}
 function testRun(p){
-  const [id,caption]=p.testVideo;
   return `<div class="testRun paired">
-    <figure><video id="test-run" controls playsinline muted preload="none" poster="/assets/media/${id}.jpg" src="/assets/media/${id}.mp4" aria-describedby="run-description"></video>
-    <figcaption id="run-description">${esc(caption)}</figcaption></figure>
+    ${videoFigure(p.testVideo,'test-run')}
     ${figure(p.testFigure)}
   </div><p>${esc(p.testing)}</p><script src="/assets/watch.js?v=${createHash('sha256').update(read('assets/watch.js')).digest('hex').slice(0,12)}" defer></script>`;
 }
@@ -216,7 +218,7 @@ function study(p){
     <div class="tags">${(p.skills || p.tags).map(t=>'<span>'+esc(t)+'</span>').join('')}</div></div></div>`)}
   ${section('contribution','My contribution',list(p.contribution),contributionMedia(p))}
   ${section('problem','The challenge',paragraph(p.problem))}
-  ${section('system','How it works',paragraph(p.system),(hasModel?modelViewer(p,model):'')+figure(p.systemFigure))}
+  ${section('system','How it works',paragraph(p.system),(hasModel?modelViewer(p,model):'')+(p.systemVideo?videoFigure(p.systemVideo,'system-demo'):figure(p.systemFigure)))}
   ${section('design','Engineering approach',p.design.map(([title,body,asset,layout])=>`<div class="decision ${asset||layout==='compact'?'paired':''}"><div><h3>${esc(title)}</h3>${paragraph(body)}</div>${asset?figure(asset):''}</div>`).join(''))}
   ${section('iterations','Design iterations',iterations(p.iterations))}
   ${section('testing','Testing and limitations',p.testVideo?testRun(p):paragraph(p.testing),p.testVideo?'':p.readings?chart(p.readings):p.testFigure?figure(p.testFigure):'')}

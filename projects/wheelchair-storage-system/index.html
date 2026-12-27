@@ -12,7 +12,7 @@
 <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
 <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/inter.woff2" crossorigin>
 
-<link rel="stylesheet" href="/assets/site.css?v=c98901021a94"><script src="/assets/site.js?v=32dbbb4a1498" defer></script>
+<link rel="stylesheet" href="/assets/site.css?v=0767621b7c69"><script src="/assets/site.js?v=32dbbb4a1498" defer></script>
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header><div class="wrap bar"><a class="brand" href="/"><img width="41" height="28" src="/assets/mark.svg" alt="">Arnold Henning</a>
@@ -104,14 +104,8 @@
     <div class="cadHint"><span>Drag to rotate · Ctrl + scroll to zoom · Right-drag to pan</span><span>Drag to rotate · Pinch to zoom · Two fingers to pan</span></div>
     <a hidden href="/assets/models/wheelchair-storage-system.glb" download>Download 3D model (.glb)</a>
     <script type="module" src="/assets/model.js?v=ef140bebbc60"></script>
-  </div><figure class="fig-vault-parts"><a class="zoom" href="/assets/media/vault-parts.jpg" aria-label="Enlarge — Exploded drawing of the housing, door, hinge rod, latches and fasteners."><picture><source type="image/webp" srcset="/assets/media/vault-parts-sm.webp 640w, /assets/media/vault-parts.webp 1024w" sizes="(max-width: 760px) 100vw, 600px"><img src="/assets/media/vault-parts.jpg" alt="Exploded drawing of the housing, door, hinge rod, latches and fasteners." loading="lazy" decoding="async"></picture><span><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 15 6 6" />
-  <path d="m15 9 6-6" />
-  <path d="M21 16v5h-5" />
-  <path d="M21 8V3h-5" />
-  <path d="M3 16v5h5" />
-  <path d="m3 21 6-6" />
-  <path d="M3 8V3h5" />
-  <path d="M9 9 3 3" /></svg></span></a><figcaption>The two latches (7) sit above the door. The brass rod (2) forms the pivot and the central strip (12) marks where to press.</figcaption></figure></section>
+  </div><figure><video id="system-demo" controls playsinline muted preload="none" poster="/assets/media/vault-operation.jpg" src="/assets/media/vault-operation.mp4" aria-describedby="system-demo-description"></video>
+    <figcaption id="system-demo-description">A palm press on the centre strip opens the front panel. A second press closes it.</figcaption></figure></section>
   <section id="design" class="part  "><div><h2><span>05</span>Engineering approach</h2><div class="decision paired"><div><h3>Choosing a mechanical release</h3><p>The spring drawer led our decision matrix with 172 points, ahead of an over-centre lid at 166 and a motorized lid at 160. It needed no wiring or battery. I prototyped a spring linkage to explore how a push could initiate opening.</p></div><figure class="fig-spring"><a class="zoom" href="/assets/media/spring.jpg" aria-label="Enlarge — Spring linkage model with a central joint and two pivoting arms."><picture><source type="image/webp" srcset="/assets/media/spring-sm.webp 640w, /assets/media/spring.webp 1397w" sizes="(max-width: 760px) 100vw, 600px"><img src="/assets/media/spring.jpg" alt="Spring linkage model with a central joint and two pivoting arms." loading="lazy" decoding="async"></picture><span><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 15 6 6" />
   <path d="m15 9 6-6" />
   <path d="M21 16v5h-5" />
@@ -128,14 +122,14 @@
   <path d="M3 8V3h5" />
   <path d="M9 9 3 3" /></svg></span></a><figcaption>The hinged panel exposes the interior, while the fabric limits travel and keeps items inside.</figcaption></figure></div></div></section>
   <section id="iterations" class="part  "><div><h2><span>06</span>Design iterations</h2><ol><li><h3>The catch released halfway</h3><p>One magnetic latch, then two, left the magnets attached after the initial push. The door also opened when dropped from 0.5 m. Mechanical catches eliminated the extra pull and held during the repeat drop.</p></li><li><h3>The push location mattered</h3><p>Two corner latches stiffened the closure but required even pressure. We kept both and added a raised centre strip to guide the palm.</p></li><li><h3>Fit and sealing</h3><p>We enlarged tight fastener holes. We reduced the door gap after water reached the contents and added foam to stabilize the mount.</p></li></ol></div></section>
-  <section id="testing" class="part paired "><div><h2><span>07</span>Testing and limitations</h2><p>We used a scale to assess release force, checked the closure after a drop and simulated limited dexterity by curling our fingers during retrieval. We also moved a chair with the unit attached and checked for shifting while reaching inside. These were proxy tests. A trial with the intended user remains outstanding.</p></div><figure class="fig-closed"><a class="zoom" href="/assets/media/closed.jpg" aria-label="Enlarge — Closed storage box with central raised strip and two straps."><picture><source type="image/webp" srcset="/assets/media/closed.webp" sizes="(max-width: 760px) 100vw, 600px"><img src="/assets/media/closed.jpg" alt="Closed storage box with central raised strip and two straps." loading="lazy" decoding="async"></picture><span><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 15 6 6" />
+  <section id="testing" class="part paired "><div><h2><span>07</span>Testing and limitations</h2><p>We used a scale to assess release force, checked the closure after a drop and simulated limited dexterity by curling our fingers during retrieval. We also moved a chair with the unit attached and checked for shifting while reaching inside. These were proxy tests. A trial with the intended user remains outstanding.</p></div><figure class="fig-vault-parts"><a class="zoom" href="/assets/media/vault-parts.jpg" aria-label="Enlarge — Exploded drawing of the housing, door, hinge rod, latches and fasteners."><picture><source type="image/webp" srcset="/assets/media/vault-parts-sm.webp 640w, /assets/media/vault-parts.webp 1024w" sizes="(max-width: 760px) 100vw, 600px"><img src="/assets/media/vault-parts.jpg" alt="Exploded drawing of the housing, door, hinge rod, latches and fasteners." loading="lazy" decoding="async"></picture><span><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 15 6 6" />
   <path d="m15 9 6-6" />
   <path d="M21 16v5h-5" />
   <path d="M21 8V3h-5" />
   <path d="M3 16v5h5" />
   <path d="m3 21 6-6" />
   <path d="M3 8V3h5" />
-  <path d="M9 9 3 3" /></svg></span></a><figcaption>The raised strip gives a tactile cue for loading both latches together.</figcaption></figure></section>
+  <path d="M9 9 3 3" /></svg></span></a><figcaption>The two latches (7) sit above the door. The brass rod (2) forms the pivot and the central strip (12) marks where to press.</figcaption></figure></section>
   <section id="results" class="part  "><div><h2><span>08</span>Results and conclusions</h2><table><thead><tr><th scope="col">Measure</th><th scope="col">Result</th><th scope="col">Assessment</th></tr></thead><tbody><tr><th scope="row">Opening force</th><td>≈15 N</td><td>Close to the target. The rounded value cannot confirm less than 15 N.</td></tr><tr><th scope="row">External size</th><td>205 × 70 × 182.5 mm</td><td>The width leaves 5 mm below the specified limit.</td></tr><tr><th scope="row">Unit cost</th><td>CA$57.50</td><td>CA$17.50 below the budget.</td></tr><tr><th scope="row">Water resistance</th><td>Incomplete</td><td>The first pour test showed ingress. The revised gap needs a repeat test.</td></tr></tbody></table></div></section>
   <section id="reflection" class="part  "><div><h2><span>09</span>What I would do next</h2><p>A latch can meet a force target and still leave a person unable to open the door. I would measure a full retrieval cycle with the intended user, vary the push location and repeat the water test before refining the enclosure further.</p></div></section>
   </div><section class="more"><div class="wrap"><h2>Related projects</h2>

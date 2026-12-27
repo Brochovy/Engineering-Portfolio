@@ -400,7 +400,9 @@ html:not(.js) :is(.cadLink,.cad){display:none}
 .comparison .label{display:block;margin-bottom:7px}
 .comparison img{width:100%;aspect-ratio:1169/790;object-fit:cover}
 .testRun{margin:26px 0;align-items:start;column-gap:4%}
-.testRun video{width:100%;display:block;aspect-ratio:480/200;border-radius:8px;background:var(--dark)}
+#system-demo,.testRun video{width:100%;display:block;border-radius:8px;background:var(--dark)}
+#system-demo{aspect-ratio:16/9}
+.testRun video{aspect-ratio:480/200}
 .testRun .fig-pattern .zoom{aspect-ratio:480/200;padding:0}
 .testRun .fig-pattern .zoom span{bottom:8px}
 @media(max-width:760px){
