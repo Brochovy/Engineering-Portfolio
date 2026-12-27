@@ -7,7 +7,7 @@
   "tags": ["Prototyping", "3D printing", "Inventor"],
   "evidence": {"design":"Autodesk Inventor assemblies", "build":"3D-printing and fitting", "testing":"Accessibility trials"},
   "objective": "Our team built a wheelchair-mounted compartment that opens and closes with a palm press so that users with limited dexterity can reach everyday items.",
-  "lead": "I managed the team and assembled a 460 g armrest compartment that opens with one centred palm press.",
+  "lead": "I managed the team, led CAD design, and assembled an accessible wheelchair armrest compartment that opens and closes with one centered palm press.",
   "heroCaption": "Wheelchair storage system - open configuration.",
   "cover": ["vault","Open wheelchair storage prototype with red fabric sides and black armrest straps."],
   "overview": "Zippers and snap lids can make a set of keys difficult to reach for someone who has limited grip strength. We developed DexVault, a shallow storage unit with a hinged front panel. An early magnetic catch released but still required a pull. Two mechanical push latches and a raised centre strip let a user open the compartment in one motion during prototype trials.",
