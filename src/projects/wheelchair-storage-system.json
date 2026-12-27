@@ -4,7 +4,7 @@
   "role": "Team manager, lead CAD designer and assembler",
   "skills": ["Autodesk Inventor", "Engineering drawings", "3D printing", "Mechanical assembly", "Accessibility testing"],
   "cardTagsFirst": ["CAD"],
-  "tags": ["Inventor", "3D printing", "Prototyping"],
+  "tags": ["Prototyping", "3D printing", "Inventor"],
   "evidence": {"design":"Autodesk Inventor assemblies", "build":"3D-printing and fitting", "testing":"Accessibility trials"},
   "objective": "Our team built a wheelchair-mounted compartment that opens and closes with a palm press so that users with limited dexterity can reach everyday items.",
   "lead": "I managed the team and assembled a 460 g armrest compartment that opens with one centred palm press.",
