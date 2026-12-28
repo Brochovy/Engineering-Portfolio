@@ -95,12 +95,14 @@ ${path==='/'?'':`<a href="mailto:${email}">${email}</a>${linkedin}`}<small>© ${
 ${detail && !project.youtubeId?`<dialog aria-label="Enlarged engineering figure"><div class="tools"><button aria-label="Zoom out">${icon('zoom-out')}</button><button aria-label="Zoom in">${icon('zoom-in')}</button><button aria-label="Close image" autofocus>${icon('x')}</button></div><div class="viewer" tabindex="0" role="region" aria-label="Use arrow keys to pan enlarged image"><img alt=""></div><button hidden class="photoStep prev" aria-label="Previous photo">${icon('arrow-left')}</button><button hidden class="photoStep next" aria-label="Next photo">${icon('arrow-right')}</button><p id="caption" aria-live="polite"></p></dialog>`:''}
 </body></html>`);
 }
+const tagList=items=>`<div class="tags">${items.map(t=>'<span>'+esc(t)+'</span>').join('')}</div>`;
 function card(p,strong=false){
   if(p.youtubeId){
     return `<a class="card" href="${p.url}">
     <div class="thumb">${photo(p.cover)}</div>
     <div class="copy"><span class="label">${esc(p.category)}</span><h3>${esc(p.title)}</h3>
     <p>${esc(p.objective)}</p>
+    ${tagList(p.skills)}
     <span class="action">View Project ${icon('arrow-up-right')}</span></div></a>`;
   }
   const thumbnail = p.hero || p.cover;
@@ -108,7 +110,7 @@ function card(p,strong=false){
   <div class="thumb ${thumbnail[0]}">${photo(thumbnail)}</div>
   <div class="copy"><span class="label">${esc(p.category)}</span><h3>${esc(p.title)}</h3>
   <p>${esc(p.objective)}</p><p class="role"><b>My role</b> · ${esc(p.role)}</p>
-  <div class="tags">${(p.cardTagsFirst || []).concat(p.tags).map(t=>'<span>'+esc(t)+'</span>').join('')}</div>
+  ${tagList((p.cardTagsFirst || []).concat(p.tags))}
   <span class="action">View Project ${icon('arrow-up-right')}</span></div></a>`;
 }
 function heading(n,label,title){
@@ -230,7 +232,7 @@ function contributionMedia(p){
 }
 function projectSkills(p,heading='Technical Skills &amp; Tools'){
   return `<div class="projectSkills"><h3>${heading}</h3>
-    <div class="tags">${(p.skills || p.tags).map(t=>'<span>'+esc(t)+'</span>').join('')}</div></div>`;
+    ${tagList(p.skills || p.tags)}</div>`;
 }
 function study(p){
   const model='/assets/models/'+p.slug+'.glb';
@@ -283,8 +285,8 @@ function filmPage(p){
       a,img{display:block;width:100%;height:100vh}
       img{object-fit:contain}
       a:focus-visible{outline:3px solid #87d6ff;outline-offset:-4px}
-      svg{position:absolute;top:73%;left:50%;transform:translate(-50%,-50%);width:clamp(54px,8vw,90px);color:#101b26e6}
-      a:hover svg,a:focus-visible svg{color:#155e85}
+      svg{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:clamp(54px,8vw,90px);color:#101b26;opacity:.65}
+      a:hover svg,a:focus-visible svg{color:#155e85;opacity:.85}
     </style></head><body>
     <a href="${embed}?autoplay=1" aria-label="Play ${title}">
       <img alt="" src="/assets/media/${p.cover[0]}.jpg">
