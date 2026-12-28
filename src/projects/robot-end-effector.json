@@ -110,7 +110,10 @@
     ],
     [
       "Contact friction",
-      "We added rubber bands to the gripping surfaces to reduce slipping on the objects."
+      "We added rubber bands to the gripping surfaces to increase friction and reduce slipping on the objects without interfering with other aspects of our design.",
+      [
+        ["gripper-bands", "Blue rubber bands wrapped around the ends of both gripper fingers.", "Rubber bands used to increase friction"]
+      ]
     ]
   ],
   "testing": "Our pickup sequence used base rotation to position the stationary finger against the object before the moving finger closed. During integration tests, the shoulder moved down without a corresponding command. That changed the height of the contact point during approach.",

@@ -187,8 +187,10 @@ function designDecision([title,body,asset,layout]){
 }
 function iterations(items){
   return '<ol>'+items.map(([title,body,images])=>{
+    const copy=`<h3>${esc(title)}</h3><p>${esc(body)}</p>`;
+    if(images?.length===1)return `<li class="paired"><div>${copy}</div>${figure(images[0])}</li>`;
     const comparison=images?`<div class="comparison">${images.map((asset,i)=>`<div><b class="label">${i?'After':'Before'}</b>${figure(asset)}</div>`).join('')}</div>`:'';
-    return `<li><h3>${esc(title)}</h3><p>${esc(body)}</p>${comparison}</li>`;
+    return `<li>${copy}${comparison}</li>`;
   }).join('')+'</ol>';
 }
 function contributionMedia(p){
