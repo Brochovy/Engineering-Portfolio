@@ -470,7 +470,7 @@ html:not(.js) :is(.cadLink,.cad){display:none}
   .designFigures .fig-customer-receipt .zoom{aspect-ratio:1265/1239}
   .fig-customer-receipt picture{width: min(100%,350px)}
 }
-#iterations ol:has(.fig-rack-guide-before) li:not(.paired):not(:has(.comparison)){grid-column:auto}
+#iterations ol:has(.fig-rack-guide-before,.fig-opener-initial) li:not(.paired):not(:has(.comparison)){grid-column:auto}
 #iterations .comparison:has(.fig-rack-guide-before) .zoom{min-height:0}
 #iterations .comparison:has(.fig-rack-guide-before) picture{width:100%}
 #iterations .comparison:has(.fig-rack-guide-before) img{aspect-ratio:879/504;object-position:center top}
