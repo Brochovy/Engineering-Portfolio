@@ -36,7 +36,7 @@
       ["opener-final","CAD render of the extended bottle opener with X-shaped braces and rectangular cutouts along the handle.","Final CAD design with cross-bracing and cutouts to reduce mass."]
     ]]
   ],
-  "testing": "I increased the force until the torque meter signalled 2 N·m, then recorded the peak force and indicated torque. I repeated this ten times. The meter read 2.00–2.04 N·m at the signal. Small changes in probe location and angle contributed to scatter.",
+  "testing": "I increased the force on the lever through a force meter until the torque meter signaled 2Nm by beeping, then recorded the peak force and indicated torque. I repeated this ten times. The torque meter read 2.00–2.04 Nm at/just after the signal. Small changes in probe location and angle of the applied force contributed to the scatter of readings.",
   "readings": [11.21,11.45,11.60,11.71,11.33,11.27,11.60,11.35,12.00,11.36],
   "results": [
     ["Peak force","11.21–12.00 N","The mean was about 10% above the 10.43 N prediction."],
