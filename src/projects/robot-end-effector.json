@@ -80,7 +80,7 @@
       [
         "summary",
         "Flowchart showing order selection by customer ID, totals and product counts.",
-        "My customer_summary() flowchart separates the order loop from the count of items within an order."
+        "My customer_summary() flowchart."
       ]
     ]
   ],
