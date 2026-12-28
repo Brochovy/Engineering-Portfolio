@@ -116,7 +116,7 @@
       ]
     ]
   ],
-  "testing": "Our pickup sequence used base rotation to position the stationary finger against the object before the moving finger closed. During integration tests, the shoulder moved down without a corresponding command. That changed the height of the contact point during approach.",
+  "testing": "Our pickup sequence used the Q-arm base rotation to position the stationary finger against the object before closing the rack gripper. During integration tests, the Q-arm shoulder moved down without a corresponding command. That changed the height of the contact point during approach. We accounted for this by adding code to lift the end-effector bed. Another limitation during testing was that different testing stations were positioned slightly differently, impacting the performance of the robot based on the set code.",
   "testFigure": [
     "angle",
     "Side elevation of the team assembly with the jaw angled upward from the mounting plate.",
