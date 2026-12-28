@@ -115,7 +115,7 @@ page('/','Arnold Henning | Mechanical Engineering Portfolio','Mechanical enginee
 <p class="statement">I'm a second-year mechanical engineering student interested in aerodynamics, propulsion and mechanical systems across aerospace, defence and motorsport.</p>
 <div class="buttons"><a class="btn" href="#projects">Explore Projects ${icon('arrow-down')}</a><a class="btn secondary" href="#contact">Get in Touch ${icon('arrow-up-right')}</a></div>
 ${links}</div>
-<a class="visual" href="${featured.url}">${diagram}<span class="caption"><span>FIG. 01</span> / <b>${esc(featured.title)}</b> ${icon('arrow-up-right')}</span></a>
+<a class="visual" href="${featured.url}">${diagram}<span class="caption">${esc(featured.title)} ${icon('arrow-up-right')}</span></a>
 </div></section>
 <section class="snapshot" aria-label="Engineering snapshot"><div class="wrap">${snapshot.map(([glyph,key,v])=>`<div>${icon(glyph)}<div><span class="label">${key}</span><strong>${v}</strong></div></div>`).join('')}</div></section>
 <section class="wrap showcase" id="projects">${heading('01','Projects','Selected engineering projects')}

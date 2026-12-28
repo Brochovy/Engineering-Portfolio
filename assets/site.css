@@ -70,10 +70,7 @@ header{position:sticky;top:0;z-index:10;border-bottom:1px solid #30404e}
 .diagram{width:99%;max-height:430px;overflow:visible;filter:drop-shadow(0 12px 12px #020b1545)}
 .callout{font:500 20px Plex,monospace}
 .visual picture img{height:380px;object-fit:contain;border-radius:8px}
-.caption{margin-top:6px;gap:12px;font:500 13px/1.4 Plex,monospace;color:#93a9ba}
-.caption b{font-weight:500;color:#ecf5fc}
-.caption span{color:#64b7e5;letter-spacing:.06em}
-.caption svg{color:#deeff9;margin-left:-5px}
+.caption{margin-top:6px;gap:7px;font:500 13px/1.4 Plex,monospace;color:#64b7e5}
 .action svg,.caption svg{transition:transform .18s}
 .visual:hover .caption svg,.card:hover .action svg,.action:hover svg{transform:translate(2px,-2px)}
 .snapshot{background:#fff;border-bottom:1px solid var(--line)}
