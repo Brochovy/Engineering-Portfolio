@@ -1,0 +1,23 @@
+{
+  "kind": "non-engineering",
+  "order": 2,
+  "title": "DeathStar - A UE5 Star Wars Scene",
+  "category": "Film",
+  "youtubeId": "wHveDHLTteM",
+  "youtubeThumbnail": true,
+  "cover": ["deathstar", "DeathStar - A UE5 Star Wars Scene"],
+  "objective": "I created a short Star Wars scene in Unreal Engine 5 with my own voice lines and camera shots.",
+  "description": [
+    "Short Unreal Engine 5 Star Wars Scene, following @badxstudio Beginner Tutorial Series.",
+    "I used my own voice lines and incorporated some of my own preferences and shots."
+  ],
+  "skills": ["Unreal Engine 5", "Camera Framing", "Voice Acting"],
+  "credits": {
+    "Thanks to the following artist for making their assets available for free - some of which I used:": [
+      "SanForge Studio",
+      "ToLoss",
+      "Censoredianolop",
+      "Kasra Afshar"
+    ]
+  }
+}

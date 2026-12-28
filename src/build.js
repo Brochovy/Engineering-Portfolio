@@ -96,10 +96,16 @@ ${detail && !project.youtubeId?`<dialog aria-label="Enlarged engineering figure"
 </body></html>`);
 }
 const tagList=items=>`<div class="tags">${items.map(t=>'<span>'+esc(t)+'</span>').join('')}</div>`;
+function filmCover(p,poster=false){
+  const local='/assets/media/'+p.cover[0]+'.jpg';
+  if(!p.youtubeThumbnail)return poster?`<img alt="" src="${local}">`:photo(p.cover);
+  if(!existsSync('.'+local))throw Error('Missing fallback poster for '+p.slug);
+  return `<img alt="${poster?'':esc(p.cover[1])}" src="https://i.ytimg.com/vi/${p.youtubeId}/maxresdefault.jpg" referrerpolicy="no-referrer" data-fallback="${esc(local)}" onload="if(this.naturalWidth<=120)this.onerror()" onerror="this.onload=this.onerror=null;this.src=this.dataset.fallback">`;
+}
 function card(p,strong=false){
   if(p.youtubeId){
     return `<a class="card" href="${p.url}">
-    <div class="thumb">${photo(p.cover)}</div>
+    <div class="thumb">${filmCover(p)}</div>
     <div class="copy"><span class="label">${esc(p.category)}</span><h3>${esc(p.title)}</h3>
     <p>${esc(p.objective)}</p>
     ${tagList(p.skills)}
@@ -290,7 +296,7 @@ function filmPage(p){
       a:hover svg,a:focus-visible svg{color:#155e85;opacity:.85}
     </style></head><body>
     <a href="${embed}?autoplay=1" aria-label="Play ${title}">
-      <img alt="" src="/assets/media/${p.cover[0]}.jpg">
+      ${filmCover(p,true)}
       <svg aria-hidden="true" viewBox="0 0 80 54"><rect x="1" y="1" width="78" height="52" rx="12" fill="currentColor" stroke="white"/><path fill="white" d="M33 15v24l20-12z"/></svg>
     </a></body></html>`;
   const credits=Object.entries(p.credits).map(([heading,entries])=>
