@@ -12,12 +12,5 @@
     "I used my own voice lines and incorporated some of my own preferences and shots."
   ],
   "skills": ["Unreal Engine 5", "Davinci Resolve", "Animation", "Camera Framing", "Video Editing", "Voice Acting"],
-  "credits": {
-    "Thanks to the following artist for making their assets available for free - some of which I used:": [
-      "SanForge Studio",
-      "ToLoss",
-      "Censoredianolop",
-      "Kasra Afshar"
-    ]
-  }
+  "credits": ["SanForge Studio", "ToLoss", "Censoredianolop", "Kasra Afshar"]
 }
