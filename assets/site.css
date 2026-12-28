@@ -431,3 +431,10 @@ html:not(.js) :is(.cadLink,.cad){display:none}
 .photoStep.prev{left:10px}
 .photoStep.next{right:10px}
 .photoStep:hover,.photoStep:focus-visible{background:var(--link)}
+/* Frame the gripper details without changing the enlarged originals. */
+#design :is(.fig-gripper-concept,.fig-rack,.fig-summary) :is(picture,img){width:100%}
+#design :is(.fig-gripper-concept,.fig-rack) img{aspect-ratio:5/3;object-fit:cover;max-height:none}
+#design .fig-gripper-concept img{transform:scale(1.015)}
+#design .fig-rack img{object-position:center 80%;transform:scale(1.075);transform-origin:68% 80%}
+#design .fig-summary img{max-height:none;transform:scale(1.025)}
+#design .fig-summary .zoom span{top:6px;bottom:auto;width:clamp(26px,9%,42px);height:auto;aspect-ratio:1}
