@@ -44,6 +44,6 @@
     ["Revised mass","34 g","Slicer estimate at 15% infill. The tested part weighed 41 g."],
     ["Production cost","$81.79 → $62.33","Estimated 23.8% reduction when using V-shaped rails."]
   ],
-  "reflection": "The nominal length of a lever only tells me part of the story. Where a person actually pushes determines the useful leverage. I would add a locating notch for the force gauge and compare both designs under a controlled load angle before drawing conclusions about the new rails.",
+  "reflection": "I would fabricate and test the final design with V-shaped rails and optimized mass. I would also add a locating notch for the force gauge and measure the input force under a controlled load angle. I would also stress test the new design to determine if it is strong enough before drawing final conclusions about the revised design.",
   "references": "McMaster University · Individual design series, 2026. A1 and CAD1 cover concept selection. A2, tables 1–2, records the prototype tests. CAD2 includes proposed changes. A3 models manufacturing cost and CAD3 details Slider 2."
 }
