@@ -427,6 +427,7 @@ html:not(.js) :is(.cadLink,.cad){display:none}
 .comparison:has(.fig-vault-magnetic) img{aspect-ratio:928/679}
 .comparison .fig-vault-mechanical img{object-position:24% center}
 .comparison:has(.fig-vault-magnetic) .zoom span{left:6px;right:auto}
+.comparison :is(.fig-opener-initial,.fig-opener-final) .zoom span{top:clamp(4px,1vw,8px);bottom:auto}
 .testRun{margin:26px 0;align-items:start;column-gap:4%}
 #system-demo,.testRun video{width:100%;display:block;border-radius:8px;background:var(--dark)}
 #system-demo{aspect-ratio:16/9}
