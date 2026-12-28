@@ -19,7 +19,7 @@
     "design": "Gripper concepts in Inventor"
   },
   "objective": "Our team developed a rack-driven gripper for a warehouse robot arm to pick up objects of different shapes and transfer them into a box.",
-  "lead": "I helped to develop a gripper concept for a hypothetical automated warehouse system, designed the CAD in Inventor and contributed to tests that exposed unexpected motion in the robot arm.",
+  "lead": "I helped to develop a gripper concept for a simulated automated warehouse system, designed the CAD in Inventor and contributed to tests that exposed unexpected motion in the robot arm.",
   "cover": [
     "gripper",
     "Team CAD assembly of a QArm gripper with one moving rack, one fixed jaw and a motor."
