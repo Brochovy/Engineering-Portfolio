@@ -195,6 +195,9 @@ function contributionMedia(p){
 function study(p){
   const model='/assets/models/'+p.slug+'.glb';
   const hasModel=existsSync('.'+model);
+  const systemMedia=(hasModel?modelViewer(p,model):'')
+    +(p.systemVideo?videoFigure(p.systemVideo,'system-demo'):'')
+    +(p.systemFigure?figure(p.systemFigure):'');
   const navigation={overview:'Overview',contribution:'My contribution',design:'Design',iterations:'Iterations',testing:'Testing',results:'Results',reflection:'Reflection'};
   const lessons=p.lessons?.trim();
   if(lessons) navigation.lessons='What I learned';
@@ -221,7 +224,7 @@ function study(p){
     <div class="tags">${(p.skills || p.tags).map(t=>'<span>'+esc(t)+'</span>').join('')}</div></div></div>`)}
   ${section('contribution','My contribution',list(p.contribution),contributionMedia(p))}
   ${section('problem','The challenge',paragraph(p.problem),p.problemFigure?figure(p.problemFigure):'')}
-  ${section('system','How it works',paragraph(p.system),(hasModel?modelViewer(p,model):'')+(p.systemVideo?videoFigure(p.systemVideo,'system-demo'):figure(p.systemFigure)))}
+  ${section('system','How it works',paragraph(p.system),systemMedia)}
   ${section('design','Engineering approach',p.design.map(([title,body,asset,layout])=>`<div class="decision ${asset||layout==='compact'?'paired':''}"><div><h3>${esc(title)}</h3>${paragraph(body)}</div>${asset?figure(asset):''}</div>`).join(''))}
   ${section('iterations','Design iterations',iterations(p.iterations))}
   ${section('testing','Testing and limitations',p.testVideo?testRun(p):paragraph(p.testing),p.testVideo?'':p.readings?chart(p.readings):p.testFigure?figure(p.testFigure):'')}
