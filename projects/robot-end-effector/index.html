@@ -76,7 +76,15 @@
   <path d="m3 21 6-6" />
   <path d="M3 8V3h5" />
   <path d="M9 9 3 3" /></svg></span></a><figcaption>Q-Arm setup (Image courtesy of McMaster)</figcaption></figure></section>
-  <section id="system" class="part paired "><div><h2><span>04</span>How it works</h2><p>The motor drives a gear train that translates a toothed rack. A bolted sleeve constrains the moving jaw, which closes against a stationary finger. The order software identifies the products, triggers the packing sequence and produces a customer summary.</p></div><div id="model" class="cad" role="region" aria-label="Robot End Effector 3D viewer" tabindex="-1">
+  <section id="system" class="part paired "><div><h2><span>04</span>How it works</h2><p>The motor drives a gear train that translates a toothed rack. A bolted sleeve constrains the moving jaw, which closes against a stationary finger. The order software identifies the products, triggers the packing sequence and produces a customer summary.</p></div><figure><video id="system-demo" controls playsinline muted preload="none" poster="/assets/media/gripper-operation.jpg" src="/assets/media/gripper-operation.mp4" aria-describedby="system-demo-description"></video>
+    <figcaption id="system-demo-description">The gripper transfers items from the shelf to the basket. Footage shown at 4× speed.</figcaption></figure><figure class="fig-gripper-parts"><a class="zoom" href="/assets/media/gripper-parts.jpg" aria-label="Enlarge — Exploded team drawing with platform, rack, sleeve, screws and two gears."><picture><source type="image/webp" srcset="/assets/media/gripper-parts-sm.webp 640w, /assets/media/gripper-parts.webp 736w" sizes="(max-width: 760px) 100vw, 600px"><img src="/assets/media/gripper-parts.jpg" alt="Exploded team drawing with platform, rack, sleeve, screws and two gears." loading="lazy" decoding="async"></picture><span><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 15 6 6" />
+  <path d="m15 9 6-6" />
+  <path d="M21 16v5h-5" />
+  <path d="M21 8V3h-5" />
+  <path d="M3 16v5h5" />
+  <path d="m3 21 6-6" />
+  <path d="M3 8V3h5" />
+  <path d="M9 9 3 3" /></svg></span></a><figcaption>The sleeve (3) guides the rack (4). The fixed jaw (2) establishes the other contact surface.</figcaption></figure><div id="model" class="cad" role="region" aria-label="Robot End Effector 3D viewer" tabindex="-1">
     <div class="cadBar"><strong><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" />
   <path d="m3.3 7 8.7 5 8.7-5" />
   <path d="M12 22V12" /></svg> 3D model</strong><div>
@@ -104,15 +112,7 @@
     <div class="cadHint"><span>Drag to rotate · Ctrl + scroll to zoom · Right-drag to pan</span><span>Drag to rotate · Pinch to zoom · Two fingers to pan</span></div>
     <a hidden href="/assets/models/robot-end-effector.glb" download>Download 3D model (.glb)</a>
     <script type="module" src="/assets/model.js?v=ef140bebbc60"></script>
-  </div><figure><video id="system-demo" controls playsinline muted preload="none" poster="/assets/media/gripper-operation.jpg" src="/assets/media/gripper-operation.mp4" aria-describedby="system-demo-description"></video>
-    <figcaption id="system-demo-description">The gripper transfers items from the shelf to the basket. Footage shown at 4× speed.</figcaption></figure><figure class="fig-gripper-parts"><a class="zoom" href="/assets/media/gripper-parts.jpg" aria-label="Enlarge — Exploded team drawing with platform, rack, sleeve, screws and two gears."><picture><source type="image/webp" srcset="/assets/media/gripper-parts-sm.webp 640w, /assets/media/gripper-parts.webp 736w" sizes="(max-width: 760px) 100vw, 600px"><img src="/assets/media/gripper-parts.jpg" alt="Exploded team drawing with platform, rack, sleeve, screws and two gears." loading="lazy" decoding="async"></picture><span><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 15 6 6" />
-  <path d="m15 9 6-6" />
-  <path d="M21 16v5h-5" />
-  <path d="M21 8V3h-5" />
-  <path d="M3 16v5h5" />
-  <path d="m3 21 6-6" />
-  <path d="M3 8V3h5" />
-  <path d="M9 9 3 3" /></svg></span></a><figcaption>The sleeve (3) guides the rack (4). The fixed jaw (2) establishes the other contact surface.</figcaption></figure></section>
+  </div></section>
   <section id="design" class="part  "><div><h2><span>05</span>Engineering approach</h2><div class="decision paired"><div><h3>My two pickup concepts</h3><p>I explored fingers that could tilt to accommodate different surfaces and a second concept that tipped an object so a support could slide underneath. I refined the attachment points to keep the parts easy to insert and fasten.</p></div><figure class="fig-concept"><a class="zoom" href="/assets/media/concept.jpg" aria-label="Enlarge — Side view of my individual gripper concept and its gear train on the platform."><picture><source type="image/webp" srcset="/assets/media/concept-sm.webp 640w, /assets/media/concept.webp 684w" sizes="(max-width: 760px) 100vw, 600px"><img src="/assets/media/concept.jpg" alt="Side view of my individual gripper concept and its gear train on the platform." loading="lazy" decoding="async"></picture><span><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 15 6 6" />
   <path d="m15 9 6-6" />
   <path d="M21 16v5h-5" />

@@ -195,9 +195,10 @@ function contributionMedia(p){
 function study(p){
   const model='/assets/models/'+p.slug+'.glb';
   const hasModel=existsSync('.'+model);
-  const systemMedia=(hasModel?modelViewer(p,model):'')
-    +(p.systemVideo?videoFigure(p.systemVideo,'system-demo'):'')
-    +(p.systemFigure?figure(p.systemFigure):'');
+  const viewer=hasModel?modelViewer(p,model):'';
+  const demo=p.systemVideo?videoFigure(p.systemVideo,'system-demo'):'';
+  const drawing=p.systemFigure?figure(p.systemFigure):'';
+  const systemMedia=demo && drawing ? demo+drawing+viewer : viewer+demo+drawing;
   const navigation={overview:'Overview',contribution:'My contribution',design:'Design',iterations:'Iterations',testing:'Testing',results:'Results',reflection:'Reflection'};
   const lessons=p.lessons?.trim();
   if(lessons) navigation.lessons='What I learned';
