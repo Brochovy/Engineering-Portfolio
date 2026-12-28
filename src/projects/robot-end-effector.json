@@ -40,9 +40,10 @@
     ]
   ],
   "contribution": [
-    "I sketched two mechanisms, refined the gripper layout and modelled my own concept in Autodesk Inventor.",
-    "I considered how the fingers could adapt to different objects and how to make them easier to attach.",
-    "I mapped the customer_summary() function for the order software. The final rack mechanism, assembly and arm integration were team work."
+    "I sketched two concept mechanisms, refined the gripper layout and modelled my own concept in Autodesk Inventor.",
+    "I designed the CAD model of the final prototype.",
+    "I mapped the customer_summary() function for the order software. The final rack mechanism, assembly and arm integration were team work.",
+    "I took on a leadership role. I organized extra meetings and ensured everyone on the team stayed informed."
   ],
   "problem": "The attachment had to pick up different shapes without changing tools between products. Extra moving parts would add mass at the end of the arm and make assembly harder. The team also needed to connect the physical transfer to the order-processing sequence.",
   "system": "The motor drives a gear train that translates a toothed rack. A bolted sleeve constrains the moving jaw, which closes against a stationary finger. The order software identifies the products, triggers the packing sequence and produces a customer summary.",
