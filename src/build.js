@@ -299,7 +299,7 @@ function filmPage(p){
       ${filmCover(p,true)}
       <svg aria-hidden="true" viewBox="0 0 80 54"><rect x="1" y="1" width="78" height="52" rx="12" fill="currentColor" stroke="white"/><path fill="white" d="M33 15v24l20-12z"/></svg>
     </a></body></html>`;
-  const credits=Array.isArray(p.credits) ? list(p.credits) : Object.entries(p.credits).map(([heading,entries])=>
+  const credits=Array.isArray(p.credits) ? list(p.credits) : Object.entries(p.credits ?? {}).map(([heading,entries])=>
     `<div><h3>${esc(heading)}</h3>${list(entries)}</div>`).join('');
   page(p.url,p.title+' | Arnold Henning',p.objective,`
   <div class="dark projectHero">
@@ -316,7 +316,7 @@ function filmPage(p){
       <div><h2>Description</h2>${p.description.map(paragraph).join('')}</div>
       ${projectSkills(p,'Skills &amp; Tools')}
     </section>
-    <section class="part"><h2>Credits</h2><div class="filmCredits">${credits}</div></section>
+${credits?`    <section class="part"><h2>Credits</h2><div class="filmCredits">${credits}</div></section>`:''}
     <div class="part"><a class="action" href="${nonEngineeringUrl}">${icon('arrow-left')} Back to Non-Engineering Projects</a></div>
   </div>`,p);
 }
