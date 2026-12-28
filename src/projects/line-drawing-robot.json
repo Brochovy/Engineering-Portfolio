@@ -45,5 +45,6 @@
     ["Travel speed","33.85 mm/s","Calibration depended on battery condition."]
   ],
   "reflection": "I would implement a new distance measuring method to reduce the robot's dependence on battery voltage. I would then run in-depth tests and compare line-length error across different robot speeds and battery states to determine the optimum driving state and ensure that the robot's accuracy is independent of the battery voltage.",
+  "lessons": "I learned how much a mechanical decision can change the control problem. Replacing the stepper motor with a continuous-rotation servo solved propulsion, but introduced new problems which ultimately made the distance traveled sensitive to voltage.",
   "references": "McMaster University · Team 43, GR3 final report, December 2026. Figures 3–7, 10–11, 20 and 23 document the build, test pattern, motor data and drawings. The GR2 motor test supplied the torque–speed fit."
 }
