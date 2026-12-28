@@ -39,7 +39,7 @@
   "testing": "I increased the force on the lever through a force meter until the torque meter signaled 2Nm by beeping, then recorded the peak force and indicated torque. I repeated this ten times. The torque meter read 2.00–2.04 Nm at/just after the signal. Small changes in probe location and angle of the applied force as well as slightly different torques contributed to the scatter of readings.",
   "readings": [11.21,11.45,11.60,11.71,11.33,11.27,11.60,11.35,12.00,11.36],
   "results": [
-    ["Peak force","11.21–12.00 N","The mean was about 10% above the 10.43 N prediction."],
+    ["Peak force","11.21–12.00 N","The mean force of 11.488N was about 10% above the 10.43N calculated prediction."],
     ["Revised lever","7.334 N","Calculated for the longer CAD2 design. Untested."],
     ["Revised mass","34 g","Slicer estimate at 15% infill. The tested part weighed 41 g."],
     ["Production cost","$81.79 → $62.33","Estimated 23.8% reduction from CAD2 to the A3 proposal."]
