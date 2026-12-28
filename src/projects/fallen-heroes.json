@@ -3,5 +3,36 @@
   "order": 1,
   "title": "Fallen Heroes - A Cinematic Short Film",
   "category": "Film",
-  "youtubeId": "YvGmUN9keqk"
+  "youtubeId": "YvGmUN9keqk",
+  "cover": ["fallen-heroes", "Fallen Heroes title over fighter jets and an aircraft carrier."],
+  "objective": "A short film shot in DCS World about a commanding officer and his fallen wingman.",
+  "description": [
+    "Fallen Heroes is a cinematic short film created by Arnold Henning. It follows Commanding Officer Robert \"Grizzly\" Brown and his fallen wingman Lieutenant Michael \"Swagger\" Smith.",
+    "The film was produced using video content created inside of DCS World and edited using Davinci Resolve. The voice overs were edited using ElevenLabs and Audacity."
+  ],
+  "skills": ["Davinci Resolve", "Audacity", "Eleven Labs", "Video Editing", "Voice Effects", "Game Recording"],
+  "credits": {
+    "Music": [
+      "Seaworthy by Roman Dudchyk",
+      "Independence by Florews",
+      "Dramatic War Military Music by Ievgen Poltavskyi",
+      "Trailer War by Dmitrii Kolesnikov",
+      "Suspensful by Nikita Kondrashev"
+    ],
+    "Music from bensound.com": [
+      "Birth of a Hero by Benjamin Tissot",
+      "License code: 0ULQ3YDGSI26P9ET"
+    ],
+    "Sound Effects": [
+      "Intro Explosion by ProductionCrate",
+      "Intro Ambient Sound by ProductionCrate",
+      "Typewriter by freesound_community",
+      "Glitch by Zonaid Khan Abir",
+      "Lever Metal Slide by Lesiakower",
+      "Radio Click by iwanPlays"
+    ],
+    "Visual Effects": [
+      "Intro Explosion by Olena (On Pixabay)"
+    ]
+  }
 }

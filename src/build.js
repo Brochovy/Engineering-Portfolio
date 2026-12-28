@@ -6,6 +6,7 @@ const read = f => readFileSync(f,'utf8');
 const stylesheet = '/assets/site.css?v=' + createHash('sha256').update(read('assets/site.css')).digest('hex').slice(0,12);
 const json = f => JSON.parse(read(f));
 const icons = json('src/icons.json');
+const nonEngineeringUrl='/projects/non-engineering/';
 const projects = readdirSync('src/projects').filter(f=>f.endsWith('.json')).map(f=>{
   const slug = f.slice(0,-5);
   if(!/^[a-z0-9-]+$/.test(slug)) throw Error('Invalid slug '+slug);
@@ -16,7 +17,8 @@ const projects = readdirSync('src/projects').filter(f=>f.endsWith('.json')).map(
   if(p.youtubeId && (kind!=='non-engineering' || !/^[A-Za-z0-9_-]{11}$/.test(p.youtubeId))) {
     throw Error('Invalid YouTube project '+slug);
   }
-  return {...p,kind,slug,url:'/projects/'+slug+'/'};
+  const base=kind==='non-engineering' ? nonEngineeringUrl : '/projects/';
+  return {...p,kind,slug,url:base+slug+'/'};
 }).sort((a,b)=>a.order-b.order);
 const studies=projects.filter(p=>!p.youtubeId);
 const engineering=projects.filter(p=>p.kind==='engineering');
@@ -27,7 +29,7 @@ const gallery='/#projects';
 const collections=[
   {url:'/projects/archive/', title:'Archived Engineering Projects', items:engineering.slice(4),
     description:'Engineering projects from outside my current homepage selection.', empty:'No engineering projects have been archived yet.'},
-  {url:'/projects/non-engineering/', title:'Non-Engineering Projects', items:projects.filter(p=>p.kind==='non-engineering'),
+  {url:nonEngineeringUrl, title:'Non-Engineering Projects', items:projects.filter(p=>p.kind==='non-engineering'),
     description:'Explore my projects outside engineering.', empty:'No non-engineering projects have been added yet.'}
 ];
 const domain='https://'+read('CNAME').trim();
@@ -90,17 +92,16 @@ ${path==='/'&&featured.hero?.[0]==='robot-cad'?'<link rel="preload" as="image" h
 <main id="main">${body}</main>
 <footer><div class="wrap"><div><b>Arnold Henning</b><span>Mechanical Engineering Student</span></div>
 ${path==='/'?'':`<a href="mailto:${email}">${email}</a>${linkedin}`}<small>© ${new Date().getFullYear()} Arnold Henning</small></div></footer>
-${detail?`<dialog aria-label="Enlarged engineering figure"><div class="tools"><button aria-label="Zoom out">${icon('zoom-out')}</button><button aria-label="Zoom in">${icon('zoom-in')}</button><button aria-label="Close image" autofocus>${icon('x')}</button></div><div class="viewer" tabindex="0" role="region" aria-label="Use arrow keys to pan enlarged image"><img alt=""></div><button hidden class="photoStep prev" aria-label="Previous photo">${icon('arrow-left')}</button><button hidden class="photoStep next" aria-label="Next photo">${icon('arrow-right')}</button><p id="caption" aria-live="polite"></p></dialog>`:''}
+${detail && !project.youtubeId?`<dialog aria-label="Enlarged engineering figure"><div class="tools"><button aria-label="Zoom out">${icon('zoom-out')}</button><button aria-label="Zoom in">${icon('zoom-in')}</button><button aria-label="Close image" autofocus>${icon('x')}</button></div><div class="viewer" tabindex="0" role="region" aria-label="Use arrow keys to pan enlarged image"><img alt=""></div><button hidden class="photoStep prev" aria-label="Previous photo">${icon('arrow-left')}</button><button hidden class="photoStep next" aria-label="Next photo">${icon('arrow-right')}</button><p id="caption" aria-live="polite"></p></dialog>`:''}
 </body></html>`);
 }
 function card(p,strong=false){
   if(p.youtubeId){
-    return `<a class="card" href="https://www.youtube.com/watch?v=${p.youtubeId}" target="_blank" rel="noopener noreferrer">
-    <div class="thumb film" style="background-image:url(https://i.ytimg.com/vi/${p.youtubeId}/hqdefault.jpg)">
-      <svg aria-hidden="true" width="60" height="60" viewBox="0 0 60 60"><circle cx="30" cy="30" r="29" fill="#101b26" fill-opacity=".8" stroke="white"/><path fill="white" d="M24 19v22l18-11z"/></svg>
-    </div>
+    return `<a class="card" href="${p.url}">
+    <div class="thumb">${photo(p.cover)}</div>
     <div class="copy"><span class="label">${esc(p.category)}</span><h3>${esc(p.title)}</h3>
-    <span class="action">Watch on YouTube ${icon('arrow-up-right')}</span></div></a>`;
+    <p>${esc(p.objective)}</p>
+    <span class="action">View Project ${icon('arrow-up-right')}</span></div></a>`;
   }
   const thumbnail = p.hero || p.cover;
   return `<a href="${p.url}" class="card ${strong?'feature':''}" data-caps="${Object.keys(p.evidence).join(' ')}">
@@ -227,6 +228,10 @@ function contributionMedia(p){
   const caption=p.contributionCaption || p.cover[2];
   return `<div class="buildPhotos"><div>${photos.join('')}</div>${caption?'<p>'+esc(caption)+'</p>':''}</div>`;
 }
+function projectSkills(p,heading='Technical Skills &amp; Tools'){
+  return `<div class="projectSkills"><h3>${heading}</h3>
+    <div class="tags">${(p.skills || p.tags).map(t=>'<span>'+esc(t)+'</span>').join('')}</div></div>`;
+}
 function study(p){
   const model='/assets/models/'+p.slug+'.glb';
   const hasModel=existsSync('.'+model);
@@ -255,8 +260,7 @@ function study(p){
   <nav class="toc" aria-label="In this project"><div class="wrap">${Object.entries(navigation).map(([id,label])=>`<a href="#${id}">${label}</a>`).join('')}</div></nav>
   <div class="wrap study">
   ${section('overview','Overview',paragraph(p.overview),`<div><dl class="metrics">${p.metrics.map(([number,label])=>`<div><dt>${esc(label)}</dt><dd>${esc(number)}</dd></div>`).join('')}</dl>
-    <div class="projectSkills"><h3>Technical Skills &amp; Tools</h3>
-    <div class="tags">${(p.skills || p.tags).map(t=>'<span>'+esc(t)+'</span>').join('')}</div></div></div>`)}
+    ${projectSkills(p)}</div>`)}
   ${section('contribution','My contribution',list(p.contribution),contributionMedia(p))}
   ${section('problem','The challenge',paragraph(p.problem),p.problemFigure?figure(p.problemFigure):'')}
   ${section('system','How it works',paragraph(p.system),systemMedia)}
@@ -269,7 +273,46 @@ function study(p){
   <div>${related.map(q=>`<a href="${q.url}">${photo(q.cover)}${esc(q.title)} ${icon('arrow-up-right')}</a>`).join('')}</div>
   <a class="action" href="${gallery}">${icon('arrow-left')} Back to projects</a></div></section>`,p);
 }
+function filmPage(p){
+  const title=esc(p.title);
+  const embed='https://www.youtube-nocookie.com/embed/'+p.youtubeId;
+  // The poster keeps the player local until the visitor chooses to watch.
+  const poster=`<!doctype html><html lang="en"><head><title>${title}</title>
+    <style>
+      body{margin:0;background:#000}
+      a,img{display:block;width:100%;height:100vh}
+      img{object-fit:contain}
+      a:focus-visible{outline:3px solid #87d6ff;outline-offset:-4px}
+      svg{position:absolute;top:73%;left:50%;transform:translate(-50%,-50%);width:clamp(54px,8vw,90px);color:#101b26e6}
+      a:hover svg,a:focus-visible svg{color:#155e85}
+    </style></head><body>
+    <a href="${embed}?autoplay=1" aria-label="Play ${title}">
+      <img alt="" src="/assets/media/${p.cover[0]}.jpg">
+      <svg aria-hidden="true" viewBox="0 0 80 54"><rect x="1" y="1" width="78" height="52" rx="12" fill="currentColor" stroke="white"/><path fill="white" d="M33 15v24l20-12z"/></svg>
+    </a></body></html>`;
+  const credits=Object.entries(p.credits).map(([heading,entries])=>
+    `<div><h3>${esc(heading)}</h3>${list(entries)}</div>`).join('');
+  page(p.url,p.title+' | Arnold Henning',p.objective,`
+  <div class="dark projectHero">
+    <nav class="wrap crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="${gallery}">Projects</a> / <a href="${nonEngineeringUrl}">Non-Engineering Projects</a></nav>
+    <div class="wrap cinema">
+      <div class="filmTitle"><h1>${title}</h1>
+        <a class="btn" href="https://www.youtube.com/watch?v=${p.youtubeId}" target="_blank" rel="noopener noreferrer">Open in YouTube ${icon('arrow-up-right')}</a>
+      </div>
+      <iframe title="${title}" src="${embed}" srcdoc="${esc(poster)}" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+    </div>
+  </div>
+  <div class="wrap study">
+    <section class="part paired filmAbout">
+      <div><h2>Description</h2>${p.description.map(paragraph).join('')}</div>
+      ${projectSkills(p,'Skills &amp; Tools')}
+    </section>
+    <section class="part"><h2>Credits</h2><div class="filmCredits">${credits}</div></section>
+    <div class="part"><a class="action" href="${nonEngineeringUrl}">${icon('arrow-left')} Back to Non-Engineering Projects</a></div>
+  </div>`,p);
+}
 studies.forEach(study);
+projects.filter(p=>p.youtubeId).forEach(filmPage);
 for(const {url,title,items,description,empty} of collections){
   const filters=items.length>3 && items[0].kind==='engineering' ? `
   <div class="filters" hidden><button aria-pressed="true" data-filter="">All projects</button>${capabilities.map(([key,,name])=>`<button data-filter="${key}" aria-pressed="false">${name}</button>`).join('')}</div>
@@ -290,7 +333,7 @@ page('/404.html','Page not found | Arnold Henning','Return to the engineering po
 const manifest='src/generated.json';
 const output=[...pages.keys()].map(url=>url.endsWith('/')?url.slice(1)+'index.html':url.slice(1));
 for(const filename of existsSync(manifest)?json(manifest):[]){
-  if(/^projects\/(?:[a-z0-9-]+\/)?index\.html$/.test(filename)&&!output.includes(filename)&&existsSync(filename)) unlinkSync(filename);
+  if(/^projects\/(?:non-engineering\/)?(?:[a-z0-9-]+\/)?index\.html$/.test(filename)&&!output.includes(filename)&&existsSync(filename)) unlinkSync(filename);
 }
 [...pages.values()].forEach((html,i)=>{
   mkdirSync(dirname(output[i]),{recursive:true});
