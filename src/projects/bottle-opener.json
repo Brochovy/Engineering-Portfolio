@@ -30,7 +30,7 @@
   ],
   "iterations": [
     ["Grip failure","A foam-lined hook slipped early. I improved the design by moving to a rubber-lined hook, but it slipped at about 1.6 Nm. I then used sandpaper, which slipped at 1.8 Nm. During testing, I realized that the teeth made the hook deform and jump before 2 Nm were reached. To fix this, my final design used a full grooved ring, which stayed engaged."],
-    ["Storage and stiffness","The folding joint felt weak in use. Sliding sections reduced the packed dimension from 116 mm to 73.18 mm and improved the feel of the extended handle."],
+    ["Storage and stiffness","The initial folding joint concept felt weak in use. Sliding sections reduced the packed dimension from 116 mm to 73.18 mm and improved the feel of the extended handle."],
     ["Changes after testing","In CAD2 I explored a longer lever and lighter sections. My A3 cost model identified two metal shafts costing $16.13, so I proposed V-shaped rails to reduce the need for print supports. I did not test those revisions."]
   ],
   "testing": "I increased the force until the torque meter signalled 2 N·m, then recorded the peak force and indicated torque. I repeated this ten times. The meter read 2.00–2.04 N·m at the signal. Small changes in probe location and angle contributed to scatter.",
