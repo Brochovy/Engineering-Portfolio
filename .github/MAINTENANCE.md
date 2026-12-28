@@ -28,6 +28,10 @@ Open [localhost:3000](http://localhost:3000/). The server serves the entire chec
 5. Update the [GitHub project gallery](../README.md) when the featured work changes. Use the existing sharing images. Keep the links, figures and individual contributions consistent with the case studies.
 6. Run `node .github/check.mjs` and review the preview on desktop and mobile. Check the new project, image zoom, navigation and résumé download.
 
+### Section 10 — What I learned
+
+Add a `lessons` paragraph after `reflection` in the project JSON. Describe what the evidence taught you and how it changed a design decision. The template adds **10 What I learned** after **09 What I would do next** and links to it from the project navigation. Omit `lessons` or leave it blank to hide both the section and its link.
+
 ## Images and technical evidence
 
 Keep the source reports, student records, contact details of collaborators, private test logs and unapproved images outside the repository. All files in this repository are public. Verify permission and remove identifying details before preparing media.

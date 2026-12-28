@@ -46,5 +46,6 @@
     ["Water resistance","Incomplete","The first pour test showed ingress. The revised gap needs a repeat test."]
   ],
   "reflection": "While the mechanical push-to-open latches can meet the force target of 15N, they still sometimes leave the user unable to open the lid when pressing off-centre. I would measure a full retrieval cycle with the intended user, vary the push location and repeat the water test before refining the enclosure further.",
+  "lessons": "I realized the massive importance physical prototyping and testing play in the design process, and that it often exposes flaws that cannot be discovered in CAD or any other processes. In this project, physical testing exposed that magnetic latches were not a good fit for the design, and steered the prototype towards using mechanical latches instead.",
   "references": "McMaster University · Power in Community, Team Fri-02. Final report, design specifications and milestones 5–6, with the assembly drawing and materials list in Appendix A. Concept selection and prototype trials were team efforts."
 }
