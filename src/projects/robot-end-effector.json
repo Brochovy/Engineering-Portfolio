@@ -140,5 +140,6 @@
     ]
   ],
   "reflection": "The fixed gripper simplified the mechanism but made the arm responsible for positioning one contact precisely. I would compare the current gripper with a pair of closing jaws and log the pickup outcome by object shape across multiple trials. That would test whether removing the base adjustment improves reliability. Adjusting the gear ratio to increase linear force would also potentially help to pick up all six shapes.",
+  "lessons": "I learned that confirming in writing what was said during discussions is a good way to ensure that the whole team stays informed and reduce miscommunication. I also learned that scheduling to finish a project with some margin is a good thing as projects usually take longer than expected.",
   "references": "McMaster University · Warehouse End Effector System, Team Fri-08, December 2025. The team report documents the final mechanism and arm behaviour. Figures 18, 23, 28 and 33 identify my sketches, CAD and software flowchart."
 }
