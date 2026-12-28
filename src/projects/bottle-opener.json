@@ -45,5 +45,6 @@
     ["Production cost","$81.79 → $62.33","Estimated 23.8% reduction when using V-shaped rails."]
   ],
   "reflection": "I would fabricate and test the final design with V-shaped rails and optimized mass. I would also add a locating notch for the force gauge and measure the input force under a controlled load angle. I would also stress test the new design to determine if it is strong enough before drawing final conclusions about the revised design.",
+  "lessons": "This project reiterated the importance of physical testing and the iterative process. In theory, the hook design was better than a full ring as it should increase the normal force on the cap as it is turned. However, physical testing exposed that the 3D-printed PLA was not strong enough for this application as the design deformed, making a full ring more suitable.",
   "references": "McMaster University · Individual design series, 2026. A1 and CAD1 cover concept selection. A2, tables 1–2, records the prototype tests. CAD2 includes proposed changes. A3 models manufacturing cost and CAD3 details Slider 2."
 }
