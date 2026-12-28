@@ -8,8 +8,10 @@
   "status": "Prototype tested",
   "role": "Concept design, CAD and customer summary code",
   "skills": ["Autodesk Inventor", "Python", "CAD modelling", "Concept sketching", "Gripper design", "Gear layout", "Software flowcharts"],
+  "cardTagsFirst": ["CAD"],
   "tags": [
     "Inventor",
+    "Python",
     "Rack and pinion",
     "3D printing"
   ],
