@@ -219,7 +219,7 @@ function study(p){
     <div class="projectSkills"><h3>Technical Skills &amp; Tools</h3>
     <div class="tags">${(p.skills || p.tags).map(t=>'<span>'+esc(t)+'</span>').join('')}</div></div></div>`)}
   ${section('contribution','My contribution',list(p.contribution),contributionMedia(p))}
-  ${section('problem','The challenge',paragraph(p.problem))}
+  ${section('problem','The challenge',paragraph(p.problem),p.problemFigure?figure(p.problemFigure):'')}
   ${section('system','How it works',paragraph(p.system),(hasModel?modelViewer(p,model):'')+(p.systemVideo?videoFigure(p.systemVideo,'system-demo'):figure(p.systemFigure)))}
   ${section('design','Engineering approach',p.design.map(([title,body,asset,layout])=>`<div class="decision ${asset||layout==='compact'?'paired':''}"><div><h3>${esc(title)}</h3>${paragraph(body)}</div>${asset?figure(asset):''}</div>`).join(''))}
   ${section('iterations','Design iterations',iterations(p.iterations))}

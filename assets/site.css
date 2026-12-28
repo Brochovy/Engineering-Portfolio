@@ -422,7 +422,7 @@ html:not(.js) :is(.cadLink,.cad){display:none}
 .buildPhotos :is(.fig-closed,.fig-vault) .zoom img{aspect-ratio:1.22}
 .part .buildPhotos p{font-size:14px;line-height:1.55;color:#526777;text-align:center;margin:10px auto 0;max-width:440px}
 @media(max-width:950px){.buildPhotos .zoom span{width:30px;height:30px;font-size:12px;bottom:5px;right:5px}}
-.buildPhotos .fig-robot-rear .zoom span{left:6px;right:auto}
+.buildPhotos .fig-robot-rear .zoom span,.fig-qarm-setup .zoom span{left:6px;right:auto}
 .photoStep{position:absolute;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;color:white;background:#101b26d9;border:1px solid #ffffff66}
 .photoStep.prev{left:10px}
 .photoStep.next{right:10px}
