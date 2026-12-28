@@ -183,6 +183,7 @@ function iterations(items){
   }).join('')+'</ol>';
 }
 function contributionMedia(p){
+  if(p.contributionFigure)return figure(p.contributionFigure);
   if(!p.contributionPhotos)return p.hero?figure(p.cover):'';
   const photos=p.contributionPhotos.map((key,i)=>{
     const [id,alt]=p[key];
