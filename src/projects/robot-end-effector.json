@@ -24,7 +24,7 @@
     "gripper",
     "Team CAD assembly of a QArm gripper with one moving rack, one fixed jaw and a motor."
   ],
-  "overview": "Our team built a QArm attachment that converts motor rotation into the travel of one jaw. We printed and revised the gears, angled the jaws for pickup and added rubber at the contact surfaces. The mechanism also depended on how the arm approached an object. During testing, a base rotation caused unexpected shoulder movement and disrupted the planned pickup sequence.",
+  "overview": "Our team built a 3D-printed QArm end effector that uses a rack gripper system to pick up objects in a small-scale simulation of an automated warehouse. We printed and revised the gears, angled the jaws for pickup and added rubber at the contact surfaces to increase friction. We coded an accompanying user interface that managed orders and packing. During testing, a base rotation caused unexpected shoulder movement and disrupted the planned pickup sequence.",
   "metrics": [
     [
       "1",
