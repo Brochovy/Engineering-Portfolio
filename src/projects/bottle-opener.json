@@ -40,9 +40,9 @@
   "readings": [11.21,11.45,11.60,11.71,11.33,11.27,11.60,11.35,12.00,11.36],
   "results": [
     ["Peak force","11.21–12.00 N","The mean force of 11.488N was about 10% above the 10.43N calculated prediction."],
-    ["Revised lever","7.334 N","Calculated for the longer CAD2 design. Untested."],
+    ["Revised lever","7.334 N","Calculated for the longer CAD design. Untested."],
     ["Revised mass","34 g","Slicer estimate at 15% infill. The tested part weighed 41 g."],
-    ["Production cost","$81.79 → $62.33","Estimated 23.8% reduction from CAD2 to the A3 proposal."]
+    ["Production cost","$81.79 → $62.33","Estimated 23.8% reduction when using V-shaped rails."]
   ],
   "reflection": "The nominal length of a lever only tells me part of the story. Where a person actually pushes determines the useful leverage. I would add a locating notch for the force gauge and compare both designs under a controlled load angle before drawing conclusions about the new rails.",
   "references": "McMaster University · Individual design series, 2026. A1 and CAD1 cover concept selection. A2, tables 1–2, records the prototype tests. CAD2 includes proposed changes. A3 models manufacturing cost and CAD3 details Slider 2."
