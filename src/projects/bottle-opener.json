@@ -6,7 +6,7 @@
   "cardTagsFirst": ["CAD"],
   "tags": ["GD&T", "Force testing", "Cost analysis"],
   "evidence": {"analysis":"Lever calculations and costing", "testing":"Force and torque measurements", "design":"Slider tolerances"},
-  "objective": "I built a sliding lever that packs into a small handle and measured the force needed to turn a bottle cap at 2 N·m.",
+  "objective": "I built a telescoping (sliding) lever that packs into a small handle, and measured the force needed to turn a bottle cap at 2Nm.",
   "lead": "I designed, fabricated and tested a telescoping bottle opener that reached the 2Nm test threshold with a mean peak force of 11.488 N across ten trials.",
   "cover": ["opener","Extended black 3D-printed opener with a circular grooved ring and nested sliding sections."],
   "overview": "To open a 591mL bottle with the lowest possible input force, I wanted the leverage of a long handle in a small configuration to easily carry it. My early folding prototype flexed, and a hook slipped on the cap. Therefore, I replaced them with nested sliders and a full circular grip. The tested prototype weighed 41 g and measured 73.18 mm when packed. I then used the test data and a cost breakdown to develop two further revisions in CAD.",
