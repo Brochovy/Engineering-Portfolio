@@ -67,7 +67,7 @@
     ],
     [
       "Guiding the moving jaw",
-      "The team chose a single driven rack to keep the moving part count low. The guide had to allow translation without excessive sideways motion. We printed several gear sizes to explore the trade-off between closing force, clearance and friction.",
+      "The team chose a single driven rack to keep the moving part count low. The guide had to allow translation without excessive sideways motion. We 3D-printed several gear sizes to explore the trade-off between closing force, clearance and friction.",
       [
         "rack",
         "CAD detail of the toothed rack and angled moving finger.",
