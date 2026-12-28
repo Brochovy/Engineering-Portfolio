@@ -32,7 +32,7 @@
     ["Grip failure","A foam-lined hook slipped early. I improved the design by moving to a rubber-lined hook, but it slipped at about 1.6 Nm. I then used sandpaper, which slipped at 1.8 Nm. During testing, I realized that the teeth made the hook deform and jump before 2 Nm were reached. To fix this, my final design used a full grooved ring, which stayed engaged."],
     ["Storage and stiffness","The initial folding joint concept felt weak in use. Sliding sections reduced the packed dimension from 116 mm to 73.18 mm and improved the feel of the extended handle."],
     ["Changes after testing","After testing, I explored a longer lever to reduce input force while reducing the mass by removing material in sections where no material was needed. My cost model for this design identified that two metal rods cost $16.13, so I proposed V-shaped rails to eliminate the need for the rods and reduce the need for print supports. I did not test those revisions.",[
-      ["opener-initial","CAD render of the extended bottle opener with solid top faces on the nested sliders.","Initial design with solid slider faces."],
+      ["opener-initial","CAD render of the extended bottle opener with solid top faces on the nested sliders.","Initial (tested) design with solid slider faces."],
       ["opener-final","CAD render of the extended bottle opener with X-shaped braces and rectangular cutouts along the handle.","Final CAD design with cross-bracing and cutouts to reduce mass."]
     ]]
   ],
