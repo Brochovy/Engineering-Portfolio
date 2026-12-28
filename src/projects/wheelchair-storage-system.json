@@ -45,6 +45,6 @@
     ["Unit cost","CA$57.50","CA$17.50 below the budget."],
     ["Water resistance","Incomplete","The first pour test showed ingress. The revised gap needs a repeat test."]
   ],
-  "reflection": "A latch can meet a force target and still leave a person unable to open the door. I would measure a full retrieval cycle with the intended user, vary the push location and repeat the water test before refining the enclosure further.",
+  "reflection": "While the mechanical push-to-open latches can meet the force target of 15N, they still sometimes leave the user unable to open the lid when pressing off-centre. I would measure a full retrieval cycle with the intended user, vary the push location and repeat the water test before refining the enclosure further.",
   "references": "McMaster University · Power in Community, Team Fri-02. Final report, design specifications and milestones 5–6, with the assembly drawing and materials list in Appendix A. Concept selection and prototype trials were team efforts."
 }
