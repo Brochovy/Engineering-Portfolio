@@ -10,7 +10,7 @@
   "lead": "I designed, fabricated and tested a telescoping bottle opener that reached the 2Nm test threshold with a mean peak force of 11.488 N across ten trials.",
   "cover": ["opener","Extended black 3D-printed opener with a circular grooved ring and nested sliding sections."],
   "overview": "I wanted the leverage of a long handle in a tool small enough to carry. My folding prototype flexed, and a hook slipped on the cap. I replaced them with nested sliders and a full circular grip. The tested prototype weighed 41 g and measured 73.18 mm when packed. I then used the test data and a cost breakdown to develop two further revisions in CAD.",
-  "metrics": [["11.488 N","Mean peak force"],["73.18 mm","Packed length"],["10","Bench trials"]],
+  "metrics": [["11.488 N","Mean peak force"],["73.18 mm","Packed length"],["41 g","Mass"]],
   "contribution": [
     "I completed the concept sketches, selection matrix, hand calculations, CAD models and engineering drawings.",
     "I built and tested the prototypes, analysed the force readings and estimated manufacturing and assembly costs.",
