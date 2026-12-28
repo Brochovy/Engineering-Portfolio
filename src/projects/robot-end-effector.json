@@ -101,6 +101,14 @@
       "Tilting the arm could dislodge the drive gear. A printed retaining disc kept it on the shaft."
     ],
     [
+      "Reducing unwanted motion",
+      "Using a short rack guide resulted in a lot of redundant and unwanted movement between the parts. I redesigned the rack guide to be longer, which drastically reduced the unwanted motion.",
+      [
+        ["rack-guide-before", "CAD view showing the short guide over the slotted rack.", "Original short rack guide."],
+        ["rack-guide-after", "CAD view showing the extended guide highlighted in red along the rack.", "Longer rack guide shown in red."]
+      ]
+    ],
+    [
       "Contact friction",
       "We added rubber bands to the gripping surfaces to reduce slipping on the objects."
     ]

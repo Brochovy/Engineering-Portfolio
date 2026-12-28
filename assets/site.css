@@ -449,3 +449,5 @@ html:not(.js) :is(.cadLink,.cad){display:none}
   .designFigures .fig-customer-receipt .zoom{aspect-ratio:1265/1239}
   .fig-customer-receipt picture{width: min(100%,350px)}
 }
+#iterations ol:has(.fig-rack-guide-before) li:not(:has(.comparison)){grid-column:auto}
+#iterations .comparison:has(.fig-rack-guide-before) img{aspect-ratio:800/486;object-fit:contain}
