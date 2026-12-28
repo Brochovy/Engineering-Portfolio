@@ -87,6 +87,7 @@ header{position:sticky;top:0;z-index:10;border-bottom:1px solid #30404e}
 .card,.collection-links a{background:#fff;border:1px solid var(--line);border-radius:10px;color:var(--dark)}
 .card:hover,.collection-links a:hover{border-color:#79aecb}
 .thumb{overflow:hidden;position:relative;aspect-ratio:16/9;background:#dce4eb}
+.thumb.film{display:grid;place-items:center;background:var(--surface) center/cover}
 .thumb img,.thumb picture{width:100%;height:100%;object-fit:cover;transition:transform .25s}
 .thumb img{object-position:50% 55%}
 .thumb.robot-cad img{object-fit:contain;background:#9294ad;padding-top:1%}

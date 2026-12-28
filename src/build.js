@@ -13,8 +13,12 @@ const projects = readdirSync('src/projects').filter(f=>f.endsWith('.json')).map(
   if (['archive','non-engineering'].includes(slug)) throw Error('Reserved project slug '+slug);
   const kind=p.kind ?? 'engineering';
   if (!['engineering','non-engineering'].includes(kind)) throw Error('Invalid project kind for '+slug);
+  if(p.youtubeId && (kind!=='non-engineering' || !/^[A-Za-z0-9_-]{11}$/.test(p.youtubeId))) {
+    throw Error('Invalid YouTube project '+slug);
+  }
   return {...p,kind,slug,url:'/projects/'+slug+'/'};
 }).sort((a,b)=>a.order-b.order);
+const studies=projects.filter(p=>!p.youtubeId);
 const engineering=projects.filter(p=>p.kind==='engineering');
 const selected=engineering.slice(0,4);
 const featured=selected[0];
@@ -90,6 +94,14 @@ ${detail?`<dialog aria-label="Enlarged engineering figure"><div class="tools"><b
 </body></html>`);
 }
 function card(p,strong=false){
+  if(p.youtubeId){
+    return `<a class="card" href="https://www.youtube.com/watch?v=${p.youtubeId}" target="_blank" rel="noopener noreferrer">
+    <div class="thumb film" style="background-image:url(https://i.ytimg.com/vi/${p.youtubeId}/hqdefault.jpg)">
+      <svg aria-hidden="true" width="60" height="60" viewBox="0 0 60 60"><circle cx="30" cy="30" r="29" fill="#101b26" fill-opacity=".8" stroke="white"/><path fill="white" d="M24 19v22l18-11z"/></svg>
+    </div>
+    <div class="copy"><span class="label">${esc(p.category)}</span><h3>${esc(p.title)}</h3>
+    <span class="action">Watch on YouTube ${icon('arrow-up-right')}</span></div></a>`;
+  }
   const thumbnail = p.hero || p.cover;
   return `<a href="${p.url}" class="card ${strong?'feature':''}" data-caps="${Object.keys(p.evidence).join(' ')}">
   <div class="thumb ${thumbnail[0]}">${photo(thumbnail)}</div>
@@ -230,7 +242,7 @@ function study(p){
     return `<section id="${id}" class="part ${media?'paired':''} ${className}"><div><h2><span>${String(++count).padStart(2,'0')}</span>${title}</h2>${content}</div>${media}</section>`;
   }
   const relevance=q=>q.tags.filter(t=>p.tags.includes(t)).length*2+Object.keys(q.evidence).filter(k=>p.evidence[k]).length;
-  const related=projects.filter(q=>q!==p && q.kind===p.kind).sort((a,b)=>relevance(b)-relevance(a)).slice(0,2);
+  const related=studies.filter(q=>q!==p && q.kind===p.kind).sort((a,b)=>relevance(b)-relevance(a)).slice(0,2);
   const info=[['users',p.team],['calendar-days',p.dates],['user-round',p.heroRole || p.role]];
   page(p.url,p.title+' | Arnold Henning',p.lead,`
   <div class="dark projectHero">
@@ -257,7 +269,7 @@ function study(p){
   <div>${related.map(q=>`<a href="${q.url}">${photo(q.cover)}${esc(q.title)} ${icon('arrow-up-right')}</a>`).join('')}</div>
   <a class="action" href="${gallery}">${icon('arrow-left')} Back to projects</a></div></section>`,p);
 }
-projects.forEach(study);
+studies.forEach(study);
 for(const {url,title,items,description,empty} of collections){
   const filters=items.length>3 && items[0].kind==='engineering' ? `
   <div class="filters" hidden><button aria-pressed="true" data-filter="">All projects</button>${capabilities.map(([key,,name])=>`<button data-filter="${key}" aria-pressed="false">${name}</button>`).join('')}</div>
@@ -290,4 +302,4 @@ writeFileSync('sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?>
 ${[...pages.keys()].filter(u=>u.endsWith('/')).map(u=>'<url><loc>'+domain+u+'</loc></url>').join('\n')}
 </urlset>\n`);
 writeFileSync('robots.txt','User-agent: *\nAllow: /\nSitemap: '+domain+'/sitemap.xml\n');
-console.log('Built '+projects.length+' case studies for '+domain);
+console.log('Built '+studies.length+' case studies for '+domain);
