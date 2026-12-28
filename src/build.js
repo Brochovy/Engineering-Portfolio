@@ -177,7 +177,7 @@ function chart(values){
   return `<figure class="plot"><svg role="img" aria-label="Peak force per trial in newtons, from 11.21 to 12.00" viewBox="0 0 550 288"><text x="10" y="17">Peak force (N)</text>
   ${[11,11.25,11.5,11.75,12].map(v=>`<g transform="translate(0 ${35+(12.1-v)*170})"><path d="M52 0H530" stroke="#c3d0d8"/><text x="43" y="5" text-anchor="end">${v}</text></g>`).join('')}
   ${values.map(point).join('')}<text x="289" text-anchor="middle" y="275">Trial number</text></svg>
-  <figcaption>Peak force when the meter signalled 2 N·m. Trial 9 had the highest reading.</figcaption><details><summary>View readings in newtons</summary>${values.map(v=>v.toFixed(2)).join(' · ')}</details></figure>`;
+  <figcaption>Peak force when the meter signaled 2 Nm. Trial 9 had the highest reading.</figcaption><details><summary>View readings in newtons</summary>${values.map(v=>v.toFixed(2)).join(' · ')}</details></figure>`;
 }
 function modelViewer(p, file){
   const button=(key,label,glyph)=>`<button type="button" data-action="${key}" aria-label="${label}" title="${label}" disabled>${icon(glyph)}</button>`;
