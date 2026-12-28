@@ -441,3 +441,11 @@ html:not(.js) :is(.cadLink,.cad){display:none}
 .fig-gripper-prototype :is(picture,img){width:100%}
 .fig-gripper-prototype .zoom img{max-height:none;aspect-ratio:1.3;object-fit:cover;object-position:15% center;transform:scale(1.055);transform-origin:20% 100%}
 .fig-gripper-prototype .zoom span{top:8px;bottom:auto}
+.designFigures{margin-top:22px;align-items:start}
+.designFigures .fig-customer-receipt .zoom{padding:24px 24px 48px}
+.fig-customer-receipt img{width:100%}
+@media(min-width:761px){
+  .designFigures{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:3%}
+  .designFigures .fig-customer-receipt .zoom{aspect-ratio:1265/1239}
+  .fig-customer-receipt picture{width: min(100%,350px)}
+}

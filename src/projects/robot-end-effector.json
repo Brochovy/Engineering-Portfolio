@@ -78,9 +78,16 @@
       "Connecting orders to the arm",
       "I mapped how the order software should read each row of the order log and check the customer ID. For matching orders, the function updates the total spent, order count and quantities by product. That gives the operator a summary after packing.",
       [
-        "summary",
-        "Flowchart showing order selection by customer ID, totals and product counts.",
-        "My customer_summary() flowchart."
+        [
+          "summary",
+          "Flowchart showing order selection by customer ID, totals and product counts.",
+          "My customer_summary() flowchart."
+        ],
+        [
+          "customer-receipt",
+          "Customer summary for arn showing two orders totalling $184.00 with two baskets, one honey and three milks.",
+          "Example customer summary receipt"
+        ]
       ]
     ]
   ],

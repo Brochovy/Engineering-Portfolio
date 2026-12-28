@@ -176,6 +176,15 @@ function testRun(p){
     ${figure(p.testFigure)}
   </div><p>${esc(p.testing)}</p><script src="/assets/watch.js?v=${createHash('sha256').update(read('assets/watch.js')).digest('hex').slice(0,12)}" defer></script>`;
 }
+const paragraph=s=>'<p>'+esc(s)+'</p>';
+function designDecision([title,body,asset,layout]){
+  const gallery=Array.isArray(asset?.[0]);
+  const media=gallery
+    ? `<div class="designFigures paired">${asset.map(item=>figure(item)).join('')}</div>`
+    : asset?figure(asset):'';
+  const paired=!gallery && (asset || layout==='compact');
+  return `<div class="decision ${paired?'paired':''}"><div><h3>${esc(title)}</h3>${paragraph(body)}</div>${media}</div>`;
+}
 function iterations(items){
   return '<ol>'+items.map(([title,body,images])=>{
     const comparison=images?`<div class="comparison">${images.map((asset,i)=>`<div><b class="label">${i?'After':'Before'}</b>${figure(asset)}</div>`).join('')}</div>`:'';
@@ -206,7 +215,6 @@ function study(p){
   function section(id,title,content,media='',className=''){
     return `<section id="${id}" class="part ${media?'paired':''} ${className}"><div><h2><span>${String(++count).padStart(2,'0')}</span>${title}</h2>${content}</div>${media}</section>`;
   }
-  const paragraph=s=>'<p>'+esc(s)+'</p>';
   const relevance=q=>q.tags.filter(t=>p.tags.includes(t)).length*2+Object.keys(q.evidence).filter(k=>p.evidence[k]).length;
   const related=projects.filter(q=>q!==p).sort((a,b)=>relevance(b)-relevance(a)).slice(0,2);
   const info=[['users',p.team],['calendar-days',p.dates],['user-round',p.heroRole || p.role]];
@@ -226,7 +234,7 @@ function study(p){
   ${section('contribution','My contribution',list(p.contribution),contributionMedia(p))}
   ${section('problem','The challenge',paragraph(p.problem),p.problemFigure?figure(p.problemFigure):'')}
   ${section('system','How it works',paragraph(p.system),systemMedia)}
-  ${section('design','Engineering approach',p.design.map(([title,body,asset,layout])=>`<div class="decision ${asset||layout==='compact'?'paired':''}"><div><h3>${esc(title)}</h3>${paragraph(body)}</div>${asset?figure(asset):''}</div>`).join(''))}
+  ${section('design','Engineering approach',p.design.map(designDecision).join(''))}
   ${section('iterations','Design iterations',iterations(p.iterations))}
   ${section('testing','Testing and limitations',p.testVideo?testRun(p):paragraph(p.testing),p.testVideo?'':p.readings?chart(p.readings):p.testFigure?figure(p.testFigure):'')}
   ${section('results','Results and conclusions',`<table><thead><tr><th scope="col">Measure</th><th scope="col">Result</th><th scope="col">Assessment</th></tr></thead><tbody>${p.results.map(row=>`<tr><th scope="row">${esc(row[0])}</th><td>${esc(row[1])}</td><td>${esc(row[2])}</td></tr>`).join('')}</tbody></table>`)}

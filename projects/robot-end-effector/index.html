@@ -12,7 +12,7 @@
 <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
 <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/inter.woff2" crossorigin>
 
-<link rel="stylesheet" href="/assets/site.css?v=3aca159b768d"><script src="/assets/site.js?v=dcc52c2ab2aa" defer></script>
+<link rel="stylesheet" href="/assets/site.css?v=136c36662f11"><script src="/assets/site.js?v=59002f7836a3" defer></script>
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header><div class="wrap bar"><a class="brand" href="/"><img width="41" height="28" src="/assets/mark.svg" alt="">Arnold Henning</a>
@@ -127,14 +127,21 @@
   <path d="M3 16v5h5" />
   <path d="m3 21 6-6" />
   <path d="M3 8V3h5" />
-  <path d="M9 9 3 3" /></svg></span></a><figcaption>The rack and gripper share a single part, so the guide controls the path of the gripping surface.</figcaption></figure></div><div class="decision paired"><div><h3>Connecting orders to the arm</h3><p>I mapped how the order software should read each row of the order log and check the customer ID. For matching orders, the function updates the total spent, order count and quantities by product. That gives the operator a summary after packing.</p></div><figure class="fig-summary"><a class="zoom" href="/assets/media/summary.jpg" aria-label="Enlarge — Flowchart showing order selection by customer ID, totals and product counts."><picture><source type="image/webp" srcset="/assets/media/summary-sm.webp 640w, /assets/media/summary.webp 1265w" sizes="(max-width: 760px) 100vw, 600px"><img src="/assets/media/summary.jpg" alt="Flowchart showing order selection by customer ID, totals and product counts." loading="lazy" decoding="async"></picture><span><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 15 6 6" />
+  <path d="M9 9 3 3" /></svg></span></a><figcaption>The rack and gripper share a single part, so the guide controls the path of the gripping surface.</figcaption></figure></div><div class="decision "><div><h3>Connecting orders to the arm</h3><p>I mapped how the order software should read each row of the order log and check the customer ID. For matching orders, the function updates the total spent, order count and quantities by product. That gives the operator a summary after packing.</p></div><div class="designFigures paired"><figure class="fig-summary"><a class="zoom" href="/assets/media/summary.jpg" aria-label="Enlarge — Flowchart showing order selection by customer ID, totals and product counts."><picture><source type="image/webp" srcset="/assets/media/summary-sm.webp 640w, /assets/media/summary.webp 1265w" sizes="(max-width: 760px) 100vw, 600px"><img src="/assets/media/summary.jpg" alt="Flowchart showing order selection by customer ID, totals and product counts." loading="lazy" decoding="async"></picture><span><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 15 6 6" />
   <path d="m15 9 6-6" />
   <path d="M21 16v5h-5" />
   <path d="M21 8V3h-5" />
   <path d="M3 16v5h5" />
   <path d="m3 21 6-6" />
   <path d="M3 8V3h5" />
-  <path d="M9 9 3 3" /></svg></span></a><figcaption>My customer_summary() flowchart.</figcaption></figure></div></div></section>
+  <path d="M9 9 3 3" /></svg></span></a><figcaption>My customer_summary() flowchart.</figcaption></figure><figure class="fig-customer-receipt"><a class="zoom" href="/assets/media/customer-receipt.jpg" aria-label="Enlarge — Customer summary for arn showing two orders totalling $184.00 with two baskets, one honey and three milks."><picture><source type="image/webp" srcset="/assets/media/customer-receipt.webp" sizes="(max-width: 760px) 100vw, 600px"><img src="/assets/media/customer-receipt.jpg" alt="Customer summary for arn showing two orders totalling $184.00 with two baskets, one honey and three milks." loading="lazy" decoding="async"></picture><span><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 15 6 6" />
+  <path d="m15 9 6-6" />
+  <path d="M21 16v5h-5" />
+  <path d="M21 8V3h-5" />
+  <path d="M3 16v5h5" />
+  <path d="m3 21 6-6" />
+  <path d="M3 8V3h5" />
+  <path d="M9 9 3 3" /></svg></span></a><figcaption>Example customer summary receipt</figcaption></figure></div></div></div></section>
   <section id="iterations" class="part  "><div><h2><span>06</span>Design iterations</h2><ol><li><h3>Approach angle</h3><p>Jaws parallel to the mounting plate met the object at an angle. The team angled the fingers upward to bring their contact surfaces parallel to the floor during pickup.</p></li><li><h3>Retention</h3><p>Tilting the arm could dislodge the drive gear. A printed retaining disc kept it on the shaft.</p></li><li><h3>Contact friction</h3><p>We added rubber bands to the gripping surfaces to reduce slipping on the objects.</p></li></ol></div></section>
   <section id="testing" class="part paired "><div><h2><span>07</span>Testing and limitations</h2><p>Our pickup sequence used base rotation to position the stationary finger against the object before the moving finger closed. During integration tests, the shoulder moved down without a corresponding command. That changed the height of the contact point during approach.</p></div><figure class="fig-angle"><a class="zoom" href="/assets/media/angle.jpg" aria-label="Enlarge — Side elevation of the team assembly with the jaw angled upward from the mounting plate."><picture><source type="image/webp" srcset="/assets/media/angle.webp" sizes="(max-width: 760px) 100vw, 600px"><img src="/assets/media/angle.jpg" alt="Side elevation of the team assembly with the jaw angled upward from the mounting plate." loading="lazy" decoding="async"></picture><span><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 15 6 6" />
   <path d="m15 9 6-6" />
