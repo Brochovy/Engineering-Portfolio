@@ -240,7 +240,8 @@ function study(p){
   const viewer=hasModel?modelViewer(p,model):'';
   const demo=p.systemVideo?videoFigure(p.systemVideo,'system-demo'):'';
   const drawing=p.systemFigure?figure(p.systemFigure):'';
-  const systemMedia=demo && drawing ? demo+drawing+viewer : viewer+demo+drawing;
+  const photos=p.systemPhotos ? `<div class="comparison configurations">${p.systemPhotos.map(asset=>figure(asset)).join('')}</div>` : '';
+  const systemMedia=demo && drawing ? demo+drawing+viewer : viewer+demo+drawing+photos;
   const navigation={overview:'Overview',contribution:'My contribution',design:'Design',iterations:'Iterations',testing:'Testing',results:'Results',reflection:'Reflection'};
   const lessons=p.lessons?.trim();
   if(lessons) navigation.lessons='What I learned';

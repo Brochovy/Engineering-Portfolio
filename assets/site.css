@@ -475,3 +475,9 @@ html:not(.js) :is(.cadLink,.cad){display:none}
 #iterations .comparison:has(.fig-rack-guide-before) picture{width:100%}
 #iterations .comparison:has(.fig-rack-guide-before) img{aspect-ratio:879/504;object-position:center top}
 #iterations li.paired{grid-column:1/-1}
+#system:has(.configurations)>div:first-child{grid-column:1/-1}
+.comparison.configurations{grid-column:1/-1;grid-template-columns:1.073fr 1.76fr;margin:0}
+.configurations picture{width:100%}
+.configurations img{aspect-ratio:auto;max-height:none;object-fit:contain}
+.configurations figcaption{text-align:center}
+@media(max-width:600px){.comparison.configurations{grid-template-columns:1fr;gap:20px}.configurations .fig-packed{width:75%;justify-self:center}}
