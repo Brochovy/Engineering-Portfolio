@@ -22,9 +22,11 @@ Open [localhost:3000](http://localhost:3000/). The server serves the entire chec
 ## Change a project
 
 1. Edit its JSON file under `src/projects/`. Keep the filename for the same project so links from applications continue to work.
-2. To add a project, duplicate a record with a new descriptive filename such as `pump-test-rig.json`. To replace a different project, remove the old record. Use a unique numeric `order` to rank the work. Keep at least one project.
+2. To add a project, duplicate a record with a new descriptive filename such as `pump-test-rig.json`. Use a unique numeric `order` to rank the work. The first four engineering records, lowest number first, appear on the homepage. The first also supplies the hero. Keep at least one engineering record.
+   - To replace a homepage project, give the new record its rank and move the previous record below the top four. Keep the old record, filename and media. It will appear at `/projects/archive/` with a standard card and its original project URL.
+   - Set `"kind": "non-engineering"` for work listed only at `/projects/non-engineering/`. Omit `kind` for engineering projects. Both lists use the same small cards. The filenames `archive.json` and `non-engineering.json` are reserved.
 3. Replace all content, including the image references, test data, dates, role, limitations and source notes. Use `evidence` keys for the skills the project supports. The available keys are `design`, `analysis`, `build` and `testing`. Each value describes work demonstrated on the page. Use only the applicable keys.
-4. Run `npm run build`. This rebuilds every page, including the homepage hero, four selected cards, capability links, project navigation, related work, social metadata, sitemap and 404. Five or more records also produce a filterable directory at `/projects/`. The generator removes retired pages listed in `src/generated.json`. Review unused public media separately.
+4. Run `npm run build`. This rebuilds every page, including the homepage hero, four selected cards, capability links, project navigation, related work, social metadata, sitemap and 404. Both project lists are built even when empty. The generator removes retired pages listed in `src/generated.json`. Review unused public media separately.
 5. Update the [GitHub project gallery](../README.md) when the featured work changes. Use the existing sharing images. Keep the links, figures and individual contributions consistent with the case studies.
 6. Run `node .github/check.mjs` and review the preview on desktop and mobile. Check the new project, image zoom, navigation and résumé download.
 

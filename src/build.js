@@ -10,10 +10,22 @@ const projects = readdirSync('src/projects').filter(f=>f.endsWith('.json')).map(
   const slug = f.slice(0,-5);
   if(!/^[a-z0-9-]+$/.test(slug)) throw Error('Invalid slug '+slug);
   const p=json('src/projects/'+f);
-  return {...p,slug,url:'/projects/'+slug+'/'};
+  if (['archive','non-engineering'].includes(slug)) throw Error('Reserved project slug '+slug);
+  const kind=p.kind ?? 'engineering';
+  if (!['engineering','non-engineering'].includes(kind)) throw Error('Invalid project kind for '+slug);
+  return {...p,kind,slug,url:'/projects/'+slug+'/'};
 }).sort((a,b)=>a.order-b.order);
-const featured=projects[0], directory=projects.length>4;
-const gallery=directory?'/projects/':'/#projects';
+const engineering=projects.filter(p=>p.kind==='engineering');
+const selected=engineering.slice(0,4);
+const featured=selected[0];
+if(!featured) throw Error('At least one engineering project is required');
+const gallery='/#projects';
+const collections=[
+  {url:'/projects/archive/', title:'Archived Engineering Projects', items:engineering.slice(4),
+    description:'Engineering projects from outside my current homepage selection.', empty:'No engineering projects have been archived yet.'},
+  {url:'/projects/non-engineering/', title:'Non-Engineering Projects', items:projects.filter(p=>p.kind==='non-engineering'),
+    description:'Explore my projects outside engineering.', empty:'No non-engineering projects have been added yet.'}
+];
 const domain='https://'+read('CNAME').trim();
 const email='arnoldhenning.career@gmail.com';
 const profile='https://www.linkedin.com/in/philip-arnold-henning/';
@@ -97,7 +109,7 @@ const snapshot=[
 ];
 function skills(){
   return capabilities.map(([key,glyph,label,anchor])=>{
-    const matched=projects.filter(p=>p.evidence[key]).slice(0,2);
+    const matched=engineering.filter(p=>p.evidence[key]).slice(0,2);
     if(!matched.length) return '';
     const entries=matched.map(p=>p.evidence[key]);
     if(key==='design') entries.unshift('SolidWorks CAD');
@@ -120,8 +132,8 @@ ${links}</div>
 <section class="snapshot" aria-label="Engineering snapshot"><div class="wrap">${snapshot.map(([glyph,key,v])=>`<div>${icon(glyph)}<div><span class="label">${key}</span><strong>${v}</strong></div></div>`).join('')}</div></section>
 <section class="wrap showcase" id="projects">${heading('01','Projects','Selected engineering projects')}
 ${card(featured,true)}
-<div class="cards">${projects.slice(1,4).map(p=>card(p)).join('')}</div>
-${directory?'<a class="action all" href="/projects/">View All Engineering Projects '+icon('arrow-right')+'</a>':''}</section>
+<div class="cards">${selected.slice(1).map(p=>card(p)).join('')}</div>
+<nav class="collection-links" aria-label="More projects">${collections.map(({url,title})=>`<a href="${url}">${esc(title)}</a>`).join('')}</nav></section>
 <section class="skills"><div class="wrap">${heading('02','Skills','Technical capabilities')}<div class="groups">${skills()}</div></div></section>
 <div class="wrap background" id="about">
 <section>${heading('03','About','The mind behind it all')}
@@ -218,7 +230,7 @@ function study(p){
     return `<section id="${id}" class="part ${media?'paired':''} ${className}"><div><h2><span>${String(++count).padStart(2,'0')}</span>${title}</h2>${content}</div>${media}</section>`;
   }
   const relevance=q=>q.tags.filter(t=>p.tags.includes(t)).length*2+Object.keys(q.evidence).filter(k=>p.evidence[k]).length;
-  const related=projects.filter(q=>q!==p).sort((a,b)=>relevance(b)-relevance(a)).slice(0,2);
+  const related=projects.filter(q=>q!==p && q.kind===p.kind).sort((a,b)=>relevance(b)-relevance(a)).slice(0,2);
   const info=[['users',p.team],['calendar-days',p.dates],['user-round',p.heroRole || p.role]];
   page(p.url,p.title+' | Arnold Henning',p.lead,`
   <div class="dark projectHero">
@@ -246,11 +258,17 @@ function study(p){
   <a class="action" href="${gallery}">${icon('arrow-left')} Back to projects</a></div></section>`,p);
 }
 projects.forEach(study);
-if(directory){
-  page('/projects/','Engineering projects | Arnold Henning','Explore engineering projects by technical capability.',`
-  ${crumbs()}<section class="wrap directory"><h1>Engineering projects</h1>
+for(const {url,title,items,description,empty} of collections){
+  const filters=items.length>3 && items[0].kind==='engineering' ? `
   <div class="filters" hidden><button aria-pressed="true" data-filter="">All projects</button>${capabilities.map(([key,,name])=>`<button data-filter="${key}" aria-pressed="false">${name}</button>`).join('')}</div>
-  <p role="status"></p><div class="cards">${projects.map(p=>card(p)).join('')}</div></section>`);
+  <p role="status"></p>` : '';
+  const content=items.length
+    ? `${filters}<div class="cards">${items.map(p=>card(p)).join('')}</div>`
+    : `<p>${esc(empty)}</p>`;
+  page(url,title+' | Arnold Henning',description,`
+  ${crumbs(title)}<section class="wrap directory"><h1>${esc(title)}</h1>
+  ${content}
+  <a class="action" href="${gallery}">${icon('arrow-left')} Back to projects</a></section>`);
 }
 page('/404.html','Page not found | Arnold Henning','Return to the engineering portfolio.',`
 <section class="wrap missing"><div class="eyebrow">404</div><h1>Page not found</h1><p>The page may have moved. You can find my current work below.</p>

@@ -51,7 +51,7 @@ for (const [path, html] of [...routes, ['/README.md', readme]]) {
 for (const file of ['README.md', '.github/MAINTENANCE.md']) {
   for (const [, ref] of read(file).matchAll(/\]\(([^)]+)\)/g)) checkLink('/' + file, ref);
 }
-for (const path of [...routes.keys()].filter(p => /^\/projects\/[^/]+\/$/.test(p)).slice(0, 4)) {
+for (const [, path] of routes.get('/').matchAll(/<a href="([^"]+)" class="card\b/g)) {
   assert.ok(readme.includes(origin + path), `Update the README gallery for ${path}`);
 }
 console.log(`Verified ${pages.length} generated pages, local links and the README gallery.`);
