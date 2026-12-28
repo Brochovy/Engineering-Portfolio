@@ -45,7 +45,7 @@
     "I mapped the customer_summary() function for the order software. The final rack mechanism, assembly and arm integration were team work.",
     "I took on a leadership role. I organized extra meetings and ensured everyone on the team stayed informed."
   ],
-  "problem": "The attachment had to pick up different shapes without changing tools between products. Extra moving parts would add mass at the end of the arm and make assembly harder. The team also needed to connect the physical transfer to the order-processing sequence.",
+  "problem": "The robot end effector had to pick up 6 different shapes and drop them in a basket without changing tools between products. The combination of shapes depended on what the \"order\" contained. Order barcodes were scanned, and then the code had to automatically control the robot to complete the order. The code also had to keep track of customers, their orders and their receipts.",
   "problemFigure": ["qarm-setup", "Q-Arm with its end effector platform, a drop-off basket on the left and a storage shelf on the right.", "Q-Arm setup (Image courtesy of McMaster)"],
   "system": "The motor drives a gear train that translates a toothed rack. A bolted sleeve constrains the moving jaw, which closes against a stationary finger. The order software identifies the products, triggers the packing sequence and produces a customer summary.",
   "systemFigure": [
