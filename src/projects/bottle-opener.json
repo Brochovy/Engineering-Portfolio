@@ -13,7 +13,7 @@
   "metrics": [["11.488 N","Mean peak force"],["73.18 mm","Packed length"],["41 g","Mass"]],
   "contributionFigure": ["opener-exploded", "Exploded drawing of the telescoping bottle opener and test rig with numbered components and parts list.", "Exploded view of bottle opener and test rig."],
   "contribution": [
-    "I completed the concept sketches, selection matrix, hand calculations, CAD models and engineering drawings.",
+    "I completed concept sketches, made a selection matrix, did hand calculations, designed CAD models and drafted engineering drawings.",
     "I built and tested the prototypes, analysed the force readings and estimated manufacturing and assembly costs.",
     "I developed the revised slider geometry and documented its functional tolerances in the final GD&T drawing."
   ],
