@@ -5,5 +5,27 @@
   "category": "Photography",
   "objective": "My photography and editing of airplanes and helicopters at airshows around the world.",
   "skills": ["Affinity", "Photography", "Photo Editing"],
-  "photos": []
+  "photos": [
+    ["01", "Oryx helicopter seen head-on with a person on a rope below."],
+    ["02", "MiG-17 flying beneath clouds lit by the setting sun."],
+    ["03", "Rooivalk helicopter silhouetted against a golden sunset."],
+    ["04", "P-51 Mustang just above the runway with its landing gear down."],
+    ["05", "P-47 Thunderbolt banking against clouds in black and white."],
+    ["06", "F-22 Raptor seen from below in a steep climb."],
+    ["07", "B-29 Superfortress approaching head-on against towering clouds."],
+    ["08", "Red Bull aerobatic helicopter in a steep bank."],
+    ["09", "Silver P-47 Thunderbolt with a striped tail making a low pass."],
+    ["10", "F-35 Lightning II with its landing gear extended against a clear blue sky."],
+    ["11", "F-35 just above the runway with trees in the background."],
+    ["12", "F/A-18 Hornet flying low over the treetops."],
+    ["13", "F-35 and a four-engine transport aircraft silhouetted against the sky."],
+    ["14", "C-47 on the runway in black and white."],
+    ["15", "Underside of an F-35 banking against a blue sky."],
+    ["16", "Side view of an F/A-18 Hornet against scattered clouds."],
+    ["17", "An F-35 and a second fighter flying in formation at dusk."],
+    ["18", "Vapour forming around an F-35 in a steep bank."],
+    ["19", "F-22 Raptor flying just above the trees with its afterburners lit."],
+    ["20", "F-22 banking away with both afterburners glowing."],
+    ["21", "F/A-18 Hornet banking to reveal the tops of its wings."]
+  ]
 }

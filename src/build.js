@@ -113,7 +113,7 @@ function filmCover(p,poster=false){
 function card(p,strong=false){
   if(p.youtubeId || p.photos){
     return `<a class="card" href="${p.url}">
-    <div class="thumb">${p.photos?photo(p.cover):filmCover(p)}</div>
+    <div class="thumb${p.photos?' '+p.slug:''}">${p.photos?photo(p.cover):filmCover(p)}</div>
     <div class="copy"><span class="label">${esc(p.category)}</span><h3>${esc(p.title)}</h3>
     <p>${esc(p.objective)}</p>
     ${tagList(p.skills)}
@@ -341,8 +341,10 @@ function galleryPage(p){
     </figure>`;
   });
   const rows=[];
-  for(let i=0;i<photos.length;i+=2){
-    rows.push(`<div class="photoRow">${photos.slice(i,i+2).join('')}</div>`);
+  for(let i=0;i<photos.length;){
+    const count=photos.length-i===3 ? 3 : 2;
+    rows.push(`<div class="photoRow">${photos.slice(i,i+count).join('')}</div>`);
+    i+=count;
   }
   page(p.url,p.title+' | Arnold Henning',p.objective,`
   <div class="dark projectHero">
