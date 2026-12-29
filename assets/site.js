@@ -73,7 +73,7 @@ if(dialog){
     link.addEventListener('click',e=>{
       if(e.metaKey||e.ctrlKey||e.shiftKey)return;
       e.preventDefault();
-      const group=link.closest('.buildPhotos, .comparison, .designFigures');
+      const group=link.closest('.buildPhotos, .comparison, .designFigures, .photoGallery');
       photos=group?[...group.querySelectorAll('.zoom')]:[link];
       index=photos.indexOf(link);
       prev.hidden=next.hidden=photos.length<2;

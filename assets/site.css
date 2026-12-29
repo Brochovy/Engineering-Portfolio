@@ -482,3 +482,23 @@ html:not(.js) :is(.cadLink,.cad){display:none}
 .configurations img{aspect-ratio:auto;max-height:none;object-fit:contain}
 .configurations figcaption{text-align:center}
 @media(max-width:600px){.comparison.configurations{grid-template-columns:1fr;gap:20px}.configurations .fig-packed{width:75%;justify-self:center}}
+
+/* Photography */
+.galleryHeading{display:flex;align-items:center;justify-content:space-between;gap:22px;flex-wrap:wrap;padding-block:32px 40px}
+.galleryHeading p{max-width:62ch}
+.galleryHeading .tags{margin:0}
+.galleryHeading .tags span{background:#203544;color:#c9e8fa;font-size:13px}
+.photoGallery{padding-top:20px;display:grid;gap:18px}
+.photoRow{display:flex;gap:18px;align-items:start}
+.photoRow figure{flex:var(--ratio) 1 0%;min-width:0}
+.photoRow figure:only-child{width:calc(50% - 9px);flex:none}
+.photoRow .zoom{border:0;background:var(--dark)}
+.photoRow :is(picture,img){width:100%;max-height:none}
+.photoRow .zoom span{width:34px;height:34px;opacity:.85}
+@media(max-width:760px){
+  .galleryHeading{padding-block:24px 28px;gap:16px}
+  .galleryHeading h1{font-size:clamp(30px,8vw,36px)}
+  .photoRow{display:grid;grid-template-columns:minmax(0,1fr)}
+  .photoGallery,.photoRow{gap:14px}
+  .photoRow figure:only-child{width:100%}
+}

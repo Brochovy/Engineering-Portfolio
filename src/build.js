@@ -17,10 +17,18 @@ const projects = readdirSync('src/projects').filter(f=>f.endsWith('.json')).map(
   if(p.youtubeId && (kind!=='non-engineering' || !/^[A-Za-z0-9_-]{11}$/.test(p.youtubeId))) {
     throw Error('Invalid YouTube project '+slug);
   }
+  if(p.photos?.length){
+    if(kind!=='non-engineering' || p.youtubeId || p.photos.some(([n,alt])=>!/^\d+$/.test(n) || !alt))
+      throw Error('Invalid photo gallery '+slug);
+    p.photos.sort(([a],[b])=>Number(a)-Number(b));
+    const [first,alt]=p.photos[0];
+    if(first!=='01')throw Error('Missing cover photo 01 for '+slug);
+    p.cover=[slug+'/'+first,alt];
+  }
   const base=kind==='non-engineering' ? nonEngineeringUrl : '/projects/';
   return {...p,kind,slug,url:base+slug+'/'};
-}).sort((a,b)=>a.order-b.order);
-const studies=projects.filter(p=>!p.youtubeId);
+}).filter(p=>p.photos?.length!==0).sort((a,b)=>a.order-b.order);
+const studies=projects.filter(p=>!p.youtubeId && !p.photos);
 const engineering=projects.filter(p=>p.kind==='engineering');
 const selected=engineering.slice(0,4);
 const featured=selected[0];
@@ -51,14 +59,14 @@ const photo=(asset,priority=false)=>{
   let [id,alt]=asset, base='/assets/media/'+id;
   const hasSmall=existsSync('.'+base+'-sm.webp');
   if(!existsSync('.'+base+'.webp')||!existsSync('.'+base+'.jpg')||!alt) throw Error('Missing figure '+id);
-  return `<picture><source type="image/webp" srcset="${hasSmall?base+'-sm.webp 640w, '+base+'.webp '+width(id)+'w':base+'.webp'}" sizes="(max-width: 760px) 100vw, 600px"><img src="${base}.jpg" alt="${esc(alt)}" ${priority?'fetchpriority="high"':'loading="lazy"'} decoding="async"></picture>`;
+  return `<picture><source type="image/webp" srcset="${hasSmall?base+'-sm.webp 640w, '+base+'.webp '+jpegSize(id).width+'w':base+'.webp'}" sizes="(max-width: 760px) 100vw, 600px"><img src="${base}.jpg" alt="${esc(alt)}" ${priority?'fetchpriority="high"':'loading="lazy"'} decoding="async"></picture>`;
 };
-// Read intrinsic width from a JPEG start-of-frame marker for responsive sources.
-function width(id) {
+// Read intrinsic dimensions from a JPEG start-of-frame marker for responsive sources.
+function jpegSize(id) {
   const data=readFileSync('assets/media/'+id+'.jpg');
   let i=2;
   while (i<data.length && data[i]===255) {
-    if([192,193,194].includes(data[i+1])) return data.readUInt16BE(i+7);
+    if([192,193,194].includes(data[i+1])) return {width:data.readUInt16BE(i+7),height:data.readUInt16BE(i+5)};
     i+=2+data.readUInt16BE(i+2);
   }
   throw Error('Missing JPEG size for '+id);
@@ -92,7 +100,7 @@ ${path==='/'&&featured.hero?.[0]==='robot-cad'?'<link rel="preload" as="image" h
 <main id="main">${body}</main>
 <footer><div class="wrap"><div><b>Arnold Henning</b><span>Mechanical Engineering Student</span></div>
 ${path==='/'?'':`<a href="mailto:${email}">${email}</a>${linkedin}`}<small>© ${new Date().getFullYear()} Arnold Henning</small></div></footer>
-${detail && !project.youtubeId?`<dialog aria-label="Enlarged engineering figure"><div class="tools"><button aria-label="Zoom out">${icon('zoom-out')}</button><button aria-label="Zoom in">${icon('zoom-in')}</button><button aria-label="Close image" autofocus>${icon('x')}</button></div><div class="viewer" tabindex="0" role="region" aria-label="Use arrow keys to pan enlarged image"><img alt=""></div><button hidden class="photoStep prev" aria-label="Previous photo">${icon('arrow-left')}</button><button hidden class="photoStep next" aria-label="Next photo">${icon('arrow-right')}</button><p id="caption" aria-live="polite"></p></dialog>`:''}
+${detail && !project.youtubeId?`<dialog aria-label="${project.photos?'Enlarged photograph':'Enlarged engineering figure'}"><div class="tools"><button aria-label="Zoom out">${icon('zoom-out')}</button><button aria-label="Zoom in">${icon('zoom-in')}</button><button aria-label="Close image" autofocus>${icon('x')}</button></div><div class="viewer" tabindex="0" role="region" aria-label="Use arrow keys to pan enlarged image"><img alt=""></div><button hidden class="photoStep prev" aria-label="Previous photo">${icon('arrow-left')}</button><button hidden class="photoStep next" aria-label="Next photo">${icon('arrow-right')}</button><p id="caption" aria-live="polite"></p></dialog>`:''}
 </body></html>`);
 }
 const tagList=items=>`<div class="tags">${items.map(t=>'<span>'+esc(t)+'</span>').join('')}</div>`;
@@ -103,9 +111,9 @@ function filmCover(p,poster=false){
   return `<img alt="${poster?'':esc(p.cover[1])}" src="https://i.ytimg.com/vi/${p.youtubeId}/maxresdefault.jpg" referrerpolicy="no-referrer" data-fallback="${esc(local)}" onload="if(this.naturalWidth<=120)this.onerror()" onerror="this.onload=this.onerror=null;this.src=this.dataset.fallback">`;
 }
 function card(p,strong=false){
-  if(p.youtubeId){
+  if(p.youtubeId || p.photos){
     return `<a class="card" href="${p.url}">
-    <div class="thumb">${filmCover(p)}</div>
+    <div class="thumb">${p.photos?photo(p.cover):filmCover(p)}</div>
     <div class="copy"><span class="label">${esc(p.category)}</span><h3>${esc(p.title)}</h3>
     <p>${esc(p.objective)}</p>
     ${tagList(p.skills)}
@@ -282,6 +290,7 @@ function study(p){
   <div>${related.map(q=>`<a href="${q.url}">${photo(q.cover)}${esc(q.title)} ${icon('arrow-up-right')}</a>`).join('')}</div>
   <a class="action" href="${gallery}">${icon('arrow-left')} Back to projects</a></div></section>`,p);
 }
+const creativeCrumbs=`<nav class="wrap crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="${gallery}">Projects</a> / <a href="${nonEngineeringUrl}">Non-Engineering Projects</a></nav>`;
 function filmPage(p){
   const title=esc(p.title);
   const embed='https://www.youtube-nocookie.com/embed/'+p.youtubeId;
@@ -303,7 +312,7 @@ function filmPage(p){
     `<div><h3>${esc(heading)}</h3>${list(entries)}</div>`).join('');
   page(p.url,p.title+' | Arnold Henning',p.objective,`
   <div class="dark projectHero">
-    <nav class="wrap crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="${gallery}">Projects</a> / <a href="${nonEngineeringUrl}">Non-Engineering Projects</a></nav>
+    ${creativeCrumbs}
     <div class="wrap cinema">
       <div class="filmTitle"><h1>${title}</h1>
         <a class="btn" href="https://www.youtube.com/watch?v=${p.youtubeId}" target="_blank" rel="noopener noreferrer">Open in YouTube ${icon('arrow-up-right')}</a>
@@ -320,7 +329,36 @@ ${credits?`    <section class="part"><h2>Credits</h2><div class="filmCredits">${
     <div class="part"><a class="action" href="${nonEngineeringUrl}">${icon('arrow-left')} Back to Non-Engineering Projects</a></div>
   </div>`,p);
 }
+function galleryPage(p){
+  const photos=p.photos.map(([number,alt],i)=>{
+    const id=p.slug+'/'+number;
+    const {width,height}=jpegSize(id);
+    const caption=number+' / '+alt;
+    return `<figure style="--ratio:${width/height}">
+      <a class="zoom" href="/assets/media/${id}.jpg" aria-label="Enlarge photo ${esc(caption)}" style="aspect-ratio:${width}/${height}">
+        ${photo([id,alt],i<2)}<span>${icon('expand')}</span>
+      </a><figcaption hidden>${esc(caption)}</figcaption>
+    </figure>`;
+  });
+  const rows=[];
+  for(let i=0;i<photos.length;i+=2){
+    rows.push(`<div class="photoRow">${photos.slice(i,i+2).join('')}</div>`);
+  }
+  page(p.url,p.title+' | Arnold Henning',p.objective,`
+  <div class="dark projectHero">
+    ${creativeCrumbs}
+    <div class="wrap galleryHeading">
+      <div><h1>${esc(p.title)}</h1><p>${esc(p.objective)}</p></div>
+      ${tagList(p.skills)}
+    </div>
+  </div>
+  <div class="wrap study">
+    <section class="photoGallery" aria-label="Photographs">${rows.join('')}</section>
+    <div class="part"><a class="action" href="${nonEngineeringUrl}">${icon('arrow-left')} Back to Non-Engineering Projects</a></div>
+  </div>`,p);
+}
 studies.forEach(study);
+projects.filter(p=>p.photos).forEach(galleryPage);
 projects.filter(p=>p.youtubeId).forEach(filmPage);
 for(const {url,title,items,description,empty} of collections){
   const filters=items.length>3 && items[0].kind==='engineering' ? `

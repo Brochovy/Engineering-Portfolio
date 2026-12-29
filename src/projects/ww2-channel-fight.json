@@ -1,6 +1,6 @@
 {
   "kind": "non-engineering",
-  "order": 3,
+  "order": 4,
   "title": "WW2 Channel Fight - A DCS Movie.",
   "category": "Film",
   "youtubeId": "CUcG1GHJ0wM",
@@ -8,7 +8,7 @@
   "cover": ["ww2-channel-fight", "WW2 Channel Fight - A DCS Movie."],
   "objective": "My first DCS World short film follows a Mk. IX Spitfire squadron in combat over the English Channel.",
   "description": [
-    "This short film follows a Mk. IX Spitfire squadron during a WW2 fight across the channel. Created in DCS World.",
+    "This short film follows a Mk. IX Spitfire squadron during a WW2 fight across the English Channel. Created in DCS World.",
     "This was my first DCS short film, so it is very rough around the edges."
   ],
   "skills": ["Video Editing"]
