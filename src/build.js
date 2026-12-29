@@ -330,6 +330,7 @@ ${credits?`    <section class="part"><h2>Credits</h2><div class="filmCredits">${
   </div>`,p);
 }
 function galleryPage(p){
+  const instagram=p.instagram ? `<a href="https://www.instagram.com/${encodeURIComponent(p.instagram)}/" target="_blank" rel="noopener noreferrer" aria-label="@${esc(p.instagram)} on Instagram">${icon('instagram')} @${esc(p.instagram)} ${icon('arrow-up-right')}</a>` : '';
   const photos=p.photos.map(([number,alt],i)=>{
     const id=p.slug+'/'+number;
     const {width,height}=jpegSize(id);
@@ -350,7 +351,7 @@ function galleryPage(p){
   <div class="dark projectHero">
     ${creativeCrumbs}
     <div class="wrap galleryHeading">
-      <div><h1>${esc(p.title)}</h1><p>${esc(p.objective)}</p></div>
+      <div><h1>${esc(p.title)}</h1><p>${esc(p.objective)}${instagram}</p></div>
       ${tagList(p.skills)}
     </div>
   </div>
