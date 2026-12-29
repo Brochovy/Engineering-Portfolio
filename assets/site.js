@@ -2,6 +2,7 @@ document.documentElement.classList.add('js');
 const toggle=document.querySelector('.toggle');
 toggle.hidden=false;
 function setMenu(open){
+  if(toggle.getAttribute('aria-expanded')===String(open))return;
   toggle.setAttribute('aria-expanded',open);
   toggle.setAttribute('aria-label',open?'Close menu':'Open menu');
 }
@@ -18,13 +19,16 @@ document.addEventListener('keydown',e=>{
 function highlight(nav,links){
   const items=Array.from(document.querySelectorAll(nav+' a[href*="#"]')).map(a=>[a,document.getElementById(a.hash.slice(1))]).filter(([,s])=>s);
   if(!items.length)return;
+  let active;
   const update=()=>{
-    let current=items.filter(([,s])=>s.getBoundingClientRect().top<125).pop();
-    if(links && window.scrollY+window.innerHeight>=document.documentElement.scrollHeight-3)current=items.at(-1);
-    for(const pair of items){
-      if(pair===current) pair[0].setAttribute('aria-current','location');
-      else pair[0].removeAttribute('aria-current');
-    }
+    const atEnd=links && window.scrollY+window.innerHeight>=document.documentElement.scrollHeight-3;
+    let i=items.length-1;
+    if(!atEnd)while(i>=0 && items[i][1].getBoundingClientRect().top>=125)i--;
+    const current=items[i]?.[0];
+    if(current===active)return;
+    active?.removeAttribute('aria-current');
+    current?.setAttribute('aria-current','location');
+    active=current;
   };
   update();
   window.addEventListener('scroll',update,{passive:true});

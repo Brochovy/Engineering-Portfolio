@@ -1,9 +1,16 @@
-import {existsSync, readFileSync, writeFileSync, mkdirSync, readdirSync, unlinkSync} from 'node:fs';
+import {closeSync, existsSync, openSync, readFileSync, readSync, writeFileSync, mkdirSync, readdirSync, unlinkSync} from 'node:fs';
 import {dirname} from 'node:path';
 import {createHash} from 'node:crypto';
 
 const read = f => readFileSync(f,'utf8');
-const stylesheet = '/assets/site.css?v=' + createHash('sha256').update(read('assets/site.css')).digest('hex').slice(0,12);
+function versioned(file){
+  const hash=createHash('sha256').update(read('assets/'+file)).digest('hex').slice(0,12);
+  return '/assets/'+file+'?v='+hash;
+}
+const stylesheet=versioned('site.css');
+const siteScript=versioned('site.js');
+const modelScript=versioned('model.js');
+const watchScript=versioned('watch.js');
 const json = f => JSON.parse(read(f));
 const icons = json('src/icons.json');
 const nonEngineeringUrl='/projects/non-engineering/';
@@ -59,15 +66,27 @@ const photo=(asset,priority=false)=>{
   let [id,alt]=asset, base='/assets/media/'+id;
   const hasSmall=existsSync('.'+base+'-sm.webp');
   if(!existsSync('.'+base+'.webp')||!existsSync('.'+base+'.jpg')||!alt) throw Error('Missing figure '+id);
-  return `<picture><source type="image/webp" srcset="${hasSmall?base+'-sm.webp 640w, '+base+'.webp '+jpegSize(id).width+'w':base+'.webp'}" sizes="(max-width: 760px) 100vw, 600px"><img src="${base}.jpg" alt="${esc(alt)}" ${priority?'fetchpriority="high"':'loading="lazy"'} decoding="async"></picture>`;
+  const {width,height}=jpegSize(id);
+  return `<picture><source type="image/webp" srcset="${hasSmall?base+'-sm.webp 640w, '+base+'.webp '+width+'w':base+'.webp'}" sizes="(max-width: 760px) 100vw, 600px"><img width="${width}" height="${height}" src="${base}.jpg" alt="${esc(alt)}" ${priority?'fetchpriority="high"':'loading="lazy"'} decoding="async"></picture>`;
 };
-// Read intrinsic dimensions from a JPEG start-of-frame marker for responsive sources.
+// Read just the JPEG marker headers, skipping metadata and image data.
+const dimensions=new Map();
 function jpegSize(id) {
-  const data=readFileSync('assets/media/'+id+'.jpg');
-  let i=2;
-  while (i<data.length && data[i]===255) {
-    if([192,193,194].includes(data[i+1])) return {width:data.readUInt16BE(i+7),height:data.readUInt16BE(i+5)};
-    i+=2+data.readUInt16BE(i+2);
+  if(dimensions.has(id))return dimensions.get(id);
+  const fd=openSync('assets/media/'+id+'.jpg','r');
+  const header=Buffer.alloc(9);
+  try {
+    let offset=2;
+    while(readSync(fd,header,0,header.length,offset)===header.length && header[0]===0xff){
+      if([0xc0,0xc1,0xc2].includes(header[1])){
+        const size={width:header.readUInt16BE(7),height:header.readUInt16BE(5)};
+        dimensions.set(id,size);
+        return size;
+      }
+      offset+=2+header.readUInt16BE(2);
+    }
+  } finally {
+    closeSync(fd);
   }
   throw Error('Missing JPEG size for '+id);
 }
@@ -90,7 +109,7 @@ ${notFound?'<meta name="robots" content="noindex">':'<link rel="canonical" href=
 <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
 <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/inter.woff2" crossorigin>
 ${path==='/'&&featured.hero?.[0]==='robot-cad'?'<link rel="preload" as="image" href="/assets/media/robot-cad.webp" fetchpriority="high">':''}
-<link rel="stylesheet" href="${stylesheet}"><script src="/assets/site.js?v=${createHash('sha256').update(read('assets/site.js')).digest('hex').slice(0,12)}" defer></script>
+<link rel="stylesheet" href="${stylesheet}"><script src="${siteScript}" defer></script>
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header><div class="wrap bar">${brand}
@@ -106,9 +125,9 @@ ${detail && !project.youtubeId?`<dialog aria-label="${project.photos?'Enlarged p
 const tagList=items=>`<div class="tags">${items.map(t=>'<span>'+esc(t)+'</span>').join('')}</div>`;
 function filmCover(p,poster=false){
   const local='/assets/media/'+p.cover[0]+'.jpg';
-  if(!p.youtubeThumbnail)return poster?`<img alt="" src="${local}">`:photo(p.cover);
+  if(!p.youtubeThumbnail)return poster?`<img fetchpriority="high" alt="" src="${local}">`:photo(p.cover);
   if(!existsSync('.'+local))throw Error('Missing fallback poster for '+p.slug);
-  return `<img alt="${poster?'':esc(p.cover[1])}" src="https://i.ytimg.com/vi/${p.youtubeId}/maxresdefault.jpg" referrerpolicy="no-referrer" data-fallback="${esc(local)}" onload="if(this.naturalWidth<=120)this.onerror()" onerror="this.onload=this.onerror=null;this.src=this.dataset.fallback">`;
+  return `<img ${poster?'fetchpriority="high"':'loading="lazy"'} alt="${poster?'':esc(p.cover[1])}" src="https://i.ytimg.com/vi/${p.youtubeId}/maxresdefault.jpg" referrerpolicy="no-referrer" data-fallback="${esc(local)}" onload="if(this.naturalWidth<=120)this.onerror()" onerror="this.onload=this.onerror=null;this.src=this.dataset.fallback">`;
 }
 function card(p,strong=false){
   if(p.youtubeId || p.photos){
@@ -204,18 +223,18 @@ function modelViewer(p, file){
       <div role="status">Loading 3D model…</div></div>
     <div class="cadHint"><span>Drag to rotate · Ctrl + scroll to zoom · Right-drag to pan</span><span>Drag to rotate · Pinch to zoom · Two fingers to pan</span></div>
     <a hidden href="${file}" download>Download 3D model (.glb)</a>
-    <script type="module" src="/assets/model.js?v=${createHash('sha256').update(read('assets/model.js')).digest('hex').slice(0,12)}"></script>
+    <script type="module" src="${modelScript}"></script>
   </div>`;
 }
 function videoFigure([id,caption],playerId){
-  return `<figure><video id="${playerId}" controls playsinline muted preload="none" poster="/assets/media/${id}.jpg" src="/assets/media/${id}.mp4" aria-describedby="${playerId}-description"></video>
+  return `<figure><video id="${playerId}" controls playsinline muted loading="lazy" preload="none" poster="/assets/media/${id}.jpg" src="/assets/media/${id}.mp4" aria-describedby="${playerId}-description"></video>
     <figcaption id="${playerId}-description">${esc(caption)}</figcaption></figure>`;
 }
 function testRun(p){
   return `<div class="testRun paired">
     ${videoFigure(p.testVideo,'test-run')}
     ${figure(p.testFigure)}
-  </div><p>${esc(p.testing)}</p><script src="/assets/watch.js?v=${createHash('sha256').update(read('assets/watch.js')).digest('hex').slice(0,12)}" defer></script>`;
+  </div><p>${esc(p.testing)}</p><script src="${watchScript}" defer></script>`;
 }
 const paragraph=s=>'<p>'+esc(s)+'</p>';
 function designDecision([title,body,asset,layout]){
@@ -379,20 +398,25 @@ page('/404.html','Page not found | Arnold Henning','Return to the engineering po
 <section class="wrap missing"><div class="eyebrow">404</div><h1>Page not found</h1><p>The page may have moved. You can find my current work below.</p>
 <div class="buttons"><a href="/" class="btn">Home</a><a class="action" href="${gallery}">Projects ${icon('arrow-right')}</a></div></section>`);
 
-// Only prune pages that this generator previously wrote.
+// Compare in memory so CI never needs a second copy of the site or media.
+const checkOnly=process.argv.includes('--check');
+function emit(file,content){
+  if(existsSync(file) && read(file)===content)return;
+  if(checkOnly)throw Error('Stale or missing '+file+'. Run npm run build.');
+  mkdirSync(dirname(file),{recursive:true});
+  writeFileSync(file,content);
+}
 const manifest='src/generated.json';
 const output=[...pages.keys()].map(url=>url.endsWith('/')?url.slice(1)+'index.html':url.slice(1));
-for(const filename of existsSync(manifest)?json(manifest):[]){
+// Only prune retired project pages during an actual build.
+for(const filename of !checkOnly && existsSync(manifest)?json(manifest):[]){
   if(/^projects\/(?:non-engineering\/)?(?:[a-z0-9-]+\/)?index\.html$/.test(filename)&&!output.includes(filename)&&existsSync(filename)) unlinkSync(filename);
 }
-[...pages.values()].forEach((html,i)=>{
-  mkdirSync(dirname(output[i]),{recursive:true});
-  writeFileSync(output[i],html+'\n');
-});
-writeFileSync(manifest,JSON.stringify(output,null,2)+'\n');
-writeFileSync('sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?>
+[...pages.values()].forEach((html,i)=>emit(output[i],html+'\n'));
+emit(manifest,JSON.stringify(output,null,2)+'\n');
+emit('sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${[...pages.keys()].filter(u=>u.endsWith('/')).map(u=>'<url><loc>'+domain+u+'</loc></url>').join('\n')}
 </urlset>\n`);
-writeFileSync('robots.txt','User-agent: *\nAllow: /\nSitemap: '+domain+'/sitemap.xml\n');
-console.log('Built '+studies.length+' case studies for '+domain);
+emit('robots.txt','User-agent: *\nAllow: /\nSitemap: '+domain+'/sitemap.xml\n');
+if(!checkOnly)console.log('Built '+studies.length+' case studies for '+domain);

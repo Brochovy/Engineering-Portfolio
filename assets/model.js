@@ -109,25 +109,41 @@ async function start(){
   });
   const center=local.getCenter(new T.Vector3()).applyMatrix4(camera.matrixWorld);
   const size=local.getSize(new T.Vector3());
-  let fitted=false;
+  let width=0,height=0,pixelRatio=0;
+  // Several pointer or wheel events can arrive between display frames.
+  let frame=null;
+  function requestRender(){
+    frame??=requestAnimationFrame(()=>{
+      frame=null;
+      render();
+    });
+  }
   function render(){
     // Keep the shadow frustum centred on the assembly even during a pan.
     key.position.set(-4,6,4).setLength(2).applyQuaternion(camera.quaternion);
     renderer.render(scene,camera);
   }
-  function reset(){
+  function homeView(){
     controls.target.copy(center);
     camera.position.copy(center).addScaledVector(direction,3);
     camera.zoom=1;
     camera.updateProjectionMatrix();
     controls.update();
-    render();
+  }
+  function reset(){
+    homeView();
+    requestRender();
   }
   function resize(){
     const {clientWidth:w,clientHeight:h}=canvas;
     if(!w||!h)return;
-    renderer.setPixelRatio(Math.min(devicePixelRatio,2,Math.sqrt(3200000/(w*h))));
-    renderer.setSize(w,h,false);
+    const ratio=Math.min(devicePixelRatio,2,Math.sqrt(3200000/(w*h)));
+    if(w===width && h===height && ratio===pixelRatio)return;
+    const first=width===0;
+    width=w;
+    height=h;
+    pixelRatio=ratio;
+    renderer.setDrawingBufferSize(w,h,ratio);
     const aspect=w/h;
     const padding=name==='line-drawing-robot.glb'?0.648:0.62;
     const half=padding*Math.max(size.x/aspect,size.y);
@@ -136,15 +152,16 @@ async function start(){
     camera.top=half;
     camera.bottom=-half;
     camera.updateProjectionMatrix();
-    if(!fitted){
-      fitted=true;
-      reset();
-    }else render();
+    if(first)homeView();
+    // Changing the drawing buffer clears it, so repaint before the next frame.
+    if(frame!==null)cancelAnimationFrame(frame);
+    frame=null;
+    render();
   }
   function zoom(factor){
     camera.zoom=Math.max(controls.minZoom,Math.min(controls.maxZoom,camera.zoom/factor));
     camera.updateProjectionMatrix();
-    render();
+    requestRender();
   }
   // Intercept before OrbitControls. Plain wheel events retain native page scrolling.
   canvas.addEventListener('wheel',event=>{
@@ -164,8 +181,8 @@ async function start(){
     else return;
     e.preventDefault();
   });
-  controls.addEventListener('change',render);
   resize();
+  controls.addEventListener('change',requestRender);
   new ResizeObserver(resize).observe(canvas.parentElement);
   fullscreen();
   status.hidden=true;

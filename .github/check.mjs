@@ -1,25 +1,10 @@
-// Rebuild in isolation so checking a stale page never overwrites a local edit.
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync, statSync } from 'node:fs';
-import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { existsSync, readFileSync, statSync } from 'node:fs';
 
+execFileSync(process.execPath, ['src/build.js', '--check'], { stdio: 'inherit' });
 const read = path => readFileSync(path, 'utf8');
-const manifest = 'src/generated.json';
-const pages = JSON.parse(read(manifest));
-const temp = mkdtempSync(join(tmpdir(), 'portfolio-'));
-try {
-  for (const path of ['src', 'assets', 'CNAME']) {
-    cpSync(path, join(temp, path), { recursive: true });
-  }
-  execFileSync(process.execPath, ['src/build.js'], { cwd: temp, stdio: 'inherit' });
-  for (const file of [manifest, ...pages, 'robots.txt', 'sitemap.xml']) {
-    assert.equal(read(file), read(join(temp, file)), `Stale ${file}. Run npm run build.`);
-  }
-} finally {
-  rmSync(temp, { recursive: true, force: true });
-}
+const pages = JSON.parse(read('src/generated.json'));
 
 const origin = 'https://' + read('CNAME').trim();
 const routes = new Map(pages.map(file => ['/' + file.replace(/index\.html$/, ''), read(file)]));
@@ -43,10 +28,16 @@ function checkLink(from, ref) {
 // The generator emits double-quoted attributes and comma-separated srcsets.
 const readme = read('README.md');
 for (const [path, html] of [...routes, ['/README.md', readme]]) {
-  for (const [, ref] of html.matchAll(/\b(?:href|src)="([^"]+)"/g)) checkLink(path, ref);
+  for (const [, ref] of html.matchAll(/\b(?:href|src|poster|data-fallback)="([^"]+)"/g)) checkLink(path, ref);
   for (const [, list] of html.matchAll(/\bsrcset="([^"]+)"/g)) {
     for (const item of list.split(',')) checkLink(path, item.trim().split(/\s+/)[0]);
   }
+}
+for (const [, ref] of read('assets/site.css').matchAll(/url\(['"]?([^'")]+)['"]?\)/g)) {
+  checkLink('/assets/site.css', ref);
+}
+for (const [, ref] of read('assets/model.js').matchAll(/import\(['"]([^'"]+)['"]\)/g)) {
+  checkLink('/assets/model.js', ref);
 }
 for (const file of ['README.md', '.github/MAINTENANCE.md']) {
   for (const [, ref] of read(file).matchAll(/\]\(([^)]+)\)/g)) checkLink('/' + file, ref);

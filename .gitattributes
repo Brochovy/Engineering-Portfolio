@@ -4,6 +4,11 @@
 *.woff2 binary
 *.jpg binary
 *.webp binary
+*.mp4 binary
+*.glb binary
+
+# Exclude the third-party bundle from GitHub language stats and expanded diffs.
+/assets/three-*.js linguist-vendored=true
 
 # Collapse generated output in GitHub diffs.
 index.html linguist-generated=true
