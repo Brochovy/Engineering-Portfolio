@@ -331,10 +331,10 @@ ${credits?`    <section class="part"><h2>Credits</h2><div class="filmCredits">${
 }
 function galleryPage(p){
   const instagram=p.instagram ? `<a href="https://www.instagram.com/${encodeURIComponent(p.instagram)}/" target="_blank" rel="noopener noreferrer" aria-label="@${esc(p.instagram)} on Instagram">${icon('instagram')} @${esc(p.instagram)} ${icon('arrow-up-right')}</a>` : '';
-  const photos=p.photos.map(([number,alt],i)=>{
+  const photos=p.photos.map(([number,alt,title=alt],i)=>{
     const id=p.slug+'/'+number;
     const {width,height}=jpegSize(id);
-    const caption=number+' / '+alt;
+    const caption=number+' / '+title;
     return `<figure style="--ratio:${width/height}">
       <a class="zoom" href="/assets/media/${id}.jpg" aria-label="Enlarge photo ${esc(caption)}" style="aspect-ratio:${width}/${height}">
         ${photo([id,alt],i<2)}<span>${icon('expand')}</span>
