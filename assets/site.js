@@ -43,11 +43,30 @@ if(dialog){
   const [less,more,close]=dialog.querySelectorAll('.tools button');
   const [prev,next]=dialog.querySelectorAll('.photoStep');
   let photos=[],index=0;
+  let pending;
+  function cancelPhoto(){
+    if(!pending)return;
+    pending.removeAttribute('src');
+    pending=null;
+  }
+  dialog.addEventListener('close',cancelPhoto);
   function showPhoto(offset){
     index=(index+offset+photos.length)%photos.length;
     const link=photos[index];
-    image.alt=link.querySelector('img').alt;
-    image.src=link.href;
+    const preview=link.querySelector('img');
+    image.alt=preview.alt;
+    cancelPhoto();
+    if(link.pathname.startsWith('/assets/media/full/')){
+      // Show the existing preview until the original is ready, even on a slow connection.
+      image.src=preview.currentSrc || preview.src;
+      const original=pending=new Image();
+      original.src=link.href;
+      original.decode().then(()=>{
+        if(pending===original)image.src=original.src;
+      }).catch(()=>{}).finally(()=>{
+        if(pending===original)pending=null;
+      });
+    }else image.src=link.href;
     dialog.querySelector('#caption').textContent=link.nextElementSibling?.textContent||image.alt;
     zoom(1);
     viewport.scrollTo(0,0);

@@ -62,6 +62,14 @@ const linkedin=`<a class="util" href="${profile}" target="_blank" rel="noopener 
 const resume=`<a class="util" href="/Arnold_Henning_Resume.pdf" download>${icon('download')}Résumé PDF</a>`;
 const brand=`<a class="brand" href="/"><img width="41" height="28" src="/assets/mark.svg" alt="">Arnold Henning</a>`;
 const links=`<div class="links">${linkedin}${resume}</div>`;
+// Keep preview dimensions and crops independent of the original used for zoom.
+function fullSize(id){
+  for(const ext of ['jpg','png']){
+    const url='/assets/media/full/'+id+'.'+ext;
+    if(existsSync('.'+url))return url;
+  }
+  return '/assets/media/'+id+'.jpg';
+}
 const photo=(asset,priority=false)=>{
   let [id,alt]=asset, base='/assets/media/'+id;
   const hasSmall=existsSync('.'+base+'-sm.webp');
@@ -125,7 +133,7 @@ ${detail && !project.youtubeId?`<dialog aria-label="${project.photos?'Enlarged p
 const tagList=items=>`<div class="tags">${items.map(t=>'<span>'+esc(t)+'</span>').join('')}</div>`;
 function filmCover(p,poster=false){
   const local='/assets/media/'+p.cover[0]+'.jpg';
-  if(!p.youtubeThumbnail)return poster?`<img fetchpriority="high" alt="" src="${local}">`:photo(p.cover);
+  if(!p.youtubeThumbnail)return poster?`<img fetchpriority="high" alt="" src="${fullSize(p.cover[0])}">`:photo(p.cover);
   if(!existsSync('.'+local))throw Error('Missing fallback poster for '+p.slug);
   return `<img ${poster?'fetchpriority="high"':'loading="lazy"'} alt="${poster?'':esc(p.cover[1])}" src="https://i.ytimg.com/vi/${p.youtubeId}/maxresdefault.jpg" referrerpolicy="no-referrer" data-fallback="${esc(local)}" onload="if(this.naturalWidth<=120)this.onerror()" onerror="this.onload=this.onerror=null;this.src=this.dataset.fallback">`;
 }
@@ -201,7 +209,7 @@ ${card(featured,true)}
 const crumbs=title=>`<nav class="wrap crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / ${title?'<a href="'+gallery+'">Projects</a> / ':''}<span>${esc(title||'Projects')}</span></nav>`;
 const figure=([id,alt,caption],primary=false,enlargedCaption)=>{
   const svg=existsSync('assets/media/'+id+'.svg');
-  const url='/assets/media/'+id+(svg?'.svg':'.jpg');
+  const url=svg?'/assets/media/'+id+'.svg':fullSize(id);
   return `<figure class="fig-${id}"><a class="zoom" href="${url}" aria-label="Enlarge — ${esc(alt)}">${svg?`<img src="${url}" alt="${esc(alt)}" loading="lazy">`:photo([id,alt],primary)}<span>${icon('expand')}</span></a>${enlargedCaption?'<figcaption hidden>'+esc(enlargedCaption)+'</figcaption>':caption?'<figcaption>'+esc(caption)+'</figcaption>':''}</figure>`;
 };
 const list=items=>'<ul>'+items.map(s=>'<li>'+esc(s)+'</li>').join('')+'</ul>';
@@ -355,7 +363,7 @@ function galleryPage(p){
     const {width,height}=jpegSize(id);
     const caption=number+' / '+title;
     return `<figure style="--ratio:${width/height}">
-      <a class="zoom" href="/assets/media/${id}.jpg" aria-label="Enlarge photo ${esc(caption)}" style="aspect-ratio:${width}/${height}">
+      <a class="zoom" href="${fullSize(id)}" aria-label="Enlarge photo ${esc(caption)}" style="aspect-ratio:${width}/${height}">
         ${photo([id,alt],i<2)}<span>${icon('expand')}</span>
       </a><figcaption hidden>${esc(caption)}</figcaption>
     </figure>`;
